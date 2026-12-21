@@ -27,11 +27,11 @@ export const storyboard: readonly Scene[] = [
   {
     id: 'Scene1',
     title: 'Hook',
-    seconds: 8,
+    seconds: 8.2,
     narration: [
       { id: 'scene1-1', text: 'Close the chat.' },
       { id: 'scene1-2', text: 'Your project keeps moving.' },
-      { id: 'scene1-3', text: 'Nibfin carries it from plan to release.' },
+      { id: 'scene1-3', text: 'Nibfin carries it from plan to merged, verified code.' },
     ],
     logoSentenceId: 'scene1-3',
   },
@@ -62,7 +62,7 @@ export const storyboard: readonly Scene[] = [
     narration: [
       { id: 'scene4-1', text: 'Your station picks up each Issue.' },
       { id: 'scene4-2', text: 'It shapes, delivers, reviews, and merges the work.' },
-      { id: 'scene4-3', text: 'All on your machine, with your own Claude subscription.' },
+      { id: 'scene4-3', text: 'The work runs on your machine, with your own Claude subscription.' },
     ],
   },
   {

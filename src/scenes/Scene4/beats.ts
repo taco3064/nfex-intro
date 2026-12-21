@@ -1,3 +1,4 @@
+import { FPS } from '../../storyboard';
 import type { SentenceTiming } from '../../timing';
 
 /** First and last frame of one movement, relative to the start of the scene. */
@@ -30,9 +31,9 @@ const MOVE_SHARE = 0.13;
 const MERGE_START = 0.8;
 const MERGE_SHARE = 0.1;
 
-/** "with" and "Claude" are the fifth and eighth of the third sentence's nine words. */
-const WITH_START = 4 / 9;
-const CLAUDE_START = 7 / 9;
+/** "with" and "Claude" are the seventh and tenth of the third sentence's eleven words. */
+const WITH_START = 6 / 11;
+const CLAUDE_START = 9 / 11;
 
 const ENTER_FRAMES = 18;
 const LABELS_ENTER_FRAMES = 12;
@@ -40,6 +41,9 @@ const TICK_FRAMES = 8;
 
 /** The last change starts no earlier than this before the scene ends, so the end never stands still for 3 s. */
 const LONGEST_HOLD_FRAMES = 84;
+
+/** Every text stays at least this long after it has entered, so it can be read. */
+const SHORTEST_TEXT_FRAMES = 2 * FPS;
 
 /** The frames of every change in the scene, derived from its three sentences and its length. */
 export const getBeats = (timings: readonly SentenceTiming[], sceneFrames: number): Beats => {
@@ -78,7 +82,11 @@ export const getBeats = (timings: readonly SentenceTiming[], sceneFrames: number
     merge,
     labelsExit: [build.end, own.start],
     statementFirstLine: lasting(own.start, ENTER_FRAMES),
-    statementSecondLine: lasting(at(own, WITH_START), ENTER_FRAMES),
+    // Arrives with its word, or earlier when a long sentence would leave too little time to read it.
+    statementSecondLine: lasting(
+      Math.min(at(own, WITH_START), sceneFrames - SHORTEST_TEXT_FRAMES - ENTER_FRAMES),
+      ENTER_FRAMES,
+    ),
     underline: lasting(
       Math.max(at(own, CLAUDE_START), sceneFrames - LONGEST_HOLD_FRAMES),
       ENTER_FRAMES,
