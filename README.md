@@ -26,7 +26,8 @@ Because the film is code, changing it works like changing software. Edit a rule 
 | Part | Made with |
 | --- | --- |
 | Scenes and animation | Remotion (React and TypeScript), seven scenes, 1920×1080 at 30 fps |
-| Narration | [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) through kokoro-js, run on the CPU, with on-screen captions |
+| English narration | [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) through kokoro-js, run on the CPU, with on-screen captions |
+| Traditional Chinese narration | [BreezyVoice](https://huggingface.co/gnehs/BreezyVoice-ONNX), a Taiwanese-accented voice, run on the CPU with onnxruntime-node. The clips are made; the film does not use them yet |
 | Music and logo sounds | Synthesized by a script, ducked under the narration |
 | Loudness | The finished film is set to -14 LUFS |
 
@@ -43,10 +44,24 @@ Run `npm ci` first. Node 22.18 or newer is required.
 | `npm test` | Checks the film's length, timing and sound levels |
 | `npm run render` | Renders the film to `out/intro.mp4` and sets its final loudness |
 | `npm run stills` | Renders the start, middle and end of each scene to `out/stills/` |
-| `npm run voice` | Generates the narration clips and their lengths in `public/voice/` |
+| `npm run voice` | Generates the narration clips of both languages, with their lengths, in `public/voice/<language>/` |
 | `npm run music` | Synthesizes the music bed and the two logo sounds in `public/music/` |
 
-The narration clips are committed, and rendering only plays them. Run `npm run voice` again after changing a narration sentence in `src/storyboard.ts`, then commit the result. It runs the Kokoro-82M model on the CPU and downloads it first (about 326 MB) when it is not cached in `node_modules/`.
+The narration clips are committed, and rendering only plays them. `src/storyboard.ts` holds every sentence in English with its Traditional Chinese translation. After changing a sentence, generate the clips of its language again and commit the result:
+
+```sh
+npm run voice -- en
+npm run voice -- zh-TW
+```
+
+`npm run voice` without a language does both. After changing an English sentence, also update its translation and the translation's `sourceFingerprint`; `npm test` prints the new value. `npm test` fails while a translation or a clip does not match its sentence.
+
+| Language | Folder | Model | License | Download |
+| --- | --- | --- | --- | --- |
+| English | `public/voice/en/` | Kokoro-82M, voice `af_heart` | Apache-2.0 | About 326 MB |
+| Traditional Chinese | `public/voice/zh-TW/` | BreezyVoice ONNX, synthetic voice `female_zh` | Apache-2.0 | About 500 MB |
+
+Both models run on the CPU. They are downloaded on first use and cached in `node_modules/`. English takes a few minutes. Chinese takes about 15 to 60 minutes and 2 GB of memory. If the Chinese voice misreads a sentence, change that sentence's seed in `scripts/voice/breezyvoice.mjs` and generate the language again.
 
 The music files are committed as well. Run `npm run music` again after changing the film's length or `scripts/music.mjs`, then commit the result. The volumes of the narration, the music and the logo sounds are in `src/mix.ts`.
 

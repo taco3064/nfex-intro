@@ -1,6 +1,6 @@
 import { webpack } from '@remotion/bundler';
 import { Config } from '@remotion/cli/config';
-import { readVoiceManifest } from './voice-manifest.config';
+import { readVoiceManifests } from './voice-manifest.config';
 
 Config.setOverwriteOutput(true);
 
@@ -9,7 +9,7 @@ Config.overrideWebpackConfig(config => ({
   plugins: [
     ...(config.plugins ?? []),
     new webpack.DefinePlugin({
-      __VOICE_MANIFEST__: JSON.stringify(readVoiceManifest()),
+      __VOICE_MANIFEST__: JSON.stringify(readVoiceManifests()),
     }),
   ],
 }));

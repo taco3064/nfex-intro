@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { FPS, getScene, storyboard, TRANSITION_FRAMES } from './storyboard';
 import {
+  countChineseWords,
+  ESTIMATED_CHINESE_WORDS_PER_MINUTE,
   ESTIMATED_WORDS_PER_MINUTE,
   getLogoCueFrame,
   getMountedFrames,
@@ -98,6 +100,21 @@ describe('narration', () => {
     const [first] = getSentenceTimings(getScene('Scene1'), null);
     // "Close the chat." is 3 words: 1.16 s, rounded up to whole frames.
     expect(first.end - first.start).toBe(35);
+  });
+
+  it('estimates Chinese at a rate within 200 to 260 words per minute', () => {
+    expect(ESTIMATED_CHINESE_WORDS_PER_MINUTE).toBeGreaterThanOrEqual(200);
+    expect(ESTIMATED_CHINESE_WORDS_PER_MINUTE).toBeLessThanOrEqual(260);
+  });
+
+  it.each([
+    ['關掉聊天視窗。', 6],
+    ['這就是 Nibfin。', 4],
+    ['Blocked by 箭頭決定先後順序。', 10],
+    ['每張Issue都有24個字，don’t跳過', 11],
+    ['，。、', 0],
+  ])('counts each Chinese character and English word of "%s" as one', (text, words) => {
+    expect(countChineseWords(text)).toBe(words);
   });
 
   it('prefers measured lengths and estimates the missing ones', () => {
