@@ -18,8 +18,7 @@ export type Completion = {
 /** Ties every change in the scene to its three sentences, in frames relative to the scene. */
 export const getBeats = (scene: LocalizedScene, manifest?: VoiceManifest | null) => {
   const [, statement, invitation] = getSentenceTimings(scene, manifest);
-  const outlineAt = (fraction: number): number =>
-    statement.start + fraction * (statement.end - statement.start);
+  const outlineEnd = statement.start + 0.6 * (statement.end - statement.start);
   const step = (getSceneFrames(scene) - invitation.start) / CARD_COUNT;
   return {
     logo: getLogoCueFrame(scene, manifest),
@@ -28,7 +27,11 @@ export const getBeats = (scene: LocalizedScene, manifest?: VoiceManifest | null)
      * The outline draws around a single card and rests there for a moment, so that "a task" is
      * seen before "the whole project". Then it grows, and from its end on it holds every card.
      */
-    outline: { start: statement.start, grow: outlineAt(0.3), end: outlineAt(0.6) },
+    outline: {
+      start: statement.start,
+      grow: statement.start + 0.3 * (outlineEnd - statement.start),
+      end: outlineEnd,
+    },
     website: invitation.start,
     completions: Array.from({ length: CARD_COUNT }, (_, index): Completion => ({
       start: invitation.start + index * step,
