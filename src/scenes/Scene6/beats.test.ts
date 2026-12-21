@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { FPS, getScene } from '../../storyboard';
+import { FPS, getScene, inLanguage } from '../../storyboard';
+import type { LocalizedScene } from '../../storyboard';
 import { getNarrationFrames, getSceneFrames, getSentenceTimings } from '../../timing';
 import type { VoiceManifest } from '../../timing';
 import { durations, getBeats } from './beats';
 
-const scene = getScene('Scene6');
-const sceneFrames = getSceneFrames(scene);
+const scene = inLanguage(getScene('Scene6'), 'en');
+const chineseScene = inLanguage(getScene('Scene6'), 'zh-TW');
 
 /** Clip lengths for the three sentences, each spoken at its own rate in words per minute. */
 const spokenAt = (...rates: readonly number[]): VoiceManifest =>
@@ -13,13 +14,15 @@ const spokenAt = (...rates: readonly number[]): VoiceManifest =>
     [id, (text.split(/\s+/).length / rates[index]) * 60]));
 
 // 140 and 170 words per minute are the slowest and fastest narration the film allows.
-const cases: readonly (readonly [string, VoiceManifest | null])[] = [
-  ['estimated', null],
+const cases: readonly (readonly [string, LocalizedScene, VoiceManifest | null])[] = [
+  ['estimated clips', scene, null],
   ...[140, 170].flatMap(first => [140, 170].flatMap(second => [140, 170].map(third =>
-    [`${first}, ${second} and ${third} wpm`, spokenAt(first, second, third)] as const))),
+    [`${first}, ${second} and ${third} wpm`, scene, spokenAt(first, second, third)] as const))),
+  ['the measured Chinese clips', chineseScene, __VOICE_MANIFEST__['zh-TW']],
 ];
 
-describe.each(cases)('scene 6 beats, %s', (_, manifest) => {
+describe.each(cases)('scene 6 beats with %s', (_, scene, manifest) => {
+  const sceneFrames = getSceneFrames(scene);
   const sentences = getSentenceTimings(scene, manifest);
   const beats = getBeats(sentences, sceneFrames);
   const inOrder = [
@@ -68,6 +71,8 @@ describe.each(cases)('scene 6 beats, %s', (_, manifest) => {
 });
 
 describe('scene 6 beats', () => {
+  const sceneFrames = getSceneFrames(scene);
+
   it('still settles in time when the narration fills the scene', () => {
     const last = { id: 'c', text: '', start: 200, end: sceneFrames - 1 };
     const beats = getBeats([

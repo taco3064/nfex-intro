@@ -1,4 +1,4 @@
-import type { FC, ReactNode } from 'react';
+import type { FC } from 'react';
 import { interpolateColors, useCurrentFrame } from 'remotion';
 import { colors, easings, fonts, fontSizes } from '../../theme';
 import type { TextSpan } from './cues';
@@ -16,8 +16,8 @@ export const Rule: FC<{
   readonly accentUntil: number;
   /** Widths of the bars that stand in for the two text lines, in px. */
   readonly bars: readonly [number, number];
-  readonly children: ReactNode;
-}> = ({ id, span, accentUntil, bars, children }) => {
+  readonly text: string;
+}> = ({ id, span, accentUntil, bars, text }) => {
   const frame = useCurrentFrame();
   return (
     <DocumentLine
@@ -44,7 +44,7 @@ export const Rule: FC<{
         >
           {id}
         </div>
-        <div style={{ fontWeight: 500, whiteSpace: 'nowrap' }}>{children}</div>
+        <div style={{ fontWeight: 500, whiteSpace: 'pre' }}>{text}</div>
       </div>
     </DocumentLine>
   );

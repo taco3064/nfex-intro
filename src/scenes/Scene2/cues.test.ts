@@ -1,30 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import type { Scene } from '../../storyboard';
+import { getScene, inLanguage } from '../../storyboard';
+import type { LocalizedScene } from '../../storyboard';
 import { getSceneFrames, getSentenceTimings } from '../../timing';
 import type { VoiceManifest } from '../../timing';
 import { EXIT_FRAMES, getScene2Cues, MIN_READABLE_FRAMES } from './cues';
 
 // A copy of the scene, so that editing the storyboard does not change these cases.
-const scene: Scene = {
+const scene: LocalizedScene = {
   id: 'Scene2',
   title: 'Proposal',
+  language: 'en',
   seconds: 10,
   narration: [
     { id: 'scene2-1', text: 'Your project starts as a Proposal.' },
     { id: 'scene2-2', text: 'Every rule gets a number, and every change follows one.' },
     { id: 'scene2-3', text: 'One source of truth.' },
   ],
+  texts: {},
 };
+
+const chineseScene = inLanguage(getScene('Scene2'), 'zh-TW');
 
 const manifestAt = (wordsPerMinute: number): VoiceManifest => Object.fromEntries(
   scene.narration.map(({ id, text }) => [id, (text.split(' ').length / wordsPerMinute) * 60]),
 );
 
-describe.each([
-  ['estimated', null],
-  ['140 words per minute', manifestAt(140)],
-  ['170 words per minute', manifestAt(170)],
-])('scene 2 cues (%s)', (_, manifest) => {
+describe.each<[string, LocalizedScene, VoiceManifest | null]>([
+  ['estimated clips', scene, null],
+  ['clips at 140 words per minute', scene, manifestAt(140)],
+  ['clips at 170 words per minute', scene, manifestAt(170)],
+  ['the measured Chinese clips', chineseScene, __VOICE_MANIFEST__['zh-TW']],
+])('scene 2 cues with %s', (_, scene, manifest) => {
   const { title, rule1, rule2, rule3, label, line } = getScene2Cues(scene, manifest);
   const sentences = getSentenceTimings(scene, manifest);
   const sceneFrames = getSceneFrames(scene);

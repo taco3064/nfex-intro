@@ -5,15 +5,16 @@ import type { FC } from 'react';
 import { Narration } from './components/Narration';
 import { Soundtrack } from './components/Soundtrack';
 import { sceneComponents } from './scenes';
-import { storyboard, TRANSITION_FRAMES } from './storyboard';
+import { inLanguage, storyboard, TRANSITION_FRAMES } from './storyboard';
+import type { Language } from './storyboard';
 import { easings } from './theme';
 import { getMountedFrames } from './timing';
 
 /**
- * The whole film: every scene in storyboard order, each wiping over the one before it,
- * with the narration, its captions and the music on top.
+ * The whole film in one language: every scene in storyboard order, each wiping over the one before it,
+ * with the narration, its captions and the sounds on top.
  */
-export const Intro: FC = () => (
+export const Intro: FC<{ readonly language: Language }> = ({ language }) => (
   <>
     <TransitionSeries>
       {storyboard.map((scene, index) => {
@@ -26,14 +27,14 @@ export const Intro: FC = () => (
                 timing={linearTiming({ durationInFrames: TRANSITION_FRAMES, easing: easings.move })}
               />
             )}
-            <TransitionSeries.Sequence name={scene.title} durationInFrames={getMountedFrames(scene)}>
-              <SceneComponent />
+            <TransitionSeries.Sequence name={scene.title} durationInFrames={getMountedFrames(inLanguage(scene, language))}>
+              <SceneComponent language={language} />
             </TransitionSeries.Sequence>
           </Fragment>
         );
       })}
     </TransitionSeries>
-    <Narration />
-    <Soundtrack />
+    <Narration language={language} />
+    <Soundtrack language={language} />
   </>
 );

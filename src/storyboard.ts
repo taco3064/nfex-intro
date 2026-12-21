@@ -15,10 +15,17 @@ export type Language = typeof LANGUAGES[number];
 export type Translation = {
   readonly text: string;
   /**
-   * The fingerprint (src/fingerprint.ts) of the English sentence this translates. When the
+   * The fingerprint (src/fingerprint.ts) of the English text this translates. When the
    * English changes, `npm test` fails until both the translation and this value are updated.
    */
   readonly sourceFingerprint: string;
+};
+
+/** A text drawn in a scene. Each language breaks its own lines, with \n. */
+export type ScreenText = {
+  readonly text: string;
+  /** Every text of the film has one; only scenes made up for a test may leave it out. */
+  readonly zhTW?: Translation;
 };
 
 /** One sentence as it is spoken and captioned in one language. */
@@ -33,21 +40,37 @@ export type Sentence = SpokenSentence & {
   readonly zhTW?: Translation;
 };
 
+/** One scene in every language. Components and timing code take it in one language, from inLanguage(). */
 export type Scene = {
   readonly id: SceneId;
   readonly title: string;
-  readonly seconds: number;
+  readonly seconds: Readonly<Record<Language, number>>;
   readonly narration: readonly Sentence[];
+  /**
+   * The words drawn in the scene, by name. Names that are the same in every language, such as
+   * rule ids, stage names and the website address, stay in the scene's components.
+   */
+  readonly texts: Readonly<Record<string, ScreenText>>;
   /** The sentence the Nibfin logo arrives with, in the scenes that show it. */
   readonly logoSentenceId?: string;
 };
 
-/** The film's scenes in order. The film is exactly as long as their lengths added up. */
-export const storyboard: readonly Scene[] = [
+/** One scene as one language's film shows it. */
+export type LocalizedScene<TextName extends string = string> = {
+  readonly id: SceneId;
+  readonly title: string;
+  readonly language: Language;
+  readonly seconds: number;
+  readonly narration: readonly SpokenSentence[];
+  readonly texts: Readonly<Record<TextName, string>>;
+  readonly logoSentenceId?: string;
+};
+
+const scenes = [
   {
     id: 'Scene1',
     title: 'Hook',
-    seconds: 8.2,
+    seconds: { 'en': 8.2, 'zh-TW': 10.7 },
     narration: [
       {
         id: 'scene1-1',
@@ -65,12 +88,14 @@ export const storyboard: readonly Scene[] = [
         zhTW: { text: 'Nibfin 帶著它，從規劃走到合併並驗證過的程式碼。', sourceFingerprint: 'befa0199330b' },
       },
     ],
+    // Its two headline lines are its first two sentences.
+    texts: {},
     logoSentenceId: 'scene1-3',
   },
   {
     id: 'Scene2',
     title: 'Proposal',
-    seconds: 10,
+    seconds: { 'en': 10, 'zh-TW': 10.6 },
     narration: [
       {
         id: 'scene2-1',
@@ -88,11 +113,29 @@ export const storyboard: readonly Scene[] = [
         zhTW: { text: '依據只有這一份。', sourceFingerprint: 'af70f5f7b85a' },
       },
     ],
+    texts: {
+      rule1: {
+        text: 'Guests can\ncheck out.',
+        zhTW: { text: '訪客可以\n直接結帳。', sourceFingerprint: 'f38ed1b97cc1' },
+      },
+      rule2: {
+        text: 'Every order\ngets a receipt.',
+        zhTW: { text: '每筆訂單\n都有收據。', sourceFingerprint: '1521e712feea' },
+      },
+      rule3: {
+        text: 'Refunds take\none click.',
+        zhTW: { text: '退款只要\n按一下。', sourceFingerprint: '51f3194c22d3' },
+      },
+      label: {
+        text: 'One source\nof truth',
+        zhTW: { text: '依據只有\n這一份', sourceFingerprint: '40e6e326f91d' },
+      },
+    },
   },
   {
     id: 'Scene3',
     title: 'Plan in chat',
-    seconds: 12,
+    seconds: { 'en': 12, 'zh-TW': 12 },
     narration: [
       {
         id: 'scene3-1',
@@ -110,11 +153,29 @@ export const storyboard: readonly Scene[] = [
         zhTW: { text: 'Blocked by 箭頭決定先後順序。', sourceFingerprint: '88ab2eea4676' },
       },
     ],
+    texts: {
+      request: {
+        text: 'Shoppers lose their cart when they leave.\nCan we keep it?',
+        zhTW: { text: '客人一離開，購物車就清空了。\n可以保留嗎？', sourceFingerprint: '3ae47020a8cd' },
+      },
+      firstIssue: {
+        text: 'Keep a shopper\'s cart between visits',
+        zhTW: { text: '讓客人的購物車留到下次造訪', sourceFingerprint: '35c42487ae2e' },
+      },
+      secondIssue: {
+        text: 'Restore the cart at sign-in',
+        zhTW: { text: '登入時還原購物車', sourceFingerprint: '2e8f46bbabd1' },
+      },
+      thirdIssue: {
+        text: 'Email a cart reminder',
+        zhTW: { text: '寄送購物車提醒信', sourceFingerprint: '5032b3426f72' },
+      },
+    },
   },
   {
     id: 'Scene4',
     title: 'Your station builds',
-    seconds: 12,
+    seconds: { 'en': 12, 'zh-TW': 12.7 },
     narration: [
       {
         id: 'scene4-1',
@@ -132,11 +193,34 @@ export const storyboard: readonly Scene[] = [
         zhTW: { text: '工作在你的電腦上執行，用你自己的 Claude 訂閱。', sourceFingerprint: '5bd95796b21c' },
       },
     ],
+    // A text that another one follows on the same line ends with its language's space, if it has one.
+    texts: {
+      issue: {
+        text: 'Keep a shopper\'s cart\nbetween visits',
+        zhTW: { text: '讓客人的購物車\n留到下次造訪', sourceFingerprint: 'f89d0553997d' },
+      },
+      merged: {
+        text: 'Merged',
+        zhTW: { text: '已合併', sourceFingerprint: 'bd0a06202c44' },
+      },
+      statementFirstLine: {
+        text: 'The work runs on your own machine,',
+        zhTW: { text: '工作在你自己的電腦上執行，', sourceFingerprint: 'e818b5afb4a0' },
+      },
+      statementSecondLineStart: {
+        text: 'with ',
+        zhTW: { text: '用', sourceFingerprint: '9faea861308f' },
+      },
+      statementUnderlined: {
+        text: 'your own Claude subscription',
+        zhTW: { text: '你自己的 Claude 訂閱', sourceFingerprint: 'cec3ad440dbe' },
+      },
+    },
   },
   {
     id: 'Scene5',
     title: 'Verify after merge',
-    seconds: 12,
+    seconds: { 'en': 12, 'zh-TW': 11.2 },
     narration: [
       {
         id: 'scene5-1',
@@ -154,11 +238,22 @@ export const storyboard: readonly Scene[] = [
         zhTW: { text: '修正也走同樣的流程。', sourceFingerprint: 'ecf09deb0547' },
       },
     ],
+    // A text that another one follows on the same line ends with its language's space, if it has one.
+    texts: {
+      fixIssue: {
+        text: 'Fix checkout after deploy',
+        zhTW: { text: '修正部署後的結帳問題', sourceFingerprint: 'e80087fa27fd' },
+      },
+      owner: {
+        text: 'Owner: ',
+        zhTW: { text: '負責人：', sourceFingerprint: '60d5bbcba717' },
+      },
+    },
   },
   {
     id: 'Scene6',
     title: 'When it needs you',
-    seconds: 10,
+    seconds: { 'en': 10, 'zh-TW': 10.2 },
     narration: [
       {
         id: 'scene6-1',
@@ -176,11 +271,17 @@ export const storyboard: readonly Scene[] = [
         zhTW: { text: '你回答後，工作就繼續。', sourceFingerprint: '46a0fb35e14a' },
       },
     ],
+    texts: {
+      statement: {
+        text: 'Nibfin asks only when a person must decide',
+        zhTW: { text: '只有必須由人決定時，Nibfin 才會發問', sourceFingerprint: '695b67804fa5' },
+      },
+    },
   },
   {
     id: 'Scene7',
     title: 'Outro',
-    seconds: 11,
+    seconds: { 'en': 11, 'zh-TW': 10 },
     narration: [
       {
         id: 'scene7-1',
@@ -198,12 +299,23 @@ export const storyboard: readonly Scene[] = [
         zhTW: { text: '今天就從你自己的儲存庫開始。', sourceFingerprint: '09455de34fa4' },
       },
     ],
+    texts: {
+      statement: {
+        text: 'Hand over the whole project,\nnot a task.',
+        zhTW: { text: '交出整個專案，\n而不是一項任務。', sourceFingerprint: 'e14089ab24ba' },
+      },
+    },
     logoSentenceId: 'scene7-1',
   },
-];
+] as const satisfies readonly Scene[];
 
-export const getScene = (id: SceneId): Scene => {
-  const scene = storyboard.find(candidate => candidate.id === id);
+/** The film's scenes in order. In each language, the film is exactly as long as their lengths added up. */
+export const storyboard: readonly Scene[] = scenes;
+
+type SceneWithId<Id extends SceneId> = Extract<typeof scenes[number], { readonly id: Id }>;
+
+export const getScene = <Id extends SceneId>(id: Id): SceneWithId<Id> => {
+  const scene = scenes.find((candidate): candidate is SceneWithId<Id> => candidate.id === id);
   if (!scene) {
     throw new Error(`The storyboard has no scene "${id}".`);
   }
@@ -221,3 +333,28 @@ export const getNarration = (scene: Scene, language: Language): SpokenSentence[]
     }
     return { id, text: zhTW.text };
   });
+
+/** A scene in one language: its length, sentences and on-screen texts. */
+export const inLanguage = <Source extends Scene>(
+  scene: Source,
+  language: Language,
+): LocalizedScene<Extract<keyof Source['texts'], string>> => {
+  const texts = Object.entries(scene.texts).map(([name, { text, zhTW }]) => {
+    if (language === 'en') {
+      return [name, text];
+    }
+    if (!zhTW) {
+      throw new Error(`The text "${name}" of ${scene.id} has no ${language} translation.`);
+    }
+    return [name, zhTW.text];
+  });
+  return {
+    id: scene.id,
+    title: scene.title,
+    language,
+    seconds: scene.seconds[language],
+    narration: getNarration(scene, language),
+    texts: Object.fromEntries(texts),
+    logoSentenceId: scene.logoSentenceId,
+  };
+};

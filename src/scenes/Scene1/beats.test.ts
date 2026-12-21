@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { FPS, getScene } from '../../storyboard';
+import { FPS, getScene, inLanguage } from '../../storyboard';
+import type { LocalizedScene } from '../../storyboard';
 import { getLogoCueFrame, getSceneFrames, getSentenceTimings } from '../../timing';
 import type { VoiceManifest } from '../../timing';
 import { ENTER_FRAMES, getBeats } from './beats';
 
-const scene = getScene('Scene1');
-const sceneEnd = getSceneFrames(scene);
+const scene = inLanguage(getScene('Scene1'), 'en');
+const chineseScene = inLanguage(getScene('Scene1'), 'zh-TW');
 
 const sampleManifest: VoiceManifest = {
   'scene1-1': 0.913,
@@ -13,11 +14,13 @@ const sampleManifest: VoiceManifest = {
   'scene1-3': 2.717,
 };
 
-describe.each([
-  ['estimated', null],
-  ['measured', sampleManifest],
-])('scene 1 beats, %s narration', (_, manifest) => {
+describe.each<[string, LocalizedScene, VoiceManifest | null]>([
+  ['estimated clips', scene, null],
+  ['sample clips', scene, sampleManifest],
+  ['the measured Chinese clips', chineseScene, __VOICE_MANIFEST__['zh-TW']],
+])('scene 1 beats with %s', (_, scene, manifest) => {
   const beats = getBeats(scene, manifest);
+  const sceneEnd = getSceneFrames(scene);
   const [close, move, carry] = getSentenceTimings(scene, manifest);
 
   it('shows the first text in full within 1.5 s', () => {

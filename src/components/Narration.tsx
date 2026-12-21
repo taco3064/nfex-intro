@@ -2,7 +2,8 @@ import { Audio } from '@remotion/media';
 import type { FC } from 'react';
 import { AbsoluteFill, Sequence, staticFile } from 'remotion';
 import { NARRATION_VOLUME } from '../mix';
-import { storyboard } from '../storyboard';
+import { inLanguage, storyboard } from '../storyboard';
+import type { Language } from '../storyboard';
 import { colors, fonts, fontSizes, safeArea } from '../theme';
 import { getSceneStartFrame, getSentenceTimings } from '../timing';
 
@@ -36,15 +37,15 @@ const Caption: FC<{ readonly text: string }> = ({ text }) => (
  * Both sit in one Sequence, so a caption is on screen exactly while its clip
  * plays. It has no fade for the same reason.
  */
-export const Narration: FC = () => storyboard.flatMap(scene =>
-  getSentenceTimings(scene).map(({ id, text, start, end }) => (
+export const Narration: FC<{ readonly language: Language }> = ({ language }) => storyboard.flatMap(scene =>
+  getSentenceTimings(inLanguage(scene, language)).map(({ id, text, start, end }) => (
     <Sequence
       key={id}
       name={text}
-      from={getSceneStartFrame(scene.id) + start}
+      from={getSceneStartFrame(scene.id, language) + start}
       durationInFrames={end - start}
     >
-      <Audio src={staticFile(`voice/en/${id}.wav`)} volume={NARRATION_VOLUME} />
+      <Audio src={staticFile(`voice/${language}/${id}.wav`)} volume={NARRATION_VOLUME} />
       <Caption text={text} />
     </Sequence>
   )));

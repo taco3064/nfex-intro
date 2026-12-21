@@ -21,10 +21,13 @@ export const colors = {
   dangerBackground: '#3d2030',
 } as const;
 
-/** The font files are npm packages, loaded by the CSS imports in Root.tsx. */
+/**
+ * The font files are npm packages, loaded by the CSS imports in Root.tsx. Noto Sans TC draws
+ * the Chinese characters, which the first font of each stack does not have.
+ */
 export const fonts = {
-  heading: '\'Space Grotesk Variable\', sans-serif',
-  body: '\'DM Sans Variable\', sans-serif',
+  heading: '\'Space Grotesk Variable\', \'Noto Sans TC Variable\', sans-serif',
+  body: '\'DM Sans Variable\', \'Noto Sans TC Variable\', sans-serif',
 } as const;
 
 /** The only text sizes in the film, in px at 1080p. */

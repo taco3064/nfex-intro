@@ -1,4 +1,4 @@
-import type { Scene } from '../../storyboard';
+import type { LocalizedScene } from '../../storyboard';
 import { FPS } from '../../storyboard';
 import { getSceneFrames, getSentenceTimings } from '../../timing';
 import type { VoiceManifest } from '../../timing';
@@ -27,6 +27,9 @@ export const EXIT_FRAMES = 8;
 const ENTER_FRAMES = 12;
 const LINE_FRAMES = 18;
 
+/** The picture must not stand still for longer than 3 seconds. */
+const MAX_STILL_FRAMES = 3 * FPS;
+
 /** Every text except captions has to stay readable for 2 seconds. */
 export const MIN_READABLE_FRAMES = 2 * FPS;
 
@@ -44,11 +47,12 @@ const replaceAt = (cue: number, leave: number | null): TextSpan => {
  * the first sentence, the second and third share the second sentence, and the
  * label comes with the third. Each cue after the first removes one text before
  * it adds one, so the scene never shows more than two texts and leaves room
- * for a caption.
+ * for a caption. The title makes room with the second sentence, or earlier when a
+ * long first sentence would leave the picture still for too long.
  */
 export const getScene2Cues = (
-  scene: Scene,
-  manifest: VoiceManifest | null = __VOICE_MANIFEST__.en,
+  scene: LocalizedScene,
+  manifest?: VoiceManifest | null,
 ): Scene2Cues => {
   const [first, second, third] = getSentenceTimings(scene, manifest);
   const thirdRule = midpoint(second);
@@ -61,7 +65,7 @@ export const getScene2Cues = (
   const line = midpoint(third);
 
   return {
-    title: { enter: 0, readable: 0, leave: second.start },
+    title: { enter: 0, readable: 0, leave: Math.min(second.start, first.start + MAX_STILL_FRAMES) },
     rule1: { enter: first.start, readable: first.start + ENTER_FRAMES, leave: thirdRule },
     rule2: replaceAt(second.start, label),
     rule3: replaceAt(thirdRule, null),

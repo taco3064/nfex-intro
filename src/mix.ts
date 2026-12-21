@@ -1,4 +1,4 @@
-import { storyboard } from './storyboard';
+import { inLanguage, storyboard } from './storyboard';
 import { getSceneStartFrame, getSentenceTimings } from './timing';
 
 /** Below full volume, so the narration, the music and a logo sound never add up to clipping. */
@@ -17,16 +17,17 @@ export const BED_DUCKED_VOLUME = 0.06;
 const RAMP_FRAMES = 15;
 
 /**
- * The film frames of each scene's narration, from its first sentence to its last. The short
- * pauses between a scene's sentences are included, so the music does not pump there.
+ * The frames of each scene's narration in the English film, the only one with music, from its
+ * first sentence to its last. The short pauses between a scene's sentences are included, so
+ * the music does not pump there.
  */
 const spokenRanges = storyboard.map((scene) => {
-  const sceneStart = getSceneStartFrame(scene.id);
-  const timings = getSentenceTimings(scene);
+  const sceneStart = getSceneStartFrame(scene.id, 'en');
+  const timings = getSentenceTimings(inLanguage(scene, 'en'));
   return { start: sceneStart + timings[0].start, end: sceneStart + timings[timings.length - 1].end };
 });
 
-/** The music's volume at a film frame. It is fully ducked from each range's first frame to its last. */
+/** The music's volume at a frame of the English film. It is fully ducked from each range's first frame to its last. */
 export const getBedVolume = (filmFrame: number): number => {
   const framesFromSpeech = Math.min(...spokenRanges.map(({ start, end }) =>
     Math.max(start - filmFrame, filmFrame - (end - 1), 0)));

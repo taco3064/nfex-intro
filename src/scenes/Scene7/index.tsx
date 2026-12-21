@@ -1,18 +1,14 @@
-import type { FC, ReactNode } from 'react';
+import type { FC } from 'react';
 import { Img, Interactive, interpolate, useCurrentFrame } from 'remotion';
 import logo from '../../../assets/logo.png';
 import { SceneFrame } from '../../components/SceneFrame';
-import { FPS, getScene } from '../../storyboard';
+import { getScene, inLanguage } from '../../storyboard';
+import type { Language } from '../../storyboard';
 import { colors, easings, fonts, fontSizes, safeArea } from '../../theme';
-import { getLogoCueFrame, getSceneFrames, getSentenceTimings } from '../../timing';
+import { ENTER_FRAMES, getBeats } from './beats';
 import { ProjectMap } from './ProjectMap';
 
-const scene = getScene('Scene7');
-const logoCue = getLogoCueFrame(scene);
-const [, statement, invitation] = getSentenceTimings(scene);
-
 const LOGO_SIZE = 260;
-const ENTER_FRAMES = Math.round(0.6 * FPS);
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
@@ -20,7 +16,7 @@ const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const getAppearance = (frame: number, start: number): number =>
   interpolate(frame, [start - 1, start + 2], [0, 1], { ...clamp, easing: easings.enter });
 
-const Logo: FC = () => {
+const Logo: FC<{ readonly start: number }> = ({ start }) => {
   const frame = useCurrentFrame();
   return (
     <Interactive.Div
@@ -31,8 +27,8 @@ const Logo: FC = () => {
         top: 150,
         width: LOGO_SIZE,
         height: LOGO_SIZE,
-        opacity: getAppearance(frame, logoCue),
-        scale: interpolate(frame, [logoCue, logoCue + ENTER_FRAMES], [0.6, 1], {
+        opacity: getAppearance(frame, start),
+        scale: interpolate(frame, [start, start + ENTER_FRAMES], [0.6, 1], {
           ...clamp,
           easing: easings.enter,
           output: 'perceptual-scale',
@@ -50,11 +46,11 @@ type TextBlockProps = {
   readonly top: number;
   readonly color: string;
   readonly fontFamily: string;
-  readonly children: ReactNode;
+  readonly text: string;
 };
 
 /** A text block on the shared left edge that rises into place from `start`. */
-const TextBlock: FC<TextBlockProps> = ({ name, start, top, color, fontFamily, children }) => {
+const TextBlock: FC<TextBlockProps> = ({ name, start, top, color, fontFamily, text }) => {
   const frame = useCurrentFrame();
   return (
     <Interactive.Div
@@ -69,7 +65,7 @@ const TextBlock: FC<TextBlockProps> = ({ name, start, top, color, fontFamily, ch
         fontWeight: 600,
         letterSpacing: '-0.03em',
         lineHeight: 1.1,
-        whiteSpace: 'nowrap',
+        whiteSpace: 'pre',
         opacity: getAppearance(frame, start),
         translate: interpolate(frame, [start, start + ENTER_FRAMES], ['0px 32px', '0px 0px'], {
           ...clamp,
@@ -77,28 +73,35 @@ const TextBlock: FC<TextBlockProps> = ({ name, start, top, color, fontFamily, ch
         }),
       }}
     >
-      {children}
+      {text}
     </Interactive.Div>
   );
 };
 
 /** The closing scene: the logo, the promise and where to start, beside a project that finishes itself. */
-export const Scene7: FC = () => (
-  <SceneFrame>
-    <ProjectMap
-      outlineStart={statement.start}
-      outlineEnd={statement.start + 0.6 * (statement.end - statement.start)}
-      completionStart={invitation.start}
-      completionEnd={getSceneFrames(scene)}
-    />
-    <Logo />
-    <TextBlock name="Statement" start={statement.start} top={474} color={colors.text} fontFamily={fonts.heading}>
-      Hand over the whole project,
-      <br />
-      not a task.
-    </TextBlock>
-    <TextBlock name="Website" start={invitation.start} top={692} color={colors.accent} fontFamily={fonts.body}>
-      taco3064.github.io/gh-nibfin
-    </TextBlock>
-  </SceneFrame>
-);
+export const Scene7: FC<{ readonly language: Language }> = ({ language }) => {
+  const scene = inLanguage(getScene('Scene7'), language);
+  const beats = getBeats(scene);
+  return (
+    <SceneFrame>
+      <ProjectMap beats={beats} />
+      <Logo start={beats.logo} />
+      <TextBlock
+        name="Statement"
+        start={beats.statement}
+        top={474}
+        color={colors.text}
+        fontFamily={fonts.heading}
+        text={scene.texts.statement}
+      />
+      <TextBlock
+        name="Website"
+        start={beats.website}
+        top={692}
+        color={colors.accent}
+        fontFamily={fonts.body}
+        text="taco3064.github.io/gh-nibfin"
+      />
+    </SceneFrame>
+  );
+};

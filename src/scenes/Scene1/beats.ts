@@ -1,5 +1,5 @@
 import { FPS } from '../../storyboard';
-import type { Scene } from '../../storyboard';
+import type { LocalizedScene } from '../../storyboard';
 import { getLogoCueFrame, getSentenceTimings } from '../../timing';
 import type { VoiceManifest } from '../../timing';
 
@@ -33,7 +33,7 @@ export type Beats = {
 };
 
 /** Derives every beat from the narration, so the animation follows the sentences when they change length. */
-export const getBeats = (scene: Scene, manifest?: VoiceManifest | null): Beats => {
+export const getBeats = (scene: LocalizedScene, manifest?: VoiceManifest | null): Beats => {
   const [close, move, carry] = getSentenceTimings(scene, manifest);
   const logoStart = getLogoCueFrame(scene, manifest);
   const carryStart = logoStart + LOGO_SETTLE_FRAMES;

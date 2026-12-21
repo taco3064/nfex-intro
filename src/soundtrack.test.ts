@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BED_DUCKED_VOLUME, BED_OPEN_VOLUME, getBedVolume, NARRATION_VOLUME } from './mix';
-import { FPS, getScene, storyboard } from './storyboard';
+import { FPS, getScene, inLanguage, LANGUAGES, storyboard } from './storyboard';
 import { getLogoCueFrame, getSceneFrames, getSceneStartFrame, getSentenceTimings, TOTAL_FRAMES } from './timing';
 
 type Wav = {
@@ -40,8 +40,8 @@ const getBedSamples = (startFrame: number, endFrame: number): Float64Array =>
   bed.samples.subarray(startFrame * samplesPerFrame, endFrame * samplesPerFrame);
 
 const sentences = storyboard.flatMap((scene) => {
-  const sceneStart = getSceneStartFrame(scene.id);
-  return getSentenceTimings(scene).map(({ id, start, end }) => ({
+  const sceneStart = getSceneStartFrame(scene.id, 'en');
+  return getSentenceTimings(inLanguage(scene, 'en')).map(({ id, start, end }) => ({
     id,
     start: sceneStart + start,
     end: sceneStart + end,
@@ -115,12 +115,14 @@ describe('logo sounds', () => {
   it.each([
     ['Scene1', 'logo-intro'],
     ['Scene7', 'logo-outro'],
-  ] as const)('%s has %s, which is audible and ends inside the scene', (sceneId, name) => {
+  ] as const)('%s has %s, which is audible and ends inside the scene in every language', (sceneId, name) => {
     const { channels, sampleRate, samples } = readWav(`public/music/${name}.wav`);
     expect(channels).toBe(2);
     expect(toDecibels(getRms(samples))).toBeGreaterThan(-40);
-    const scene = getScene(sceneId);
     const seconds = samples.length / channels / sampleRate;
-    expect(getLogoCueFrame(scene) + seconds * FPS).toBeLessThanOrEqual(getSceneFrames(scene));
+    for (const language of LANGUAGES) {
+      const scene = inLanguage(getScene(sceneId), language);
+      expect(getLogoCueFrame(scene) + seconds * FPS, language).toBeLessThanOrEqual(getSceneFrames(scene));
+    }
   });
 });

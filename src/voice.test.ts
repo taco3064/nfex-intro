@@ -2,9 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readVoiceClips, readVoiceManifests } from '../voice-manifest.config';
 import { getFingerprint } from './fingerprint';
-import { FPS, getNarration, LANGUAGES, storyboard } from './storyboard';
+import { FPS, getNarration, inLanguage, LANGUAGES, storyboard } from './storyboard';
 import type { Language, Scene } from './storyboard';
-import { countChineseWords, countWords, getNarrationFrames, getSceneFrames, getSentenceTimings } from './timing';
+import { countChineseWords, countWords, getSentenceTimings } from './timing';
 
 const manifests = readVoiceManifests();
 
@@ -14,10 +14,6 @@ const speakingRates: Record<Language, { count: (text: string) => number; min: nu
   'en': { count: countWords, min: 140, max: 170 },
   'zh-TW': { count: countChineseWords, min: 200, max: 260 },
 };
-
-/** The scene as one language speaks it. */
-const inLanguage = (scene: Scene, language: Language): Scene =>
-  ({ ...scene, narration: getNarration(scene, language) });
 
 /** Reads the length from the header, which the voice script always writes as one 44-byte block. */
 const readWavSeconds = (path: string): number => {
@@ -66,15 +62,6 @@ describe('Traditional Chinese translation', () => {
     ).toBe(fingerprint);
   });
 
-  it('can be spoken in a film of at most 80 seconds', () => {
-    // Every scene needs at least its narration plus 1 second.
-    const frames = storyboard.reduce(
-      (sum, scene) => sum + getNarrationFrames(inLanguage(scene, 'zh-TW'), manifests['zh-TW']) + FPS,
-      0,
-    );
-    expect(frames).toBeLessThanOrEqual(80 * FPS);
-  });
-
   it('is an error to ask for when a sentence has none', () => {
     const scene: Scene = { ...storyboard[0], narration: [{ id: 'scene1-1', text: 'Close the chat.' }] };
     expect(() => getNarration(scene, 'zh-TW')).toThrow('"scene1-1" has no zh-TW translation');
@@ -102,8 +89,4 @@ describe.each(LANGUAGES)('%s narration with the measured clips', (language) => {
     expect(rate).toBeGreaterThanOrEqual(min);
     expect(rate).toBeLessThanOrEqual(max);
   });
-});
-
-it.each(storyboard)('$id is at least its English narration plus 1 second', (scene) => {
-  expect(getSceneFrames(scene)).toBeGreaterThanOrEqual(getNarrationFrames(scene, manifests.en) + FPS);
 });
