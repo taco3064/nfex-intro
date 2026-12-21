@@ -31,7 +31,7 @@ Because the film is code, changing it works like changing software. Edit a rule 
 | Music and logo sounds | Synthesized by a script, ducked under the narration |
 | Loudness | The finished film is set to -14 LUFS |
 
-The film has an English and a Traditional Chinese version with the same scenes. English is the only source of the copy: when an English line changes, the Chinese translation and voice follow. The Chinese version has its narration and logo sounds, but no music yet.
+The film has an English and a Traditional Chinese version with the same scenes. English is the only source of the copy: when an English line changes, the Chinese translation and voice follow.
 
 ## Scripts
 
@@ -45,7 +45,7 @@ Run `npm ci` first. Node 22.18 or newer is required.
 | `npm run render` | Renders the English film to `out/intro.mp4`, then the Chinese one to `out/intro-zh-TW.mp4`, and sets their final loudness |
 | `npm run stills` | Renders the start, middle and end of each scene in both languages to `out/stills/`, such as `Scene1-start.png` and `Scene1ZhTW-start.png` |
 | `npm run voice` | Generates the narration clips of both languages, with their lengths, in `public/voice/<language>/` |
-| `npm run music` | Synthesizes the music bed and the two logo sounds in `public/music/` |
+| `npm run music` | Synthesizes one music bed per language, `bed-en.wav` and `bed-zh-TW.wav`, and the two logo sounds in `public/music/` |
 
 `src/storyboard.ts` holds each scene's length per language, and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
 
@@ -65,7 +65,7 @@ npm run voice -- zh-TW
 
 Both models run on the CPU. They are downloaded on first use and cached in `node_modules/`. English takes a few minutes. Chinese takes about 15 to 60 minutes and 2 GB of memory. If the Chinese voice misreads a sentence, change that sentence's seed in `scripts/voice/breezyvoice.mjs` and generate the language again.
 
-The music files are committed as well. Run `npm run music` again after changing the English film's length or `scripts/music.mjs`, then commit the result. The volumes of the narration, the music and the logo sounds are in `src/mix.ts`.
+The music files are committed as well. Each film has its own music bed, exactly as long as the film. Run `npm run music` again after changing the length of either film or `scripts/music.mjs`, then commit the result. `npm test` fails while a bed does not match its film's length. The volumes of the narration, the music and the logo sounds are in `src/mix.ts`.
 
 `npm run render` has two steps for each language:
 
@@ -73,6 +73,8 @@ The music files are committed as well. Run `npm run music` again after changing 
 | --- | --- | --- | --- | --- |
 | English | `Intro` | `render:mix` writes `out/mix.mp4` | `render:loudness` | `out/intro.mp4` |
 | Traditional Chinese | `IntroZhTW` | `render:mix:zh-TW` writes `out/mix-zh-TW.mp4` | `render:loudness:zh-TW` | `out/intro-zh-TW.mp4` |
+
+The two loudness steps aim at different values, because the one-pass filter ends up about 1 LU below its target for the English film and almost on it for the Chinese one. With -13 for English and -14 for Chinese, both films come out close to -14 LUFS.
 
 Studio previews and the `out/mix` files are not at the final loudness. Renderer options go to the `render:mix` scripts, not to `render`. For example, if the browser crashes during a render, lower the concurrency:
 

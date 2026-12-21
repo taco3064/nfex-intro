@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { BED_DUCKED_VOLUME, BED_OPEN_VOLUME, getBedVolume, NARRATION_VOLUME } from './mix';
 import { FPS, getScene, inLanguage, LANGUAGES, storyboard } from './storyboard';
-import { getLogoCueFrame, getSceneFrames, getSceneStartFrame, getSentenceTimings, TOTAL_FRAMES } from './timing';
+import { getLogoCueFrame, getSceneFrames, getSceneStartFrame, getSentenceTimings, getTotalFrames } from './timing';
 
 type Wav = {
   readonly channels: number;
@@ -32,82 +32,85 @@ const getRms = (samples: Float64Array): number =>
 
 const toDecibels = (level: number): number => 20 * Math.log10(level);
 
-const bed = readWav('public/music/bed.wav');
-const samplesPerFrame = (bed.sampleRate / FPS) * bed.channels;
+describe.each(LANGUAGES)('%s film', (language) => {
+  const bed = readWav(`public/music/bed-${language}.wav`);
+  const totalFrames = getTotalFrames(language);
+  const samplesPerFrame = (bed.sampleRate / FPS) * bed.channels;
 
-/** The bed's samples from one film frame up to another, before any playback volume. */
-const getBedSamples = (startFrame: number, endFrame: number): Float64Array =>
-  bed.samples.subarray(startFrame * samplesPerFrame, endFrame * samplesPerFrame);
+  /** The bed's samples from one film frame up to another, before any playback volume. */
+  const getBedSamples = (startFrame: number, endFrame: number): Float64Array =>
+    bed.samples.subarray(startFrame * samplesPerFrame, endFrame * samplesPerFrame);
 
-const sentences = storyboard.flatMap((scene) => {
-  const sceneStart = getSceneStartFrame(scene.id, 'en');
-  return getSentenceTimings(inLanguage(scene, 'en')).map(({ id, start, end }) => ({
-    id,
-    start: sceneStart + start,
-    end: sceneStart + end,
-  }));
-});
-
-describe('music bed', () => {
-  const fadeStart = TOTAL_FRAMES - 2 * FPS;
-
-  it('is stereo and exactly as long as the film', () => {
-    expect(bed.channels).toBe(2);
-    expect(bed.samples.length).toBe(TOTAL_FRAMES * samplesPerFrame);
+  const sentences = storyboard.flatMap((scene) => {
+    const sceneStart = getSceneStartFrame(scene.id, language);
+    return getSentenceTimings(inLanguage(scene, language)).map(({ id, start, end }) => ({
+      id,
+      start: sceneStart + start,
+      end: sceneStart + end,
+    }));
   });
 
-  it('has no silent stretch before the fade-out', () => {
-    // Windows of 0.1 s.
-    for (let frame = 0; frame < fadeStart; frame += 3) {
-      expect(toDecibels(getRms(getBedSamples(frame, frame + 3))), `frame ${frame}`).toBeGreaterThan(-40);
-    }
-  });
+  describe('music bed', () => {
+    const fadeStart = totalFrames - 2 * FPS;
 
-  it('falls to zero over the last 2 seconds', () => {
-    const levels = [0, 1, 2, 3].map((part) => {
-      const start = fadeStart + (part * FPS) / 2;
-      return getRms(getBedSamples(start, start + FPS / 2));
+    it('is stereo and exactly as long as the film', () => {
+      expect(bed.channels).toBe(2);
+      expect(bed.samples.length).toBe(totalFrames * samplesPerFrame);
     });
-    const before = getRms(getBedSamples(fadeStart - FPS / 2, fadeStart));
-    [before, ...levels].slice(1).forEach((level, index) => {
-      expect(level).toBeLessThan([before, ...levels][index]);
-    });
-    expect(toDecibels(levels[3] / before)).toBeLessThan(-20);
-    expect([...bed.samples.slice(-bed.channels)].every(sample => sample === 0)).toBe(true);
-  });
-});
 
-describe('ducking', () => {
-  it.each(sentences)('keeps the bed at least 12 dB below $id', ({ id, start, end }) => {
-    const voice = getRms(readWav(`public/voice/en/${id}.wav`).samples) * NARRATION_VOLUME;
-    const played = getBedSamples(start, end)
-      .map((sample, index) => sample * getBedVolume(start + Math.floor(index / samplesPerFrame)));
-    expect(toDecibels(voice / getRms(played))).toBeGreaterThanOrEqual(12);
-  });
-
-  it('is complete on every frame of every sentence', () => {
-    for (const { start, end } of sentences) {
-      for (let frame = start; frame < end; frame += 1) {
-        expect(getBedVolume(frame), `frame ${frame}`).toBe(BED_DUCKED_VOLUME);
+    it('has no silent stretch before the fade-out', () => {
+      // Windows of 0.1 s.
+      for (let frame = 0; frame < fadeStart; frame += 3) {
+        expect(toDecibels(getRms(getBedSamples(frame, frame + 3))), `frame ${frame}`).toBeGreaterThan(-40);
       }
-    }
-  });
-
-  it('stays through the pauses inside a scene and opens between scenes and at the end', () => {
-    sentences.slice(1).forEach(({ id, start }, index) => {
-      const previous = sentences[index];
-      const pause = Array.from({ length: start - previous.end }, (_, offset) => getBedVolume(previous.end + offset));
-      const isSameScene = id.split('-')[0] === previous.id.split('-')[0];
-      expect(Math.max(...pause), id).toBeCloseTo(isSameScene ? BED_DUCKED_VOLUME : BED_OPEN_VOLUME);
     });
-    expect(getBedVolume(TOTAL_FRAMES - 1)).toBeCloseTo(BED_OPEN_VOLUME);
+
+    it('falls to zero over the last 2 seconds', () => {
+      const levels = [0, 1, 2, 3].map((part) => {
+        const start = fadeStart + (part * FPS) / 2;
+        return getRms(getBedSamples(start, start + FPS / 2));
+      });
+      const before = getRms(getBedSamples(fadeStart - FPS / 2, fadeStart));
+      [before, ...levels].slice(1).forEach((level, index) => {
+        expect(level).toBeLessThan([before, ...levels][index]);
+      });
+      expect(toDecibels(levels[3] / before)).toBeLessThan(-20);
+      expect([...bed.samples.slice(-bed.channels)].every(sample => sample === 0)).toBe(true);
+    });
   });
 
-  it('never jumps by more than 1 dB from one frame to the next', () => {
-    for (let frame = 1; frame < TOTAL_FRAMES; frame += 1) {
-      const step = toDecibels(getBedVolume(frame) / getBedVolume(frame - 1));
-      expect(Math.abs(step), `frame ${frame}`).toBeLessThanOrEqual(1);
-    }
+  describe('ducking', () => {
+    it.each(sentences)('keeps the bed at least 12 dB below $id', ({ id, start, end }) => {
+      const voice = getRms(readWav(`public/voice/${language}/${id}.wav`).samples) * NARRATION_VOLUME;
+      const played = getBedSamples(start, end)
+        .map((sample, index) => sample * getBedVolume(start + Math.floor(index / samplesPerFrame), language));
+      expect(toDecibels(voice / getRms(played))).toBeGreaterThanOrEqual(12);
+    });
+
+    it('is complete on every frame of every sentence', () => {
+      for (const { start, end } of sentences) {
+        for (let frame = start; frame < end; frame += 1) {
+          expect(getBedVolume(frame, language), `frame ${frame}`).toBe(BED_DUCKED_VOLUME);
+        }
+      }
+    });
+
+    it('stays through the pauses inside a scene and opens between scenes and at the end', () => {
+      sentences.slice(1).forEach(({ id, start }, index) => {
+        const previous = sentences[index];
+        const pause = Array.from({ length: start - previous.end }, (_, offset) => getBedVolume(previous.end + offset, language));
+        const isSameScene = id.split('-')[0] === previous.id.split('-')[0];
+        expect(Math.max(...pause), id).toBeCloseTo(isSameScene ? BED_DUCKED_VOLUME : BED_OPEN_VOLUME);
+      });
+      expect(getBedVolume(totalFrames - 1, language)).toBeCloseTo(BED_OPEN_VOLUME);
+    });
+
+    it('never jumps by more than 1 dB from one frame to the next', () => {
+      for (let frame = 1; frame < totalFrames; frame += 1) {
+        const step = toDecibels(getBedVolume(frame, language) / getBedVolume(frame - 1, language));
+        expect(Math.abs(step), `frame ${frame}`).toBeLessThanOrEqual(1);
+      }
+    });
   });
 });
 

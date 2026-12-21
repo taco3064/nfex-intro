@@ -1,12 +1,12 @@
-// Synthesizes the film's music bed and the two logo sounds into public/music/. The files are
-// committed; rendering only plays them. The bed's length comes from the storyboard, so this
-// must run again when the film's length changes.
+// Synthesizes a music bed for each language's film and the two logo sounds into public/music/.
+// The files are committed; rendering only plays them. Each bed's length comes from the
+// storyboard, so this must run again when the length of either film changes.
 import { Buffer } from 'node:buffer';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FPS } from '../src/storyboard.ts';
-import { TOTAL_FRAMES } from '../src/timing.ts';
+import { FPS, LANGUAGES } from '../src/storyboard.ts';
+import { getTotalFrames } from '../src/timing.ts';
 
 const SAMPLE_RATE = 48000;
 const FADE_OUT_SECONDS = 2;
@@ -83,8 +83,9 @@ const addPulseNote = (track, note, start, pan) => {
   });
 };
 
-const createBed = () => {
-  const seconds = TOTAL_FRAMES / FPS;
+/** The music for one language's film, exactly as long as that film. */
+const createBed = (language) => {
+  const seconds = getTotalFrames(language) / FPS;
   const track = createTrack(Math.round(seconds * SAMPLE_RATE));
   const chordCount = Math.max(1, Math.round(seconds / APPROXIMATE_CHORD_SECONDS));
   const chordSeconds = seconds / chordCount;
@@ -160,7 +161,7 @@ const encodeWav = (track, peak) => {
 
 // Everything is built in memory first, so a failure leaves the existing files alone.
 const files = {
-  'bed.wav': encodeWav(createBed(), BED_PEAK),
+  ...Object.fromEntries(LANGUAGES.map(language => [`bed-${language}.wav`, encodeWav(createBed(language), BED_PEAK)])),
   'logo-intro.wav': encodeWav(createLogoSound(LOGO_INTRO_NOTES), LOGO_PEAK),
   'logo-outro.wav': encodeWav(createLogoSound(LOGO_OUTRO_NOTES), LOGO_PEAK),
 };

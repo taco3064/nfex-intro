@@ -21,17 +21,21 @@ const LogoSound: FC<{ readonly sceneId: SceneId; readonly language: Language; re
   </Sequence>
 );
 
-const MusicBed: FC = () => (
-  <Audio name="Music bed" src={staticFile('music/bed.wav')} volume={getBedVolume(useCurrentFrame())} />
+const MusicBed: FC<{ readonly language: Language }> = ({ language }) => (
+  <Audio
+    name="Music bed"
+    src={staticFile(`music/bed-${language}.wav`)}
+    volume={getBedVolume(useCurrentFrame(), language)}
+  />
 );
 
 /**
  * The sounds of the two logo entrances, and the music, quieter while the narration speaks.
- * bed.wav is made for the English film's length and timing, so only that film plays it.
+ * Each language's film has its own bed, made for its length and ducked under its narration.
  */
 export const Soundtrack: FC<{ readonly language: Language }> = ({ language }) => (
   <>
-    {language === 'en' && <MusicBed />}
+    <MusicBed language={language} />
     <LogoSound sceneId="Scene1" language={language} file="logo-intro.wav" />
     <LogoSound sceneId="Scene7" language={language} file="logo-outro.wav" />
   </>

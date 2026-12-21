@@ -111,6 +111,3 @@ export const getSceneStartFrame = (id: SceneId, language: Language): number =>
 
 /** The length of one language's film. */
 export const getTotalFrames = (language: Language): number => addUpFrames(storyboard, language);
-
-/** The length of the English film, which the music bed is made for. */
-export const TOTAL_FRAMES = getTotalFrames('en');
