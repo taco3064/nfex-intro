@@ -44,7 +44,7 @@ export const Narration: FC = () => storyboard.flatMap(scene =>
       from={getSceneStartFrame(scene.id) + start}
       durationInFrames={end - start}
     >
-      <Audio src={staticFile(`voice/${id}.wav`)} volume={NARRATION_VOLUME} />
+      <Audio src={staticFile(`voice/en/${id}.wav`)} volume={NARRATION_VOLUME} />
       <Caption text={text} />
     </Sequence>
   )));

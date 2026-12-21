@@ -11,6 +11,8 @@ export default defineConfig(
   stylistic.configs.customize({ indent: 2, quotes: 'single', semi: true, jsx: true }),
   {
     files: ['scripts/**/*.mjs'],
-    languageOptions: { globals: { console: 'readonly', URL: 'readonly' } },
+    languageOptions: { globals: Object.fromEntries(
+      ['Buffer', 'console', 'fetch', 'process', 'TextEncoder', 'URL'].map(name => [name, 'readonly']),
+    ) },
   },
 );

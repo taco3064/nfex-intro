@@ -48,7 +48,7 @@ const replaceAt = (cue: number, leave: number | null): TextSpan => {
  */
 export const getScene2Cues = (
   scene: Scene,
-  manifest: VoiceManifest | null = __VOICE_MANIFEST__,
+  manifest: VoiceManifest | null = __VOICE_MANIFEST__.en,
 ): Scene2Cues => {
   const [first, second, third] = getSentenceTimings(scene, manifest);
   const thirdRule = midpoint(second);

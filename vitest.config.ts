@@ -1,9 +1,9 @@
 import { defineConfig } from 'vitest/config';
-import { readVoiceManifest } from './voice-manifest.config.ts';
+import { readVoiceManifests } from './voice-manifest.config.ts';
 
 export default defineConfig({
   define: {
-    __VOICE_MANIFEST__: JSON.stringify(readVoiceManifest()),
+    __VOICE_MANIFEST__: JSON.stringify(readVoiceManifests()),
   },
   test: {
     include: ['src/**/*.test.ts'],

@@ -1,0 +1,86 @@
+{
+  "scene1-1": {
+    "seconds": 1.117,
+    "fingerprint": "3c97436ad007"
+  },
+  "scene1-2": {
+    "seconds": 1.648,
+    "fingerprint": "b5d8ec9a5a9a"
+  },
+  "scene1-3": {
+    "seconds": 3.751,
+    "fingerprint": "befa0199330b"
+  },
+  "scene2-1": {
+    "seconds": 2.199,
+    "fingerprint": "ed16691f9c52"
+  },
+  "scene2-2": {
+    "seconds": 3.603,
+    "fingerprint": "12a2300dab89"
+  },
+  "scene2-3": {
+    "seconds": 1.423,
+    "fingerprint": "af70f5f7b85a"
+  },
+  "scene3-1": {
+    "seconds": 2.033,
+    "fingerprint": "47c7bca0d501"
+  },
+  "scene3-2": {
+    "seconds": 4.101,
+    "fingerprint": "16fa108b9b14"
+  },
+  "scene3-3": {
+    "seconds": 2.279,
+    "fingerprint": "88ab2eea4676"
+  },
+  "scene4-1": {
+    "seconds": 2.15,
+    "fingerprint": "530e8bf53203"
+  },
+  "scene4-2": {
+    "seconds": 3.316,
+    "fingerprint": "2bc54877029c"
+  },
+  "scene4-3": {
+    "seconds": 3.789,
+    "fingerprint": "5bd95796b21c"
+  },
+  "scene5-1": {
+    "seconds": 4.2,
+    "fingerprint": "2c7e025280ca"
+  },
+  "scene5-2": {
+    "seconds": 3.314,
+    "fingerprint": "f6456b9a73b9"
+  },
+  "scene5-3": {
+    "seconds": 1.9,
+    "fingerprint": "ecf09deb0547"
+  },
+  "scene6-1": {
+    "seconds": 1.691,
+    "fingerprint": "883d7278c504"
+  },
+  "scene6-2": {
+    "seconds": 4.037,
+    "fingerprint": "2d62b09377bd"
+  },
+  "scene6-3": {
+    "seconds": 2.187,
+    "fingerprint": "46a0fb35e14a"
+  },
+  "scene7-1": {
+    "seconds": 1.315,
+    "fingerprint": "964c0c874179"
+  },
+  "scene7-2": {
+    "seconds": 2.647,
+    "fingerprint": "9244248d6136"
+  },
+  "scene7-3": {
+    "seconds": 2.463,
+    "fingerprint": "09455de34fa4"
+  }
+}

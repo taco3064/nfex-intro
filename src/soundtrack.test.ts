@@ -79,7 +79,7 @@ describe('music bed', () => {
 
 describe('ducking', () => {
   it.each(sentences)('keeps the bed at least 12 dB below $id', ({ id, start, end }) => {
-    const voice = getRms(readWav(`public/voice/${id}.wav`).samples) * NARRATION_VOLUME;
+    const voice = getRms(readWav(`public/voice/en/${id}.wav`).samples) * NARRATION_VOLUME;
     const played = getBedSamples(start, end)
       .map((sample, index) => sample * getBedVolume(start + Math.floor(index / samplesPerFrame)));
     expect(toDecibels(voice / getRms(played))).toBeGreaterThanOrEqual(12);
