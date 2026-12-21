@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import { FPS, getScene } from '../../storyboard';
+import { getNarrationFrames, getSceneFrames, getSentenceTimings } from '../../timing';
+import type { VoiceManifest } from '../../timing';
+import { CARD_IN_FRAMES, getBeats, LOOP_CLOSE_FRAMES } from './beats';
+
+const scene = getScene('Scene5');
+
+/** Clip lengths as if every sentence were spoken at one rate. */
+const spokenAt = (wordsPerMinute: number): VoiceManifest => Object.fromEntries(
+  scene.narration.map(({ id, text }) => [id, (text.split(/\s+/).length / wordsPerMinute) * 60]),
+);
+
+const uneven: VoiceManifest = { 'scene5-1': 4.137, 'scene5-2': 3.021, 'scene5-3': 2.218 };
+
+const cases: [string, VoiceManifest | null, number][] = [
+  ['estimated clips', null, getSceneFrames(scene)],
+  ['fast clips', spokenAt(170), getSceneFrames(scene)],
+  ['slow clips', spokenAt(140), getSceneFrames(scene)],
+  ['uneven clips', uneven, getSceneFrames(scene)],
+  // A scene must be at least its narration plus 1 second long.
+  ['the shortest scene the narration allows', uneven, getNarrationFrames(scene, uneven) + FPS],
+  ['a scene 2 seconds longer than now', null, getSceneFrames(scene) + 2 * FPS],
+];
+
+describe.each(cases)('scene 5 beats with %s', (_, manifest, sceneFrames) => {
+  const timings = getSentenceTimings(scene, manifest);
+  const beats = getBeats(timings, sceneFrames);
+  const frames = Object.values(beats);
+
+  it('happen in order', () => {
+    frames.slice(1).forEach((frame, index) => expect(frame).toBeGreaterThan(frames[index]));
+  });
+
+  it('finish before the last frame of the scene', () => {
+    expect(beats.loopClosed + LOOP_CLOSE_FRAMES).toBeLessThanOrEqual(sceneFrames - 1);
+  });
+
+  it('start within 0.5 s of each sentence', () => {
+    for (const { start, end } of timings) {
+      const first = frames.find(frame => frame >= start && frame < end);
+      expect(first).toBeDefined();
+      expect(Number(first) - start).toBeLessThanOrEqual(0.5 * FPS);
+    }
+  });
+
+  it('never leave the picture still for more than 3 s', () => {
+    const changes = [0, ...frames, sceneFrames];
+    changes.slice(1).forEach((frame, index) =>
+      expect(frame - changes[index]).toBeLessThanOrEqual(3 * FPS));
+  });
+
+  it('keep the card readable for at least 2 s', () => {
+    expect(sceneFrames - (beats.cardIn + CARD_IN_FRAMES)).toBeGreaterThanOrEqual(2 * FPS);
+  });
+});
