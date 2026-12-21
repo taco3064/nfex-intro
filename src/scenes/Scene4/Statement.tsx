@@ -39,7 +39,9 @@ export const Statement: FC<{ readonly beats: Beats }> = ({ beats }) => {
         whiteSpace: 'nowrap',
       }}
     >
-      <Line name="Statement line 1" enter={beats.statementFirstLine}>Runs on your own machine,</Line>
+      <Line name="Statement line 1" enter={beats.statementFirstLine}>
+        The work runs on your own machine,
+      </Line>
       <Line name="Statement line 2" enter={beats.statementSecondLine}>
         {'with '}
         <span style={{ position: 'relative', display: 'inline-block' }}>
