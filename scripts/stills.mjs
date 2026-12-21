@@ -1,4 +1,5 @@
-// Renders the first, middle and last frame of every scene to out/stills/.
+// Renders the first, middle and last frame of every scene, in both languages, to out/stills/.
+// The files are named after the compositions, such as Scene1-start.png and Scene1ZhTW-start.png.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

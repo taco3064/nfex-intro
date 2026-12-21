@@ -1,14 +1,14 @@
 import type { FC } from 'react';
 import { Interactive, interpolate, useCurrentFrame } from 'remotion';
 import { SceneFrame } from '../../components/SceneFrame';
-import { getScene } from '../../storyboard';
+import { getScene, inLanguage } from '../../storyboard';
+import type { Language } from '../../storyboard';
 import { colors, easings, fonts, fontSizes } from '../../theme';
 import { getScene2Cues } from './cues';
+import type { Scene2Cues, TextSpan } from './cues';
 import { DocumentLine } from './DocumentLine';
 import { getReveal } from './reveal';
 import { Rule } from './Rule';
-
-const cues = getScene2Cues(getScene('Scene2'));
 
 const SHEET_WIDTH = 980;
 const SHEET_HEIGHT = 780;
@@ -16,7 +16,12 @@ const GAP = 104;
 const SHEET_RADIUS = 20;
 const LINE_WIDTH = 8;
 
-const Sheet: FC = () => (
+type SheetProps = {
+  readonly cues: Scene2Cues;
+  readonly texts: Readonly<Record<'rule1' | 'rule2' | 'rule3', string>>;
+};
+
+const Sheet: FC<SheetProps> = ({ cues, texts }) => (
   <Interactive.Div
     name="Spec document"
     style={{
@@ -45,26 +50,14 @@ const Sheet: FC = () => (
         Proposal
       </div>
     </DocumentLine>
-    <Rule id="R1.1" span={cues.rule1} accentUntil={cues.rule2.enter} bars={[400, 330]}>
-      Guests can
-      <br />
-      check out.
-    </Rule>
-    <Rule id="R1.2" span={cues.rule2} accentUntil={cues.rule3.enter} bars={[430, 500]}>
-      Every order
-      <br />
-      gets a receipt.
-    </Rule>
-    <Rule id="R1.3" span={cues.rule3} accentUntil={cues.line.start} bars={[470, 300]}>
-      Refunds take
-      <br />
-      one click.
-    </Rule>
+    <Rule id="R1.1" span={cues.rule1} accentUntil={cues.rule2.enter} bars={[400, 330]} text={texts.rule1} />
+    <Rule id="R1.2" span={cues.rule2} accentUntil={cues.rule3.enter} bars={[430, 500]} text={texts.rule2} />
+    <Rule id="R1.3" span={cues.rule3} accentUntil={cues.line.start} bars={[470, 300]} text={texts.rule3} />
   </Interactive.Div>
 );
 
-const Label: FC = () => {
-  const reveal = getReveal(useCurrentFrame(), cues.label);
+const Label: FC<{ readonly span: TextSpan; readonly text: string }> = ({ span, text }) => {
+  const reveal = getReveal(useCurrentFrame(), span);
   return (
     <Interactive.Div
       name="Label"
@@ -77,21 +70,19 @@ const Label: FC = () => {
         fontWeight: 600,
         letterSpacing: '-0.04em',
         lineHeight: 1,
-        whiteSpace: 'nowrap',
+        whiteSpace: 'pre',
         opacity: reveal,
         translate: `${(1 - reveal) * 48}px 0px`,
       }}
     >
-      One source
-      <br />
-      of truth
+      {text}
     </Interactive.Div>
   );
 };
 
 /** Runs from the label to the document, then along the document's whole edge. */
-const ConnectingLine: FC = () => {
-  const progress = interpolate(useCurrentFrame(), [cues.line.start, cues.line.end], [0, 1], {
+const ConnectingLine: FC<Scene2Cues['line']> = ({ start, end }) => {
+  const progress = interpolate(useCurrentFrame(), [start, end], [0, 1], {
     easing: easings.move,
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -129,13 +120,17 @@ const ConnectingLine: FC = () => {
 };
 
 /** A spec document fills with numbered rules, then is named the one source of truth. */
-export const Scene2: FC = () => (
-  <SceneFrame>
-    {/* Sits above the middle of the frame, which leaves the bottom free for captions. */}
-    <div style={{ position: 'relative', height: SHEET_HEIGHT, marginBottom: 112 }}>
-      <Sheet />
-      <Label />
-      <ConnectingLine />
-    </div>
-  </SceneFrame>
-);
+export const Scene2: FC<{ readonly language: Language }> = ({ language }) => {
+  const scene = inLanguage(getScene('Scene2'), language);
+  const cues = getScene2Cues(scene);
+  return (
+    <SceneFrame>
+      {/* Sits above the middle of the frame, which leaves the bottom free for captions. */}
+      <div style={{ position: 'relative', height: SHEET_HEIGHT, marginBottom: 112 }}>
+        <Sheet cues={cues} texts={scene.texts} />
+        <Label span={cues.label} text={scene.texts.label} />
+        <ConnectingLine {...cues.line} />
+      </div>
+    </SceneFrame>
+  );
+};

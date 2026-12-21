@@ -27,11 +27,11 @@ Because the film is code, changing it works like changing software. Edit a rule 
 | --- | --- |
 | Scenes and animation | Remotion (React and TypeScript), seven scenes, 1920×1080 at 30 fps |
 | English narration | [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) through kokoro-js, run on the CPU, with on-screen captions |
-| Traditional Chinese narration | [BreezyVoice](https://huggingface.co/gnehs/BreezyVoice-ONNX), a Taiwanese-accented voice, run on the CPU with onnxruntime-node. The clips are made; the film does not use them yet |
+| Traditional Chinese narration | [BreezyVoice](https://huggingface.co/gnehs/BreezyVoice-ONNX), a Taiwanese-accented voice, run on the CPU with onnxruntime-node, with on-screen captions |
 | Music and logo sounds | Synthesized by a script, ducked under the narration |
 | Loudness | The finished film is set to -14 LUFS |
 
-A Traditional Chinese version is in progress. English is its only source: when an English line changes, the Chinese translation and voice follow.
+The film has an English and a Traditional Chinese version with the same scenes. English is the only source of the copy: when an English line changes, the Chinese translation and voice follow. The Chinese version has its narration and logo sounds, but no music yet.
 
 ## Scripts
 
@@ -41,20 +41,22 @@ Run `npm ci` first. Node 22.18 or newer is required.
 | --- | --- |
 | `npm run lint` | Checks the code with ESLint |
 | `npm run typecheck` | Checks the types |
-| `npm test` | Checks the film's length, timing and sound levels |
-| `npm run render` | Renders the film to `out/intro.mp4` and sets its final loudness |
-| `npm run stills` | Renders the start, middle and end of each scene to `out/stills/` |
+| `npm test` | Checks the length, timing and translations of both versions, and the sound levels |
+| `npm run render` | Renders the English film to `out/intro.mp4`, then the Chinese one to `out/intro-zh-TW.mp4`, and sets their final loudness |
+| `npm run stills` | Renders the start, middle and end of each scene in both languages to `out/stills/`, such as `Scene1-start.png` and `Scene1ZhTW-start.png` |
 | `npm run voice` | Generates the narration clips of both languages, with their lengths, in `public/voice/<language>/` |
 | `npm run music` | Synthesizes the music bed and the two logo sounds in `public/music/` |
 
-The narration clips are committed, and rendering only plays them. `src/storyboard.ts` holds every sentence in English with its Traditional Chinese translation. After changing a sentence, generate the clips of its language again and commit the result:
+`src/storyboard.ts` holds each scene's length per language, and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
+
+The narration clips are committed, and rendering only plays them. After changing a sentence, generate the clips of its language again and commit the result:
 
 ```sh
 npm run voice -- en
 npm run voice -- zh-TW
 ```
 
-`npm run voice` without a language does both. After changing an English sentence, also update its translation and the translation's `sourceFingerprint`; `npm test` prints the new value. `npm test` fails while a translation or a clip does not match its sentence.
+`npm run voice` without a language does both. `npm test` fails while a clip does not match its sentence.
 
 | Language | Folder | Model | License | Download |
 | --- | --- | --- | --- | --- |
@@ -63,12 +65,26 @@ npm run voice -- zh-TW
 
 Both models run on the CPU. They are downloaded on first use and cached in `node_modules/`. English takes a few minutes. Chinese takes about 15 to 60 minutes and 2 GB of memory. If the Chinese voice misreads a sentence, change that sentence's seed in `scripts/voice/breezyvoice.mjs` and generate the language again.
 
-The music files are committed as well. Run `npm run music` again after changing the film's length or `scripts/music.mjs`, then commit the result. The volumes of the narration, the music and the logo sounds are in `src/mix.ts`.
+The music files are committed as well. Run `npm run music` again after changing the English film's length or `scripts/music.mjs`, then commit the result. The volumes of the narration, the music and the logo sounds are in `src/mix.ts`.
 
-`npm run render` has two steps: `render:mix` renders the film to `out/mix.mp4`, and `render:loudness` writes `out/intro.mp4` at -14 LUFS. Studio previews and `out/mix.mp4` alone are therefore quieter than the finished film. Renderer options go to `render:mix`, not to `render`. For example, if the browser crashes during a render, lower the concurrency:
+`npm run render` has two steps for each language:
+
+| Language | Composition | Render | Set the loudness | Result |
+| --- | --- | --- | --- | --- |
+| English | `Intro` | `render:mix` writes `out/mix.mp4` | `render:loudness` | `out/intro.mp4` |
+| Traditional Chinese | `IntroZhTW` | `render:mix:zh-TW` writes `out/mix-zh-TW.mp4` | `render:loudness:zh-TW` | `out/intro-zh-TW.mp4` |
+
+Studio previews and the `out/mix` files are not at the final loudness. Renderer options go to the `render:mix` scripts, not to `render`. For example, if the browser crashes during a render, lower the concurrency:
 
 ```sh
 npm run render:mix -- --concurrency=2 && npm run render:loudness
+npm run render:mix:zh-TW -- --concurrency=2 && npm run render:loudness:zh-TW
+```
+
+Each scene is also a composition of its own, `Scene1` to `Scene7` in English and `Scene1ZhTW` to `Scene7ZhTW` in Chinese:
+
+```sh
+npx remotion render Scene3ZhTW out/scene3-zh-TW.mp4
 ```
 
 `npx remotion studio` opens a live preview.

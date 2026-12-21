@@ -1,3 +1,5 @@
+import type { Language } from '../../storyboard';
+
 /** A rectangle in frame coordinates (1920×1080). */
 export type Box = {
   readonly x: number;
@@ -5,6 +7,12 @@ export type Box = {
   readonly width: number;
   readonly height: number;
 };
+
+/** The request bubble fits each language's longer line with the same margin on both sides. */
+export const REQUEST = {
+  width: { 'en': 774, 'zh-TW': 576 } satisfies Record<Language, number>,
+  height: 144,
+} as const;
 
 /** Every Issue card has the same size, so a card can hide exactly behind the one it splits from. */
 export const CARD = { width: 824, height: 170 } as const;

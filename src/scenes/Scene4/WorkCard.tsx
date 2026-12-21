@@ -29,8 +29,13 @@ const Header: FC<{ readonly opacity: number; readonly children: ReactNode }> = (
   </div>
 );
 
+type WorkCardProps = {
+  readonly beats: Beats;
+  readonly texts: Readonly<Record<'issue' | 'merged', string>>;
+};
+
 /** One card for the whole scene: an Issue that becomes its merged PR. */
-export const WorkCard: FC<{ readonly beats: Beats }> = ({ beats }) => {
+export const WorkCard: FC<WorkCardProps> = ({ beats, texts }) => {
   const frame = useCurrentFrame();
   const [mergeStart, mergeEnd] = beats.merge;
   // The Issue's header is gone before the PR's appears, so the two never overlap.
@@ -95,14 +100,12 @@ export const WorkCard: FC<{ readonly beats: Beats }> = ({ beats }) => {
               borderRadius: 22,
             }}
           >
-            Merged
+            {texts.merged}
           </div>
         </Header>
       </div>
-      <div style={{ fontSize: fontSizes.label, fontWeight: 500, lineHeight: 1.2, whiteSpace: 'nowrap' }}>
-        Keep a shopper&apos;s cart
-        <br />
-        between visits
+      <div style={{ fontSize: fontSizes.label, fontWeight: 500, lineHeight: 1.2, whiteSpace: 'pre' }}>
+        {texts.issue}
       </div>
     </Interactive.Div>
   );

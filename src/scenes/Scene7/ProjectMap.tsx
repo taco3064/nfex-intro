@@ -1,7 +1,8 @@
 import type { FC } from 'react';
 import { AbsoluteFill, interpolate, interpolateColors, useCurrentFrame } from 'remotion';
-import { FPS, HEIGHT, WIDTH } from '../../storyboard';
+import { HEIGHT, WIDTH } from '../../storyboard';
 import { colors, easings } from '../../theme';
+import type { Beats, Completion } from './beats';
 
 type Rect = { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
 
@@ -44,11 +45,8 @@ const getConnectorPath = (from: Rect, to: Rect): string => {
   return `M ${startX} ${from.y + from.height} V ${to.y + to.height / 2} H ${endX}`;
 };
 
-type StepProps = {
+type StepProps = Completion & {
   readonly index: number;
-  /** The frame this card starts to complete, and how long that takes. */
-  readonly start: number;
-  readonly duration: number;
 };
 
 /** The line into a card. It fills just before its card completes, carrying the work along the path. */
@@ -104,16 +102,17 @@ const Card: FC<StepProps> = ({ index, start, duration }) => {
 
 type OutlineProps = {
   readonly start: number;
+  /** The frame where the outline, drawn around one card, starts to grow. */
+  readonly grow: number;
   /** The frame by which the outline holds the whole project. */
   readonly end: number;
   /** From here the accent belongs to the website address, so the outline steps back. */
   readonly neutralFrom: number;
 };
 
-const Outline: FC<OutlineProps> = ({ start, end, neutralFrom }) => {
+const Outline: FC<OutlineProps> = ({ start, grow, end, neutralFrom }) => {
   const frame = useCurrentFrame();
-  // Rest on the single card for a moment, so that "a task" is seen before "the whole project".
-  const grown = interpolate(frame, [start + 0.3 * (end - start), end], [0, 1], { ...clamp, easing: easings.move });
+  const grown = interpolate(frame, [grow, end], [0, 1], { ...clamp, easing: easings.move });
   const neutral = interpolate(frame, [neutralFrom - 1, neutralFrom + 2], [0, 1], { ...clamp, easing: easings.enter });
   const between = (key: keyof Rect): number =>
     interpolate(grown, [0, 1], [TASK_OUTLINE[key], PROJECT_OUTLINE[key]]);
@@ -129,7 +128,7 @@ const Outline: FC<OutlineProps> = ({ start, end, neutralFrom }) => {
       strokeWidth={interpolate(neutral, [0, 1], [8, 4])}
       pathLength={1}
       strokeDasharray="1 1"
-      strokeDashoffset={interpolate(frame, [start - 1, start + 0.3 * (end - start)], [1, 0], {
+      strokeDashoffset={interpolate(frame, [start - 1, grow], [1, 0], {
         ...clamp,
         easing: easings.enter,
       })}
@@ -138,28 +137,18 @@ const Outline: FC<OutlineProps> = ({ start, end, neutralFrom }) => {
   );
 };
 
-type ProjectMapProps = {
-  readonly outlineStart: number;
-  readonly outlineEnd: number;
-  readonly completionStart: number;
-  readonly completionEnd: number;
-};
-
 /**
  * A project as a path of connected Issue cards. An outline first holds one
  * card, then all of them, and the cards complete one after another.
  */
-export const ProjectMap: FC<ProjectMapProps> = ({ outlineStart, outlineEnd, completionStart, completionEnd }) => {
-  const step = (completionEnd - completionStart) / cards.length;
-  // Shorter than a step, so the last card has settled before the scene ends.
-  const duration = Math.min(0.6 * step, 0.6 * FPS);
-  const steps = cards.map((_, index) => ({ index, start: completionStart + index * step, duration }));
+export const ProjectMap: FC<{ readonly beats: Beats }> = ({ beats }) => {
+  const steps = beats.completions.map((completion, index) => ({ index, ...completion }));
   return (
     <AbsoluteFill>
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width={WIDTH} height={HEIGHT}>
         {steps.slice(1).map(props => <Connector key={props.index} {...props} />)}
         {steps.map(props => <Card key={props.index} {...props} />)}
-        <Outline start={outlineStart} end={outlineEnd} neutralFrom={completionStart} />
+        <Outline {...beats.outline} neutralFrom={beats.website} />
       </svg>
     </AbsoluteFill>
   );

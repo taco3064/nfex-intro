@@ -1,4 +1,4 @@
-import type { Scene } from '../../storyboard';
+import type { LocalizedScene } from '../../storyboard';
 import { FPS } from '../../storyboard';
 import { getSceneFrames, getSentenceTimings } from '../../timing';
 import type { VoiceManifest } from '../../timing';
@@ -22,7 +22,7 @@ const beat = (start: number, length: number): Beat => ({ start, end: start + len
  * fraction of the sentence it illustrates, so it follows the voice clips when
  * their lengths change.
  */
-export const getBeats = (scene: Scene, manifest?: VoiceManifest | null) => {
+export const getBeats = (scene: LocalizedScene, manifest?: VoiceManifest | null) => {
   const [chat, split, order] = getSentenceTimings(scene, manifest);
   const within = (sentence: Beat, fraction: number): number =>
     Math.round(sentence.start + (sentence.end - sentence.start) * fraction);

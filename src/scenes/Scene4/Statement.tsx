@@ -23,8 +23,16 @@ const Line: FC<{ readonly name: string; readonly enter: Span; readonly children:
   );
 };
 
+type StatementProps = {
+  readonly beats: Beats;
+  readonly texts: Readonly<Record<
+    'statementFirstLine' | 'statementSecondLineStart' | 'statementUnderlined',
+    string
+  >>;
+};
+
 /** The scene's closing words, on two lines that each arrive with the words they repeat. */
-export const Statement: FC<{ readonly beats: Beats }> = ({ beats }) => {
+export const Statement: FC<StatementProps> = ({ beats, texts }) => {
   const frame = useCurrentFrame();
   return (
     <div
@@ -40,12 +48,12 @@ export const Statement: FC<{ readonly beats: Beats }> = ({ beats }) => {
       }}
     >
       <Line name="Statement line 1" enter={beats.statementFirstLine}>
-        The work runs on your own machine,
+        {texts.statementFirstLine}
       </Line>
       <Line name="Statement line 2" enter={beats.statementSecondLine}>
-        {'with '}
+        {texts.statementSecondLineStart}
         <span style={{ position: 'relative', display: 'inline-block' }}>
-          your own Claude subscription
+          {texts.statementUnderlined}
           <span
             style={{
               position: 'absolute',

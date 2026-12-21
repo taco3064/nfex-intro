@@ -1,6 +1,6 @@
 // The imports name the .ts extension because Node loads this file directly for scripts/voice.mjs.
 import { FPS, TRANSITION_FRAMES, storyboard } from './storyboard.ts';
-import type { Scene, SceneId, Sentence } from './storyboard.ts';
+import type { Language, LocalizedScene, SceneId, SpokenSentence } from './storyboard.ts';
 
 /** One language's measured clip lengths in seconds, by sentence id, from its public/voice/<language>/manifest.json. */
 export type VoiceManifest = Readonly<Record<string, number>>;
@@ -33,18 +33,32 @@ export const countWords = (text: string): number => text.split(/\s+/).length;
 export const countChineseWords = (text: string): number =>
   text.match(/\p{Script=Han}|[\p{Script=Latin}\p{N}]+(?:['’-][\p{Script=Latin}\p{N}]+)*/gu)?.length ?? 0;
 
-const sentenceSeconds = ({ id, text }: Sentence, manifest: VoiceManifest | null): number =>
-  manifest?.[id] ?? (countWords(text) / ESTIMATED_WORDS_PER_MINUTE) * 60;
+const estimates: Readonly<Record<Language, { count: (text: string) => number; perMinute: number }>> = {
+  'en': { count: countWords, perMinute: ESTIMATED_WORDS_PER_MINUTE },
+  'zh-TW': { count: countChineseWords, perMinute: ESTIMATED_CHINESE_WORDS_PER_MINUTE },
+};
 
-/** Start and end of each sentence in frames, relative to the start of its scene. */
+const sentenceSeconds = (
+  { id, text }: SpokenSentence,
+  language: Language,
+  manifest: VoiceManifest | null,
+): number => {
+  const { count, perMinute } = estimates[language];
+  return manifest?.[id] ?? (count(text) / perMinute) * 60;
+};
+
+/**
+ * Start and end of each sentence in frames, relative to the start of its scene. Unless a
+ * manifest is given, the clip lengths are those of the scene's own language.
+ */
 export const getSentenceTimings = (
-  scene: Scene,
-  manifest: VoiceManifest | null = __VOICE_MANIFEST__.en,
+  scene: LocalizedScene,
+  manifest: VoiceManifest | null = __VOICE_MANIFEST__[scene.language],
 ): SentenceTiming[] => {
   let nextStart = toFrames(LEAD_IN_SECONDS);
   return scene.narration.map((sentence) => {
     const start = nextStart;
-    const end = start + toFrames(sentenceSeconds(sentence, manifest));
+    const end = start + toFrames(sentenceSeconds(sentence, scene.language, manifest));
     nextStart = end + toFrames(SENTENCE_GAP_SECONDS);
     return { id: sentence.id, text: sentence.text, start, end };
   });
@@ -52,8 +66,8 @@ export const getSentenceTimings = (
 
 /** Frames from the start of the scene's first sentence to the end of its last, gaps included. */
 export const getNarrationFrames = (
-  scene: Scene,
-  manifest: VoiceManifest | null = __VOICE_MANIFEST__.en,
+  scene: LocalizedScene,
+  manifest: VoiceManifest | null = __VOICE_MANIFEST__[scene.language],
 ): number => {
   const timings = getSentenceTimings(scene, manifest);
   return timings[timings.length - 1].end - timings[0].start;
@@ -61,8 +75,8 @@ export const getNarrationFrames = (
 
 /** The frame, relative to the scene, where the logo appears. Only scenes with a logo have one. */
 export const getLogoCueFrame = (
-  scene: Scene,
-  manifest: VoiceManifest | null = __VOICE_MANIFEST__.en,
+  scene: LocalizedScene,
+  manifest: VoiceManifest | null = __VOICE_MANIFEST__[scene.language],
 ): number => {
   const sentence = getSentenceTimings(scene, manifest).find(({ id }) => id === scene.logoSentenceId);
   if (!sentence) {
@@ -71,25 +85,32 @@ export const getLogoCueFrame = (
   return sentence.start;
 };
 
+const secondsToSceneFrames = (seconds: number): number => Math.round(seconds * FPS);
+
 /**
  * The scene's own length. Scenes must use this instead of
  * useVideoConfig().durationInFrames, which inside the film also counts the
  * outgoing transition. During that transition a scene holds its last frame.
  */
-export const getSceneFrames = (scene: Scene): number => Math.round(scene.seconds * FPS);
+export const getSceneFrames = (scene: LocalizedScene): number => secondsToSceneFrames(scene.seconds);
 
 /**
  * How long the film keeps a scene mounted. Every scene but the last runs on
  * for the length of the transition that covers it, so the overlaps cancel out
  * and the film stays as long as its scenes added up.
  */
-export const getMountedFrames = (scene: Scene): number =>
-  getSceneFrames(scene) + (scene === storyboard[storyboard.length - 1] ? 0 : TRANSITION_FRAMES);
+export const getMountedFrames = (scene: LocalizedScene): number =>
+  getSceneFrames(scene) + (scene.id === storyboard[storyboard.length - 1].id ? 0 : TRANSITION_FRAMES);
 
-/** The film frame where the scene starts. */
-export const getSceneStartFrame = (id: SceneId): number => {
-  const index = storyboard.findIndex(scene => scene.id === id);
-  return storyboard.slice(0, index).reduce((sum, scene) => sum + getSceneFrames(scene), 0);
-};
+const addUpFrames = (scenes: typeof storyboard, language: Language): number =>
+  scenes.reduce((sum, { seconds }) => sum + secondsToSceneFrames(seconds[language]), 0);
 
-export const TOTAL_FRAMES = storyboard.reduce((sum, scene) => sum + getSceneFrames(scene), 0);
+/** The frame of one language's film where the scene starts. */
+export const getSceneStartFrame = (id: SceneId, language: Language): number =>
+  addUpFrames(storyboard.slice(0, storyboard.findIndex(scene => scene.id === id)), language);
+
+/** The length of one language's film. */
+export const getTotalFrames = (language: Language): number => addUpFrames(storyboard, language);
+
+/** The length of the English film, which the music bed is made for. */
+export const TOTAL_FRAMES = getTotalFrames('en');

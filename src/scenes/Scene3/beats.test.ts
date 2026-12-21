@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { FPS, getScene, TRANSITION_FRAMES } from '../../storyboard';
-import type { Scene } from '../../storyboard';
+import { FPS, getScene, inLanguage, TRANSITION_FRAMES } from '../../storyboard';
+import type { LocalizedScene } from '../../storyboard';
 import { getNarrationFrames, getSceneFrames, getSentenceTimings } from '../../timing';
 import type { VoiceManifest } from '../../timing';
 import { getBeats } from './beats';
 import type { Beat } from './beats';
 
-const scene = getScene('Scene3');
+const scene = inLanguage(getScene('Scene3'), 'en');
+const chineseScene = inLanguage(getScene('Scene3'), 'zh-TW');
 
 /** Clip lengths as if the whole narration were read at one speaking rate. */
 const readAt = (wordsPerMinute: number): VoiceManifest =>
@@ -14,20 +15,21 @@ const readAt = (wordsPerMinute: number): VoiceManifest =>
     [id, (text.split(/\s+/).length / wordsPerMinute) * 60]));
 
 /** The scene at the shortest length the storyboard allows: its narration plus 1 s. */
-const shortest = (manifest: VoiceManifest): Scene => ({
+const shortest = (manifest: VoiceManifest): LocalizedScene => ({
   ...scene,
   seconds: (getNarrationFrames(scene, manifest) + FPS) / FPS,
 });
 
 const readable = (from: Beat, to: number): number => to - from.end;
 
-describe.each<[string, Scene, VoiceManifest | null]>([
+describe.each<[string, LocalizedScene, VoiceManifest | null]>([
   ['estimated clips', scene, null],
   ['shorter clips', scene, readAt(170)],
   ['longer clips', scene, readAt(140)],
   ['shorter clips in the shortest scene', shortest(readAt(170)), readAt(170)],
   ['longer clips in the shortest scene', shortest(readAt(140)), readAt(140)],
   ['shorter clips in a longer scene', { ...scene, seconds: 14 }, readAt(170)],
+  ['the measured Chinese clips', chineseScene, __VOICE_MANIFEST__['zh-TW']],
 ])('Scene3 beats with %s', (_, testedScene, manifest) => {
   const beats = getBeats(testedScene, manifest);
   const [chat, split, order] = getSentenceTimings(testedScene, manifest);

@@ -7,8 +7,13 @@ import { DrawnPath, Person, TICK_PATH } from './glyphs';
 import { CARD, E2E_X } from './layout';
 import { progress } from './motion';
 
+type FixIssueCardProps = {
+  readonly beats: Beats;
+  readonly texts: Readonly<Record<'fixIssue' | 'owner', string>>;
+};
+
 /** The Issue the failure opens. It drops out of the failed stop and is marked fixed at the end. */
-export const FixIssueCard: FC<{ readonly beats: Beats }> = ({ beats }) => {
+export const FixIssueCard: FC<FixIssueCardProps> = ({ beats, texts }) => {
   const frame = useCurrentFrame();
   const closed = progress(frame, beats.loopClosed, beats.loopClosed + LOOP_CLOSE_FRAMES, 'move');
   const color = interpolateColors(closed, [0, 1], [colors.accent, colors.success]);
@@ -67,11 +72,11 @@ export const FixIssueCard: FC<{ readonly beats: Beats }> = ({ beats }) => {
           <DrawnPath color={colors.background} d={TICK_PATH} drawn={closed} width={11} />
         </g>
       </svg>
-      <div style={{ fontWeight: 600 }}>#58 Fix checkout after deploy</div>
+      <div style={{ fontWeight: 600 }}>{`#58 ${texts.fixIssue}`}</div>
       <svg height={64} viewBox="-40 -40 80 80" width={64}>
         <Person color={colors.text} />
       </svg>
-      <div style={{ color: colors.secondary }}>Owner: octo-dev</div>
+      <div style={{ color: colors.secondary }}>{`${texts.owner}octo-dev`}</div>
     </Interactive.Div>
   );
 };

@@ -31,7 +31,10 @@ const MOVE_SHARE = 0.13;
 const MERGE_START = 0.8;
 const MERGE_SHARE = 0.1;
 
-/** "with" and "Claude" are the seventh and tenth of the third sentence's eleven words. */
+/**
+ * "with" and "Claude" are the seventh and tenth of the third sentence's eleven words. The Chinese
+ * sentence says them at nearly the same shares: 用 is its 11th word of 18, Claude its 15th.
+ */
 const WITH_START = 6 / 11;
 const CLAUDE_START = 9 / 11;
 

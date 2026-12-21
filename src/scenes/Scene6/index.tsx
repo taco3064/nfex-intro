@@ -1,20 +1,19 @@
 import type { FC } from 'react';
 import { AbsoluteFill, Interactive, useCurrentFrame } from 'remotion';
 import { SceneFrame } from '../../components/SceneFrame';
-import { getScene } from '../../storyboard';
+import { getScene, inLanguage } from '../../storyboard';
+import type { Language } from '../../storyboard';
 import { fonts, fontSizes, safeArea } from '../../theme';
 import { getSceneFrames, getSentenceTimings } from '../../timing';
 import { durations, getBeats } from './beats';
+import type { Beats } from './beats';
 import { ChatBubble } from './ChatBubble';
 import { layout } from './layout';
 import { mix, progress } from './motion';
 import { Person } from './Person';
 import { WorkLine } from './WorkLine';
 
-const scene = getScene('Scene6');
-const beats = getBeats(getSentenceTimings(scene), getSceneFrames(scene));
-
-const Statement: FC = () => {
+const Statement: FC<{ readonly beats: Beats; readonly text: string }> = ({ beats, text }) => {
   const frame = useCurrentFrame();
   const entered = progress(frame, beats.statement, durations.enter, 'enter');
   return (
@@ -34,19 +33,23 @@ const Statement: FC = () => {
         translate: `0px ${mix(36, 0, entered)}px`,
       }}
     >
-      Nibfin asks only when a person must decide
+      {text}
     </Interactive.Div>
   );
 };
 
 /** Work stops at one question, a person answers it, and work moves again. */
-export const Scene6: FC = () => (
-  <SceneFrame>
-    <AbsoluteFill>
-      <Statement />
-      <WorkLine beats={beats} />
-      <ChatBubble beats={beats} />
-      <Person beats={beats} />
-    </AbsoluteFill>
-  </SceneFrame>
-);
+export const Scene6: FC<{ readonly language: Language }> = ({ language }) => {
+  const scene = inLanguage(getScene('Scene6'), language);
+  const beats = getBeats(getSentenceTimings(scene), getSceneFrames(scene));
+  return (
+    <SceneFrame>
+      <AbsoluteFill>
+        <Statement beats={beats} text={scene.texts.statement} />
+        <WorkLine beats={beats} />
+        <ChatBubble beats={beats} />
+        <Person beats={beats} />
+      </AbsoluteFill>
+    </SceneFrame>
+  );
+};

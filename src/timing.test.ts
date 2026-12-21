@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FPS, getScene, storyboard, TRANSITION_FRAMES } from './storyboard';
+import { FPS, getScene, inLanguage, LANGUAGES, storyboard, TRANSITION_FRAMES } from './storyboard';
 import {
   countChineseWords,
   ESTIMATED_CHINESE_WORDS_PER_MINUTE,
@@ -10,6 +10,7 @@ import {
   getSceneFrames,
   getSceneStartFrame,
   getSentenceTimings,
+  getTotalFrames,
   TOTAL_FRAMES,
 } from './timing';
 import type { VoiceManifest } from './timing';
@@ -21,6 +22,9 @@ const sampleManifest: VoiceManifest = {
   'scene4-2': 3.049,
   'scene7-1': 0.951,
 };
+
+/** The film's scenes in English, for the checks that do not depend on the language. */
+const englishScenes = storyboard.map(scene => inLanguage(scene, 'en'));
 
 describe('film', () => {
   it('has the seven scenes in order', () => {
@@ -35,42 +39,56 @@ describe('film', () => {
     ]);
   });
 
-  it('is 70 to 80 seconds long', () => {
-    const seconds = storyboard.reduce((sum, scene) => sum + scene.seconds, 0);
-    expect(seconds).toBeGreaterThanOrEqual(70);
-    expect(seconds).toBeLessThanOrEqual(80);
-    expect(TOTAL_FRAMES).toBe(seconds * FPS);
-  });
-
-  it('is as long as its scenes added up once the transitions overlap', () => {
-    const mounted = storyboard.reduce((sum, scene) => sum + getMountedFrames(scene), 0);
-    expect(mounted - (storyboard.length - 1) * TRANSITION_FRAMES).toBe(TOTAL_FRAMES);
-  });
-
-  it('starts each scene where the one before it ends', () => {
-    expect(getSceneStartFrame('Scene1')).toBe(0);
-    storyboard.slice(1).forEach((scene, index) => {
-      const previous = storyboard[index];
-      expect(getSceneStartFrame(scene.id)).toBe(getSceneStartFrame(previous.id) + getSceneFrames(previous));
-    });
-  });
-
   it('uses transitions of 8 to 15 frames', () => {
     expect(TRANSITION_FRAMES).toBeGreaterThanOrEqual(8);
     expect(TRANSITION_FRAMES).toBeLessThanOrEqual(15);
   });
 });
 
-describe('narration', () => {
-  it.each(storyboard)('$id is at least its narration plus 1 second', (scene) => {
-    expect(getSceneFrames(scene)).toBeGreaterThanOrEqual(getNarrationFrames(scene) + FPS);
+describe.each(LANGUAGES)('%s film', (language) => {
+  const scenes = storyboard.map(scene => inLanguage(scene, language));
+  const totalFrames = getTotalFrames(language);
+
+  it('is 70 to 80 seconds long', () => {
+    expect(totalFrames).toBeGreaterThanOrEqual(70 * FPS);
+    expect(totalFrames).toBeLessThanOrEqual(80 * FPS);
+    expect(totalFrames / FPS).toBeCloseTo(scenes.reduce((sum, scene) => sum + scene.seconds, 0));
   });
 
-  it.each(storyboard)('$id ends its narration before the scene ends', (scene) => {
+  it('is as long as its scenes added up once the transitions overlap', () => {
+    const mounted = scenes.reduce((sum, scene) => sum + getMountedFrames(scene), 0);
+    expect(mounted - (scenes.length - 1) * TRANSITION_FRAMES).toBe(totalFrames);
+  });
+
+  it('starts each scene where the one before it ends', () => {
+    expect(getSceneStartFrame('Scene1', language)).toBe(0);
+    scenes.slice(1).forEach((scene, index) => {
+      const previous = scenes[index];
+      expect(getSceneStartFrame(scene.id, language))
+        .toBe(getSceneStartFrame(previous.id, language) + getSceneFrames(previous));
+    });
+  });
+
+  it.each(scenes)('$id is at least its narration plus 1 second', (scene) => {
+    const narration = getNarrationFrames(scene, __VOICE_MANIFEST__[language]);
+    expect(getSceneFrames(scene)).toBeGreaterThanOrEqual(narration + FPS);
+  });
+
+  it.each(scenes)('$id ends its narration before the scene ends', (scene) => {
     const end = getSentenceTimings(scene).at(-1)?.end;
     expect(end).toBeLessThanOrEqual(getSceneFrames(scene));
   });
 
+  it.each(scenes)('$id is timed by its own language\'s clips unless told otherwise', (scene) => {
+    expect(getSentenceTimings(scene)).toEqual(getSentenceTimings(scene, __VOICE_MANIFEST__[language]));
+  });
+});
+
+it('makes the music bed for the length of the English film', () => {
+  expect(TOTAL_FRAMES).toBe(getTotalFrames('en'));
+});
+
+describe('narration', () => {
   it('gives every sentence an id made of its scene and position', () => {
     for (const scene of storyboard) {
       expect(scene.narration.map(({ id }) => id))
@@ -82,7 +100,7 @@ describe('narration', () => {
     ['estimated', null],
     ['measured', sampleManifest],
   ])('starts after the transition and pauses at least 0.3 s between sentences (%s)', (_, manifest) => {
-    for (const scene of storyboard) {
+    for (const scene of englishScenes) {
       const timings = getSentenceTimings(scene, manifest);
       expect(timings[0].start).toBeGreaterThanOrEqual(TRANSITION_FRAMES);
       timings.slice(1).forEach((timing, index) => {
@@ -97,7 +115,7 @@ describe('narration', () => {
   it('estimates at a rate within 140 to 170 words per minute', () => {
     expect(ESTIMATED_WORDS_PER_MINUTE).toBeGreaterThanOrEqual(140);
     expect(ESTIMATED_WORDS_PER_MINUTE).toBeLessThanOrEqual(170);
-    const [first] = getSentenceTimings(getScene('Scene1'), null);
+    const [first] = getSentenceTimings(inLanguage(getScene('Scene1'), 'en'), null);
     // "Close the chat." is 3 words: 1.16 s, rounded up to whole frames.
     expect(first.end - first.start).toBe(35);
   });
@@ -105,6 +123,9 @@ describe('narration', () => {
   it('estimates Chinese at a rate within 200 to 260 words per minute', () => {
     expect(ESTIMATED_CHINESE_WORDS_PER_MINUTE).toBeGreaterThanOrEqual(200);
     expect(ESTIMATED_CHINESE_WORDS_PER_MINUTE).toBeLessThanOrEqual(260);
+    const [first] = getSentenceTimings(inLanguage(getScene('Scene1'), 'zh-TW'), null);
+    // 關掉聊天視窗。 is 6 characters: 1.57 s, rounded up to whole frames.
+    expect(first.end - first.start).toBe(47);
   });
 
   it.each([
@@ -118,7 +139,7 @@ describe('narration', () => {
   });
 
   it('prefers measured lengths and estimates the missing ones', () => {
-    const scene = getScene('Scene1');
+    const scene = inLanguage(getScene('Scene1'), 'en');
     const lengths = (manifest: VoiceManifest | null) =>
       getSentenceTimings(scene, manifest).map(({ start, end }) => end - start);
     const estimated = lengths(null);
@@ -132,7 +153,7 @@ describe('logo cue', () => {
     ['Scene1', 2],
     ['Scene7', 0],
   ] as const)('%s shows the logo with its sentence, inside the scene', (id, sentenceIndex) => {
-    const scene = getScene(id);
+    const scene = inLanguage(getScene(id), 'en');
     for (const manifest of [null, sampleManifest]) {
       const cue = getLogoCueFrame(scene, manifest);
       expect(cue).toBe(getSentenceTimings(scene, manifest)[sentenceIndex].start);
@@ -141,6 +162,6 @@ describe('logo cue', () => {
   });
 
   it('is an error to ask for in a scene without a logo', () => {
-    expect(() => getLogoCueFrame(getScene('Scene2'))).toThrow('no logo cue');
+    expect(() => getLogoCueFrame(inLanguage(getScene('Scene2'), 'en'))).toThrow('no logo cue');
   });
 });
