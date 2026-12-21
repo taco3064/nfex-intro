@@ -23,6 +23,7 @@ const SEEDS = {
   'scene1-1': 2,
   'scene1-2': 2,
   'scene1-3': 4,
+  'scene2-3': 2,
   'scene3-1': 2,
   'scene4-1': 2,
   'scene4-3': 2,
