@@ -9,4 +9,4 @@ A video's correctness is partly visual, so Accept looks at it, not only at test 
    - the start, middle and end stills differ visibly (R2.13), and the first scene shows motion and text early (R2.11).
 3. For timing rules (R2.14 to R2.17, R5.4, R5.5) read `src/storyboard.ts` and the measured clip lengths and check the numbers.
 4. Judge the look with `.claude/skills/video-design/critique.md` as the checklist. A still that looks generic, busy or unbalanced under those rules fails, with the still and the rule named.
-5. When the change touches sound, render it with `npm run render` and measure loudness with Remotion's bundled ffmpeg (`npx remotion ffmpeg -i out/intro.mp4 -af ebur128=peak=true -f null -`): integrated -14 LUFS within 1 LU, true peak at most -1 dBTP (R5.6).
+5. When the change touches sound, render it with `npm run render` and measure loudness with Remotion's bundled ffmpeg (`npx remotion ffmpeg -i out/intro.mp4 -af loudnorm=print_format=json -f null -`, read `input_i` and `input_tp`; the bundled ffmpeg has no `ebur128`): integrated -14 LUFS within 1 LU, true peak at most -1 dBTP (R5.6).
