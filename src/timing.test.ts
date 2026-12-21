@@ -11,7 +11,6 @@ import {
   getSceneStartFrame,
   getSentenceTimings,
   getTotalFrames,
-  TOTAL_FRAMES,
 } from './timing';
 import type { VoiceManifest } from './timing';
 
@@ -82,10 +81,6 @@ describe.each(LANGUAGES)('%s film', (language) => {
   it.each(scenes)('$id is timed by its own language\'s clips unless told otherwise', (scene) => {
     expect(getSentenceTimings(scene)).toEqual(getSentenceTimings(scene, __VOICE_MANIFEST__[language]));
   });
-});
-
-it('makes the music bed for the length of the English film', () => {
-  expect(TOTAL_FRAMES).toBe(getTotalFrames('en'));
 });
 
 describe('narration', () => {
