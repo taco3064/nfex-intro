@@ -1,0 +1,30 @@
+import { linearTiming, TransitionSeries } from '@remotion/transitions';
+import { wipe } from '@remotion/transitions/wipe';
+import { Fragment } from 'react';
+import type { FC } from 'react';
+import { sceneComponents } from './scenes';
+import { storyboard, TRANSITION_FRAMES } from './storyboard';
+import { easings } from './theme';
+import { getMountedFrames } from './timing';
+
+/** The whole film: every scene in storyboard order, each wiping over the one before it. */
+export const Intro: FC = () => (
+  <TransitionSeries>
+    {storyboard.map((scene, index) => {
+      const SceneComponent = sceneComponents[scene.id];
+      return (
+        <Fragment key={scene.id}>
+          {index > 0 && (
+            <TransitionSeries.Transition
+              presentation={wipe()}
+              timing={linearTiming({ durationInFrames: TRANSITION_FRAMES, easing: easings.move })}
+            />
+          )}
+          <TransitionSeries.Sequence name={scene.title} durationInFrames={getMountedFrames(scene)}>
+            <SceneComponent />
+          </TransitionSeries.Sequence>
+        </Fragment>
+      );
+    })}
+  </TransitionSeries>
+);
