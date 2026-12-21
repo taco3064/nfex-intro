@@ -1,6 +1,7 @@
 import { Audio } from '@remotion/media';
 import type { FC } from 'react';
 import { AbsoluteFill, Sequence, staticFile } from 'remotion';
+import { NARRATION_VOLUME } from '../mix';
 import { storyboard } from '../storyboard';
 import { colors, fonts, fontSizes, safeArea } from '../theme';
 import { getSceneStartFrame, getSentenceTimings } from '../timing';
@@ -43,7 +44,7 @@ export const Narration: FC = () => storyboard.flatMap(scene =>
       from={getSceneStartFrame(scene.id) + start}
       durationInFrames={end - start}
     >
-      <Audio src={staticFile(`voice/${id}.wav`)} />
+      <Audio src={staticFile(`voice/${id}.wav`)} volume={NARRATION_VOLUME} />
       <Caption text={text} />
     </Sequence>
   )));

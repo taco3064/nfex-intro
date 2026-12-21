@@ -3,6 +3,7 @@ import { wipe } from '@remotion/transitions/wipe';
 import { Fragment } from 'react';
 import type { FC } from 'react';
 import { Narration } from './components/Narration';
+import { Soundtrack } from './components/Soundtrack';
 import { sceneComponents } from './scenes';
 import { storyboard, TRANSITION_FRAMES } from './storyboard';
 import { easings } from './theme';
@@ -10,7 +11,7 @@ import { getMountedFrames } from './timing';
 
 /**
  * The whole film: every scene in storyboard order, each wiping over the one before it,
- * with the narration and its captions on top.
+ * with the narration, its captions and the music on top.
  */
 export const Intro: FC = () => (
   <>
@@ -33,5 +34,6 @@ export const Intro: FC = () => (
       })}
     </TransitionSeries>
     <Narration />
+    <Soundtrack />
   </>
 );
