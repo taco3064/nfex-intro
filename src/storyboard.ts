@@ -70,9 +70,9 @@ export const storyboard: readonly Scene[] = [
     title: 'Verify after merge',
     seconds: 12,
     narration: [
-      { id: 'scene5-1', text: 'After each merge, Nibfin tests, deploys, and checks again.' },
+      { id: 'scene5-1', text: 'After each merge, Nibfin runs your tests and deployment again.' },
       { id: 'scene5-2', text: 'If a run fails, a fix Issue finds its owner.' },
-      { id: 'scene5-3', text: 'Then everything turns green.' },
+      { id: 'scene5-3', text: 'The fix follows the same flow.' },
     ],
   },
   {
