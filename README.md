@@ -4,7 +4,7 @@
 
 A 75-second introduction to [Nibfin](https://taco3064.github.io/gh-nibfin/), made as code with [Remotion](https://www.remotion.dev/) and developed by Nibfin itself.
 
-**[Watch the film](https://taco3064.github.io/nibfin-intro-video/)** (1080p, with narration and music)
+**[Watch the film](https://taco3064.github.io/nibfin-intro-video/)** (1080p, with narration and music) · [English](https://taco3064.github.io/nibfin-intro-video/?lang=en) · [中文](https://taco3064.github.io/nibfin-intro-video/?lang=zh-TW)
 
 ## How this film was made
 
