@@ -18,6 +18,10 @@ describe.each(LANGUAGES)('scene 7 beats with the measured %s clips', (language) 
     });
   });
 
+  it('spend 30% of the outline on the single card, and the rest growing to the whole project', () => {
+    expect((outline.grow - outline.start) / (outline.end - outline.start)).toBeCloseTo(0.3);
+  });
+
   it('start the main action of each sentence within 0.5 s', () => {
     [logo, statement, website].forEach((start, index) => {
       expect(start).toBeGreaterThanOrEqual(sentences[index].start);
