@@ -1,25 +1,27 @@
 import type { FC } from 'react';
-import { Interactive } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene } from '../../storyboard';
-import { fonts, fontSizes } from '../../theme';
+import { getSceneFrames, getSentenceTimings } from '../../timing';
+import { getBeats } from './beats';
+import { FixIssueCard } from './FixIssueCard';
+import { ReturnLoop } from './ReturnLoop';
+import { VerificationLine } from './VerificationLine';
 
 const scene = getScene('Scene5');
+const beats = getBeats(getSentenceTimings(scene), getSceneFrames(scene));
 
-/** Placeholder: shows the scene's title until its real content is built. */
+/**
+ * One loop: a merged change runs through test, deploy and e2e; the failure
+ * opens a fix Issue that points back to the owner; the fix turns the line green.
+ */
 export const Scene5: FC = () => (
   <SceneFrame>
-    <Interactive.Div
-      name="Title"
-      style={{
-        fontFamily: fonts.heading,
-        fontSize: fontSizes.headline,
-        fontWeight: 600,
-        letterSpacing: '-0.03em',
-        lineHeight: 1,
-      }}
-    >
-      {scene.title}
-    </Interactive.Div>
+    {/* Positions are frame coordinates, so this layer covers the whole frame, padding included. */}
+    <AbsoluteFill>
+      <ReturnLoop beats={beats} />
+      <VerificationLine beats={beats} />
+      <FixIssueCard beats={beats} />
+    </AbsoluteFill>
   </SceneFrame>
 );
