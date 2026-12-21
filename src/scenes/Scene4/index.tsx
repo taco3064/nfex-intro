@@ -1,25 +1,22 @@
 import type { FC } from 'react';
-import { Interactive } from 'remotion';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene } from '../../storyboard';
-import { fonts, fontSizes } from '../../theme';
+import { getSceneFrames, getSentenceTimings } from '../../timing';
+import { getBeats } from './beats';
+import { ChatBubble } from './ChatBubble';
+import { Statement } from './Statement';
+import { Station } from './Station';
+import { WorkCard } from './WorkCard';
 
 const scene = getScene('Scene4');
+const beats = getBeats(getSentenceTimings(scene), getSceneFrames(scene));
 
-/** Placeholder: shows the scene's title until its real content is built. */
+/** An Issue is picked up by the owner's station, passes its four stages and becomes a merged PR. */
 export const Scene4: FC = () => (
   <SceneFrame>
-    <Interactive.Div
-      name="Title"
-      style={{
-        fontFamily: fonts.heading,
-        fontSize: fontSizes.headline,
-        fontWeight: 600,
-        letterSpacing: '-0.03em',
-        lineHeight: 1,
-      }}
-    >
-      {scene.title}
-    </Interactive.Div>
+    <ChatBubble beats={beats} />
+    <Station beats={beats} />
+    <WorkCard beats={beats} />
+    <Statement beats={beats} />
   </SceneFrame>
 );
