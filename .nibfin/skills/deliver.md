@@ -10,3 +10,4 @@
 - Keep pacing tight: something visibly changes at least every 3 seconds, a scene's main action starts within 0.5 s of its sentence, and text (other than captions) stays on screen at least 2 seconds.
 - Before you finish, run `npm run stills` and look at every still of the scenes you changed: text inside the 5% safe area, no clipping or overlap, no more than 3 text blocks at once, readable contrast. Fix what you see before handing over.
 - Do not commit `out/`.
+- The film has an English and a Traditional Chinese version (Proposal R1.9). English is the only source of the copy (R2.20): when you change any English narration sentence or on-screen text, update its Traditional Chinese translation in the same change and regenerate the affected voice clips of both languages (`npm run voice -- <language>`, R5.13). Check your changed scenes in both versions.
