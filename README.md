@@ -6,20 +6,35 @@ A 75-second introduction to [Nibfin](https://taco3064.github.io/gh-nibfin/), mad
 
 **[Watch the film](https://taco3064.github.io/nibfin-intro-video/)** (1080p, with narration and music) · [English](https://taco3064.github.io/nibfin-intro-video/?lang=en) · [中文](https://taco3064.github.io/nibfin-intro-video/?lang=zh-TW)
 
-## How this film was made
+## How Nibfin built this
 
-Nobody edited this film on a timeline. It went through the same loop Nibfin runs for software:
+Nobody edited this film on a timeline. It went through the same loop [Nibfin](https://taco3064.github.io/gh-nibfin/) runs for software, so the film can be maintained like software: changed by a rule, rebuilt and checked again.
 
 | Step | In this repo |
 | --- | --- |
-| Proposal | The film's spec: the script and storyboard, timing and pacing rules, brand, sound levels |
-| Issues | One Issue per scene, plus the project setup, narration and music. `Blocked by` decides the order |
-| Build | Nibfin's station wrote the code for each Issue and opened the pull request |
-| Verify | After each merge, verify renders the whole film, checks length and loudness, and publishes it to GitHub Pages |
+| Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
+| Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
+| Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
+| Verify | After each merge, the `deploy` workflow renders the whole film, checks format, length and loudness, and only then publishes it to GitHub Pages |
 
-The first version's ten Issues ([#2](../../issues/2) to [#11](../../issues/11)) were opened together and were all delivered in about three hours.
+What it took, in real numbers:
 
-Because the film is code, changing it works like changing software. Edit a rule or a narration line, and the affected scenes, voice clips and the finished film are rebuilt and checked again.
+| Round | Issues | Time |
+| --- | --- | --- |
+| First version (English) | Ten Issues ([#2](../../issues/2) to [#11](../../issues/11)) opened together. The setup went first, the seven scene Issues then ran side by side, and the narration and music followed | About three hours to deliver all ten |
+| Corrections | A review found two narration lines that claimed more than Nibfin does. The rule was tightened in the Proposal, and [#28](../../issues/28) and [#30](../../issues/30) rewrote the lines and their voice clips | About 25 and 40 minutes |
+| Traditional Chinese version | [#31](../../issues/31) narration, [#32](../../issues/32) rendering, [#33](../../issues/33) music, one after another, then [#34](../../issues/34) for the language switch on the page | About eight and a half hours. Most of it was #31, which generated the Chinese voice on a CPU and retook lines until the product names were clear |
+
+English is the only source of the copy. Each Chinese line records which English line it translates, and the tests fail when an English line changes and its translation or voice clip does not. The Chinese version is a technical demonstration: its voice is a free model running on a CPU, and it shows.
+
+## Ideas we haven't tried
+
+**Not verified. These are ideas to share, not features.** Nobody has built or tested them in this repo.
+
+- **3D characters that act.** Take a rigged 3D model with a clear license, let a delivery job pose it in code or retarget motion from a free motion library, and render the frames as part of the film. One model keeps the character the same in every shot.
+- **Retro sprites from 3D.** Render that model from fixed angles into sprite sheets with a fixed palette, like early video games did, for a pixel-art version of the same scenes.
+- **A cast of voices.** Give each character its own voice in the Proposal and let the narration Issue generate a dialogue instead of one narrator.
+- **Generated footage as an input.** Generate shots with an image or video model in a conversation, commit them as fixed assets, and let the Issues only assemble and check them.
 
 ## What is inside
 
