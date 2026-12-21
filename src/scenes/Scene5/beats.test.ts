@@ -11,12 +11,15 @@ const spokenAt = (wordsPerMinute: number): VoiceManifest => Object.fromEntries(
   scene.narration.map(({ id, text }) => [id, (text.split(/\s+/).length / wordsPerMinute) * 60]),
 );
 
+const slow = spokenAt(140);
+
 const uneven: VoiceManifest = { 'scene5-1': 4.137, 'scene5-2': 3.021, 'scene5-3': 2.218 };
 
 const cases: [string, VoiceManifest | null, number][] = [
   ['estimated clips', null, getSceneFrames(scene)],
   ['fast clips', spokenAt(170), getSceneFrames(scene)],
-  ['slow clips', spokenAt(140), getSceneFrames(scene)],
+  // Slow speech can outgrow the current length; the scene must then grow to fit it.
+  ['slow clips', slow, Math.max(getSceneFrames(scene), getNarrationFrames(scene, slow) + FPS)],
   ['uneven clips', uneven, getSceneFrames(scene)],
   // A scene must be at least its narration plus 1 second long.
   ['the shortest scene the narration allows', uneven, getNarrationFrames(scene, uneven) + FPS],

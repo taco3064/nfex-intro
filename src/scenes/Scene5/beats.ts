@@ -41,11 +41,11 @@ export const getBeats = (
 
   return {
     runStart: run.start,
-    testRun: at(run, 0.36),
-    testPass: at(run, 0.48),
-    deployRun: at(run, 0.56),
-    deployPass: at(run, 0.68),
-    e2eRun: at(run, 0.78),
+    testRun: at(run, 0.5),
+    testPass: at(run, 0.61),
+    deployRun: at(run, 0.7),
+    deployPass: at(run, 0.81),
+    e2eRun: at(run, 0.89),
     e2eFail: failure.start,
     cardIn: at(failure, 0.25),
     arrowStart: at(failure, 0.5),
