@@ -50,9 +50,9 @@ export const storyboard: readonly Scene[] = [
     title: 'Plan in chat',
     seconds: 12,
     narration: [
-      { id: 'scene3-1', text: 'Plan it in a chat.' },
+      { id: 'scene3-1', text: 'Describe your project in a chat.' },
       { id: 'scene3-2', text: 'Nibfin splits the work into Issues, each small enough to check.' },
-      { id: 'scene3-3', text: 'Blocked by arrows set the order.' },
+      { id: 'scene3-3', text: 'Blocked by arrows decide the order.' },
     ],
   },
   {

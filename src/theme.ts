@@ -51,3 +51,6 @@ export const safeArea = {
   horizontal: 96,
   vertical: 54,
 } as const;
+
+/** Height in px, up from the bottom of the safe area, that belongs to the film's captions. */
+export const captionBandHeight = 96;

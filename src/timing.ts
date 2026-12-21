@@ -1,5 +1,6 @@
-import { FPS, TRANSITION_FRAMES, storyboard } from './storyboard';
-import type { Scene, SceneId, Sentence } from './storyboard';
+// The imports name the .ts extension because Node loads this file directly for scripts/voice.mjs.
+import { FPS, TRANSITION_FRAMES, storyboard } from './storyboard.ts';
+import type { Scene, SceneId, Sentence } from './storyboard.ts';
 
 /** The content of public/voice/manifest.json: measured clip length in seconds, by sentence id. */
 export type VoiceManifest = Readonly<Record<string, number>>;
@@ -23,8 +24,10 @@ const SENTENCE_GAP_SECONDS = 0.3;
 /** Rounds up so clips and gaps never get shorter; the epsilon absorbs floating-point noise. */
 const toFrames = (seconds: number): number => Math.ceil(seconds * FPS - 1e-6);
 
+export const countWords = (text: string): number => text.split(/\s+/).length;
+
 const sentenceSeconds = ({ id, text }: Sentence, manifest: VoiceManifest | null): number =>
-  manifest?.[id] ?? (text.split(/\s+/).length / ESTIMATED_WORDS_PER_MINUTE) * 60;
+  manifest?.[id] ?? (countWords(text) / ESTIMATED_WORDS_PER_MINUTE) * 60;
 
 /** Start and end of each sentence in frames, relative to the start of its scene. */
 export const getSentenceTimings = (
