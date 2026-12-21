@@ -1,7 +1,36 @@
 [![Nibfin intro video](https://taco3064.github.io/nibfin-intro-video/poster.png)](https://taco3064.github.io/nibfin-intro-video/)
 
 # nibfin-intro-video
-Nibfin intro video, built as code with Remotion and developed by Nibfin itself.
+
+A 75-second introduction to [Nibfin](https://taco3064.github.io/gh-nibfin/), made as code with [Remotion](https://www.remotion.dev/) and developed by Nibfin itself.
+
+**[Watch the film](https://taco3064.github.io/nibfin-intro-video/)** (1080p, with narration and music)
+
+## How this film was made
+
+Nobody edited this film on a timeline. It went through the same loop Nibfin runs for software:
+
+| Step | In this repo |
+| --- | --- |
+| Proposal | The film's spec: the script and storyboard, timing and pacing rules, brand, sound levels |
+| Issues | One Issue per scene, plus the project setup, narration and music. `Blocked by` decides the order |
+| Build | Nibfin's station wrote the code for each Issue and opened the pull request |
+| Verify | After each merge, verify renders the whole film, checks length and loudness, and publishes it to GitHub Pages |
+
+The first version's ten Issues ([#2](../../issues/2) to [#11](../../issues/11)) were opened together and were all delivered in about three hours.
+
+Because the film is code, changing it works like changing software. Edit a rule or a narration line, and the affected scenes, voice clips and the finished film are rebuilt and checked again.
+
+## What is inside
+
+| Part | Made with |
+| --- | --- |
+| Scenes and animation | Remotion (React and TypeScript), seven scenes, 1920×1080 at 30 fps |
+| Narration | [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) through kokoro-js, run on the CPU, with on-screen captions |
+| Music and logo sounds | Synthesized by a script, ducked under the narration |
+| Loudness | The finished film is set to -14 LUFS |
+
+A Traditional Chinese version is in progress. English is its only source: when an English line changes, the Chinese translation and voice follow.
 
 ## Scripts
 
