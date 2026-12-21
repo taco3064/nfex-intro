@@ -48,9 +48,10 @@ jobs:
           awk -v d="$duration" 'BEGIN { if (d < 70 || d > 80) { print "Length " d " s is outside 70-80 s"; exit 1 } }'
           audio=$(npx remotion ffprobe -v error -select_streams a:0 -show_entries stream=channels -of default=nw=1:nk=1 out/intro.mp4)
           [ "$audio" = "2" ] || { echo "Expected one stereo audio track, got: $audio"; exit 1; }
-          npx remotion ffmpeg -hide_banner -nostats -i out/intro.mp4 -af ebur128=peak=true -f null - 2> loudness.txt || true
-          lufs=$(grep -A6 'Summary:' loudness.txt | sed -n 's/^ *I: *\(-\?[0-9.]*\) LUFS/\1/p')
-          peak=$(grep -A12 'Summary:' loudness.txt | sed -n 's/^ *Peak: *\(-\?[0-9.]*\) dBFS/\1/p')
+          npx remotion ffmpeg -hide_banner -nostats -i out/intro.mp4 -af loudnorm=print_format=json -f null - 2> loudness.txt || { cat loudness.txt; exit 1; }
+          lufs=$(sed -n 's/.*"input_i" : "\([^"]*\)".*/\1/p' loudness.txt)
+          peak=$(sed -n 's/.*"input_tp" : "\([^"]*\)".*/\1/p' loudness.txt)
+          [ -n "$lufs" ] && [ -n "$peak" ] || { echo "Could not read loudness"; cat loudness.txt; exit 1; }
           echo "Integrated loudness: $lufs LUFS, true peak: $peak dBTP"
           awk -v i="$lufs" -v p="$peak" 'BEGIN { if (i < -15 || i > -13) { print "Loudness outside -14 +/- 1 LUFS"; exit 1 } if (p > -1) { print "True peak above -1 dBTP"; exit 1 } }'
       - if: steps.project.outputs.ready == 'true'
