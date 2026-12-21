@@ -1,0 +1,98 @@
+name: deploy
+
+# Started by Nibfin's verification line (deploy stage) after merges.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      ready: ${{ steps.project.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: project
+        run: |
+          if [ -f package.json ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "No project yet, nothing to deploy."; echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.project.outputs.ready == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.project.outputs.ready == 'true'
+        run: npm ci
+      - if: steps.project.outputs.ready == 'true'
+        name: Render the video
+        run: npm run render
+      - if: steps.project.outputs.ready == 'true'
+        name: Check format, length and loudness (R1.1, R1.2, R5.6)
+        run: |
+          set -euo pipefail
+          probe=$(npx remotion ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of default=nw=1 out/intro.mp4)
+          echo "$probe"
+          echo "$probe" | grep -qx 'codec_name=h264'
+          echo "$probe" | grep -qx 'width=1920'
+          echo "$probe" | grep -qx 'height=1080'
+          echo "$probe" | grep -qx 'r_frame_rate=30/1'
+          duration=$(echo "$probe" | sed -n 's/^duration=//p')
+          awk -v d="$duration" 'BEGIN { if (d < 70 || d > 80) { print "Length " d " s is outside 70-80 s"; exit 1 } }'
+          audio=$(npx remotion ffprobe -v error -select_streams a:0 -show_entries stream=channels -of default=nw=1:nk=1 out/intro.mp4)
+          [ "$audio" = "2" ] || { echo "Expected one stereo audio track, got: $audio"; exit 1; }
+          npx remotion ffmpeg -hide_banner -nostats -i out/intro.mp4 -af ebur128=peak=true -f null - 2> loudness.txt || true
+          lufs=$(grep -A6 'Summary:' loudness.txt | sed -n 's/^ *I: *\(-\?[0-9.]*\) LUFS/\1/p')
+          peak=$(grep -A12 'Summary:' loudness.txt | sed -n 's/^ *Peak: *\(-\?[0-9.]*\) dBFS/\1/p')
+          echo "Integrated loudness: $lufs LUFS, true peak: $peak dBTP"
+          awk -v i="$lufs" -v p="$peak" 'BEGIN { if (i < -15 || i > -13) { print "Loudness outside -14 +/- 1 LUFS"; exit 1 } if (p > -1) { print "True peak above -1 dBTP"; exit 1 } }'
+      - if: steps.project.outputs.ready == 'true'
+        name: Build the player page
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp out/intro.mp4 _site/intro.mp4
+          npx remotion still Intro _site/poster.png --frame=90
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Nibfin intro video</title>
+            <meta property="og:image" content="poster.png">
+            <style>
+              html, body { margin: 0; height: 100%; background: #0f0c1d; }
+              body { display: flex; align-items: center; justify-content: center; }
+              video { width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; }
+            </style>
+          </head>
+          <body>
+            <video src="intro.mp4" poster="poster.png" controls playsinline preload="metadata"></video>
+          </body>
+          </html>
+          HTML
+      - if: steps.project.outputs.ready == 'true'
+        uses: actions/configure-pages@v6
+      - if: steps.project.outputs.ready == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: render
+    if: needs.render.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

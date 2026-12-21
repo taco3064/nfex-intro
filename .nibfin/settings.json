@@ -1,0 +1,12 @@
+{
+  "checks": ["npm ci", "npm run lint", "npm run typecheck", "npm test"],
+  "verify": {
+    "test": { "run": "if [ -f package.json ]; then npm ci && npm test; else echo 'No project yet'; fi" },
+    "deploy": { "workflow": "deploy.yml" }
+  },
+  "skills": {
+    "shape": { "mode": "extend", "path": ".nibfin/skills/shape.md" },
+    "deliver": { "mode": "extend", "path": ".nibfin/skills/deliver.md" },
+    "accept": { "mode": "extend", "path": ".nibfin/skills/accept.md" }
+  }
+}
