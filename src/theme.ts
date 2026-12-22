@@ -1,4 +1,5 @@
 import { Easing } from 'remotion';
+import { HEIGHT, WIDTH } from './storyboard';
 
 /** The Nibfin website's dark tokens (taco3064/gh-nibfin, dashboard/src/styles/tokens.css), by role. */
 export const colors = {
@@ -57,3 +58,44 @@ export const safeArea = {
 
 /** Height in px, up from the bottom of the safe area, that belongs to the film's captions. */
 export const captionBandHeight = 80;
+
+/** The two shapes of the film: the landscape film and the vertical film for phones. */
+export const ORIENTATIONS = ['landscape', 'vertical'] as const;
+
+export type Orientation = typeof ORIENTATIONS[number];
+
+type Frame = {
+  readonly width: number;
+  readonly height: number;
+  /** Insets in px from each edge; all text and main elements stay inside them. */
+  readonly safeArea: { readonly top: number; readonly right: number; readonly bottom: number; readonly left: number };
+  /** Height in px, up from the bottom of the safe area, that belongs to the film's captions. */
+  readonly captionBandHeight: number;
+};
+
+/**
+ * Each orientation's frame size, safe area and caption band.
+ *
+ * Vertical keeps clear of the top 15%, bottom 30%, left 6% and right 12%, where phone apps lay
+ * their own controls over the video. The 6% and 12% insets (64.8 and 129.6 px) are rounded up so
+ * the area stays inside those limits. Its band holds three caption lines at the label size.
+ */
+export const frames: Readonly<Record<Orientation, Frame>> = {
+  landscape: {
+    width: WIDTH,
+    height: HEIGHT,
+    safeArea: {
+      top: safeArea.vertical,
+      right: safeArea.horizontal,
+      bottom: safeArea.vertical,
+      left: safeArea.horizontal,
+    },
+    captionBandHeight,
+  },
+  vertical: {
+    width: HEIGHT,
+    height: WIDTH,
+    safeArea: { top: 288, right: 130, bottom: 576, left: 65 },
+    captionBandHeight: 160,
+  },
+};

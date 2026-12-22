@@ -8,13 +8,17 @@ import { sceneComponents } from './scenes';
 import { inLanguage, storyboard, TRANSITION_FRAMES } from './storyboard';
 import type { Language } from './storyboard';
 import { easings } from './theme';
+import type { Orientation } from './theme';
 import { getMountedFrames } from './timing';
 
 /**
- * The whole film in one language: every scene in storyboard order, each wiping over the one before it,
+ * The whole film in one language and orientation: every scene in storyboard order, each wiping over the one before it,
  * with the narration, its captions and the sounds on top.
  */
-export const Intro: FC<{ readonly language: Language }> = ({ language }) => (
+export const Intro: FC<{ readonly language: Language; readonly orientation: Orientation }> = ({
+  language,
+  orientation,
+}) => (
   <>
     <TransitionSeries>
       {storyboard.map((scene, index) => {
@@ -28,13 +32,13 @@ export const Intro: FC<{ readonly language: Language }> = ({ language }) => (
               />
             )}
             <TransitionSeries.Sequence name={scene.title} durationInFrames={getMountedFrames(inLanguage(scene, language))}>
-              <SceneComponent language={language} />
+              <SceneComponent language={language} orientation={orientation} />
             </TransitionSeries.Sequence>
           </Fragment>
         );
       })}
     </TransitionSeries>
-    <Narration language={language} />
+    <Narration language={language} orientation={orientation} />
     <Soundtrack language={language} />
   </>
 );

@@ -1,9 +1,35 @@
-import type { FC, ReactNode } from 'react';
+import type { CSSProperties, FC, ReactNode } from 'react';
 import { AbsoluteFill } from 'remotion';
-import { captionBandHeight, colors, fonts, safeArea } from '../theme';
+import { captionBandHeight, colors, fonts, frames, safeArea } from '../theme';
+import type { Orientation } from '../theme';
+
+const landscapeStyle: CSSProperties = {
+  backgroundColor: colors.background,
+  color: colors.text,
+  fontFamily: fonts.body,
+  justifyContent: 'center',
+  padding: `${safeArea.vertical}px ${safeArea.horizontal}px ${safeArea.vertical + captionBandHeight}px`,
+};
+
+const vertical = frames.vertical;
+
+const verticalStyle: CSSProperties = {
+  backgroundColor: colors.background,
+  color: colors.text,
+  fontFamily: fonts.body,
+  alignItems: 'center',
+  justifyContent: 'center',
+  padding: [
+    vertical.safeArea.top,
+    vertical.safeArea.right,
+    vertical.safeArea.bottom + vertical.captionBandHeight,
+    vertical.safeArea.left,
+  ].map(inset => `${inset}px`).join(' '),
+};
 
 /**
- * The theme background with its content inside the safe area, above the caption band.
+ * The theme background with its content inside the orientation's safe area, above the caption band.
+ * In the vertical frame the content is also centred across.
  *
  * For scene authors: take the scene's length from getSceneFrames() in
  * timing.ts, not from useVideoConfig().durationInFrames. In the film a scene
@@ -13,16 +39,11 @@ import { captionBandHeight, colors, fonts, safeArea } from '../theme';
  * Keep the band at the bottom free, also when placing content absolutely: the
  * film shows its captions there, but a scene rendered alone does not.
  */
-export const SceneFrame: FC<{ readonly children: ReactNode }> = ({ children }) => (
-  <AbsoluteFill
-    style={{
-      backgroundColor: colors.background,
-      color: colors.text,
-      fontFamily: fonts.body,
-      justifyContent: 'center',
-      padding: `${safeArea.vertical}px ${safeArea.horizontal}px ${safeArea.vertical + captionBandHeight}px`,
-    }}
-  >
+export const SceneFrame: FC<{ readonly orientation: Orientation; readonly children: ReactNode }> = ({
+  orientation,
+  children,
+}) => (
+  <AbsoluteFill style={orientation === 'landscape' ? landscapeStyle : verticalStyle}>
     {children}
   </AbsoluteFill>
 );

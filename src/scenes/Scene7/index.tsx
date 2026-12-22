@@ -1,10 +1,11 @@
 import type { FC } from 'react';
 import { Img, Interactive, interpolate, useCurrentFrame } from 'remotion';
 import logo from '../../../assets/logo.png';
+import { LandscapeFallback } from '../../components/LandscapeFallback';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene, inLanguage } from '../../storyboard';
-import type { Language } from '../../storyboard';
 import { colors, easings, fonts, fontSizes, safeArea } from '../../theme';
+import type { SceneProps } from '../props';
 import { ENTER_FRAMES, getBeats } from './beats';
 import { ProjectMap } from './ProjectMap';
 
@@ -79,29 +80,31 @@ const TextBlock: FC<TextBlockProps> = ({ name, start, top, color, fontFamily, te
 };
 
 /** The closing scene: the logo, the promise and where to start, beside a project that finishes itself. */
-export const Scene7: FC<{ readonly language: Language }> = ({ language }) => {
+export const Scene7: FC<SceneProps> = ({ language, orientation }) => {
   const scene = inLanguage(getScene('Scene7'), language);
   const beats = getBeats(scene);
   return (
-    <SceneFrame>
-      <ProjectMap beats={beats} />
-      <Logo start={beats.logo} />
-      <TextBlock
-        name="Statement"
-        start={beats.statement}
-        top={474}
-        color={colors.text}
-        fontFamily={fonts.heading}
-        text={scene.texts.statement}
-      />
-      <TextBlock
-        name="Website"
-        start={beats.website}
-        top={692}
-        color={colors.accent}
-        fontFamily={fonts.body}
-        text="taco3064.github.io/gh-nibfin"
-      />
-    </SceneFrame>
+    <LandscapeFallback orientation={orientation}>
+      <SceneFrame orientation="landscape">
+        <ProjectMap beats={beats} />
+        <Logo start={beats.logo} />
+        <TextBlock
+          name="Statement"
+          start={beats.statement}
+          top={474}
+          color={colors.text}
+          fontFamily={fonts.heading}
+          text={scene.texts.statement}
+        />
+        <TextBlock
+          name="Website"
+          start={beats.website}
+          top={692}
+          color={colors.accent}
+          fontFamily={fonts.body}
+          text="taco3064.github.io/gh-nibfin"
+        />
+      </SceneFrame>
+    </LandscapeFallback>
   );
 };

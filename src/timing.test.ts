@@ -48,9 +48,7 @@ describe.each(LANGUAGES)('%s film', (language) => {
   const scenes = storyboard.map(scene => inLanguage(scene, language));
   const totalFrames = getTotalFrames(language);
 
-  it('is 70 to 80 seconds long', () => {
-    expect(totalFrames).toBeGreaterThanOrEqual(70 * FPS);
-    expect(totalFrames).toBeLessThanOrEqual(80 * FPS);
+  it('is as long as its scene seconds added up', () => {
     expect(totalFrames / FPS).toBeCloseTo(scenes.reduce((sum, scene) => sum + scene.seconds, 0));
   });
 

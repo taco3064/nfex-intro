@@ -1,5 +1,6 @@
 import type { FC } from 'react';
-import type { Language, SceneId } from '../storyboard';
+import type { SceneId } from '../storyboard';
+import type { SceneProps } from './props';
 import { Scene1 } from './Scene1';
 import { Scene2 } from './Scene2';
 import { Scene3 } from './Scene3';
@@ -8,7 +9,7 @@ import { Scene5 } from './Scene5';
 import { Scene6 } from './Scene6';
 import { Scene7 } from './Scene7';
 
-export const sceneComponents: Readonly<Record<SceneId, FC<{ readonly language: Language }>>> = {
+export const sceneComponents: Readonly<Record<SceneId, FC<SceneProps>>> = {
   Scene1,
   Scene2,
   Scene3,
