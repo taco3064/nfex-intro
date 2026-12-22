@@ -3,38 +3,8 @@ import { AbsoluteFill, interpolate, interpolateColors, useCurrentFrame } from 'r
 import { HEIGHT, WIDTH } from '../../storyboard';
 import { colors, easings } from '../../theme';
 import type { Beats, Completion } from './beats';
-
-type Rect = { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
-
-const CARD = { width: 236, height: 104 } as const;
-const LEFT_COLUMN = 1280;
-const RIGHT_COLUMN = 1548;
-const FIRST_ROW = 158;
-const ROW_STEP = 132;
-
-/** The cards in the order the work runs: a path that steps from side to side down the frame. */
-const cards: readonly Rect[] = [0, 1, 2, 3, 4].map(row => ({
-  ...CARD,
-  x: row % 2 === 0 ? LEFT_COLUMN : RIGHT_COLUMN,
-  y: FIRST_ROW + row * ROW_STEP,
-}));
-
-/** The outline starts on the middle card, so it grows towards every side. */
-const TASK = cards[2];
-
-const TASK_OUTLINE: Rect = {
-  x: TASK.x - 14,
-  y: TASK.y - 14,
-  width: TASK.width + 28,
-  height: TASK.height + 28,
-};
-
-const PROJECT_OUTLINE: Rect = {
-  x: LEFT_COLUMN - 40,
-  y: FIRST_ROW - 40,
-  width: RIGHT_COLUMN + CARD.width - LEFT_COLUMN + 80,
-  height: (cards.length - 1) * ROW_STEP + CARD.height + 80,
-};
+import { cards, MAP_BOUNDS, OUTLINE_STROKE, PROJECT_OUTLINE, TASK_OUTLINE } from './layout';
+import type { Box, Rect } from './layout';
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
@@ -125,7 +95,7 @@ const Outline: FC<OutlineProps> = ({ start, grow, end, neutralFrom }) => {
       rx={28}
       fill="none"
       stroke={interpolateColors(neutral, [0, 1], [colors.accent, colors.border])}
-      strokeWidth={interpolate(neutral, [0, 1], [8, 4])}
+      strokeWidth={interpolate(neutral, [0, 1], [OUTLINE_STROKE, 4])}
       pathLength={1}
       strokeDasharray="1 1"
       strokeDashoffset={interpolate(frame, [start - 1, grow], [1, 0], {
@@ -140,16 +110,37 @@ const Outline: FC<OutlineProps> = ({ start, grow, end, neutralFrom }) => {
 /**
  * A project as a path of connected Issue cards. An outline first holds one
  * card, then all of them, and the cards complete one after another.
+ *
+ * Without a box the map is drawn across the full landscape frame. With one, the same drawing is
+ * cropped to what it covers and fitted into the box.
  */
-export const ProjectMap: FC<{ readonly beats: Beats }> = ({ beats }) => {
+export const ProjectMap: FC<{ readonly beats: Beats; readonly box?: Box }> = ({ beats, box }) => {
   const steps = beats.completions.map((completion, index) => ({ index, ...completion }));
+  const drawing = (
+    <>
+      {steps.slice(1).map(props => <Connector key={props.index} {...props} />)}
+      {steps.map(props => <Card key={props.index} {...props} />)}
+      <Outline {...beats.outline} neutralFrom={beats.website} />
+    </>
+  );
+  if (!box) {
+    return (
+      <AbsoluteFill>
+        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width={WIDTH} height={HEIGHT}>
+          {drawing}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+  const { x, y, width, height } = MAP_BOUNDS;
   return (
-    <AbsoluteFill>
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width={WIDTH} height={HEIGHT}>
-        {steps.slice(1).map(props => <Connector key={props.index} {...props} />)}
-        {steps.map(props => <Card key={props.index} {...props} />)}
-        <Outline {...beats.outline} neutralFrom={beats.website} />
-      </svg>
-    </AbsoluteFill>
+    <svg
+      viewBox={`${x} ${y} ${width} ${height}`}
+      width={box.width}
+      height={box.height}
+      style={{ position: 'absolute', left: box.left, top: box.top }}
+    >
+      {drawing}
+    </svg>
   );
 };

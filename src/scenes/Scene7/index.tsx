@@ -1,15 +1,14 @@
 import type { FC } from 'react';
 import { Img, Interactive, interpolate, useCurrentFrame } from 'remotion';
 import logo from '../../../assets/logo.png';
-import { LandscapeFallback } from '../../components/LandscapeFallback';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene, inLanguage } from '../../storyboard';
-import { colors, easings, fonts, fontSizes, safeArea } from '../../theme';
+import { colors, easings, fonts } from '../../theme';
 import type { SceneProps } from '../props';
 import { ENTER_FRAMES, getBeats } from './beats';
+import { LINE_HEIGHT, layouts } from './layout';
+import type { Scene7Layout } from './layout';
 import { ProjectMap } from './ProjectMap';
-
-const LOGO_SIZE = 260;
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
@@ -17,17 +16,17 @@ const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const getAppearance = (frame: number, start: number): number =>
   interpolate(frame, [start - 1, start + 2], [0, 1], { ...clamp, easing: easings.enter });
 
-const Logo: FC<{ readonly start: number }> = ({ start }) => {
+const Logo: FC<Scene7Layout['logo'] & { readonly start: number }> = ({ start, left, top, size }) => {
   const frame = useCurrentFrame();
   return (
     <Interactive.Div
       name="Logo"
       style={{
         position: 'absolute',
-        left: safeArea.horizontal,
-        top: 150,
-        width: LOGO_SIZE,
-        height: LOGO_SIZE,
+        left,
+        top,
+        width: size,
+        height: size,
         opacity: getAppearance(frame, start),
         scale: interpolate(frame, [start, start + ENTER_FRAMES], [0.6, 1], {
           ...clamp,
@@ -41,32 +40,35 @@ const Logo: FC<{ readonly start: number }> = ({ start }) => {
   );
 };
 
-type TextBlockProps = {
+type TextBlockProps = Scene7Layout['statement'] & {
   readonly name: string;
   readonly start: number;
-  readonly top: number;
   readonly color: string;
   readonly fontFamily: string;
   readonly text: string;
 };
 
-/** A text block on the shared left edge that rises into place from `start`. */
-const TextBlock: FC<TextBlockProps> = ({ name, start, top, color, fontFamily, text }) => {
+/**
+ * A text block on the shared left edge that rises into place from `start`. It breaks lines where
+ * the text does; given a `maxWidth`, it also wraps any line wider than that.
+ */
+const TextBlock: FC<TextBlockProps> = ({ name, start, left, top, maxWidth, fontSize, color, fontFamily, text }) => {
   const frame = useCurrentFrame();
   return (
     <Interactive.Div
       name={name}
       style={{
         position: 'absolute',
-        left: safeArea.horizontal,
+        left,
         top,
+        maxWidth,
         color,
         fontFamily,
-        fontSize: fontSizes.title,
+        fontSize,
         fontWeight: 600,
         letterSpacing: '-0.03em',
-        lineHeight: 1.1,
-        whiteSpace: 'pre',
+        lineHeight: LINE_HEIGHT,
+        whiteSpace: maxWidth === undefined ? 'pre' : 'pre-wrap',
         opacity: getAppearance(frame, start),
         translate: interpolate(frame, [start, start + ENTER_FRAMES], ['0px 32px', '0px 0px'], {
           ...clamp,
@@ -83,28 +85,27 @@ const TextBlock: FC<TextBlockProps> = ({ name, start, top, color, fontFamily, te
 export const Scene7: FC<SceneProps> = ({ language, orientation }) => {
   const scene = inLanguage(getScene('Scene7'), language);
   const beats = getBeats(scene);
+  const layout = layouts[orientation];
   return (
-    <LandscapeFallback orientation={orientation}>
-      <SceneFrame orientation="landscape">
-        <ProjectMap beats={beats} />
-        <Logo start={beats.logo} />
-        <TextBlock
-          name="Statement"
-          start={beats.statement}
-          top={474}
-          color={colors.text}
-          fontFamily={fonts.heading}
-          text={scene.texts.statement}
-        />
-        <TextBlock
-          name="Website"
-          start={beats.website}
-          top={692}
-          color={colors.accent}
-          fontFamily={fonts.body}
-          text="taco3064.github.io/gh-nibfin"
-        />
-      </SceneFrame>
-    </LandscapeFallback>
+    <SceneFrame orientation={orientation}>
+      <ProjectMap beats={beats} box={layout.map ?? undefined} />
+      <Logo start={beats.logo} {...layout.logo} />
+      <TextBlock
+        name="Statement"
+        start={beats.statement}
+        {...layout.statement}
+        color={colors.text}
+        fontFamily={fonts.heading}
+        text={scene.texts.statement}
+      />
+      <TextBlock
+        name="Website"
+        start={beats.website}
+        {...layout.website}
+        color={colors.accent}
+        fontFamily={fonts.body}
+        text="taco3064.github.io/gh-nibfin"
+      />
+    </SceneFrame>
   );
 };
