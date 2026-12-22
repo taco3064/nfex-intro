@@ -5,7 +5,8 @@ import type { TextSpan } from './cues';
 import { EXIT_FRAMES } from './cues';
 import { DocumentLine } from './DocumentLine';
 
-const LINE_HEIGHT = 78;
+/** Height of one text line of the document, in px. */
+export const LINE_HEIGHT = 78;
 const ID_WIDTH = 204;
 
 /** A numbered rule. Its id has the accent colour until the next thing arrives. */

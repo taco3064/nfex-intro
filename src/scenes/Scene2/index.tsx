@@ -1,61 +1,19 @@
 import type { FC } from 'react';
 import { Interactive, interpolate, useCurrentFrame } from 'remotion';
-import { LandscapeFallback } from '../../components/LandscapeFallback';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene, inLanguage } from '../../storyboard';
 import { colors, easings, fonts, fontSizes } from '../../theme';
 import type { SceneProps } from '../props';
 import { getScene2Cues } from './cues';
 import type { Scene2Cues, TextSpan } from './cues';
-import { DocumentLine } from './DocumentLine';
 import { getReveal } from './reveal';
-import { Rule } from './Rule';
+import { Sheet, SHEET_RADIUS } from './Sheet';
+import { VerticalLayout } from './Vertical';
 
 const SHEET_WIDTH = 980;
 const SHEET_HEIGHT = 780;
 const GAP = 104;
-const SHEET_RADIUS = 20;
 const LINE_WIDTH = 8;
-
-type SheetProps = {
-  readonly cues: Scene2Cues;
-  readonly texts: Readonly<Record<'rule1' | 'rule2' | 'rule3', string>>;
-};
-
-const Sheet: FC<SheetProps> = ({ cues, texts }) => (
-  <Interactive.Div
-    name="Spec document"
-    style={{
-      boxSizing: 'border-box',
-      width: SHEET_WIDTH,
-      height: SHEET_HEIGHT,
-      padding: '52px 60px',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'space-between',
-      backgroundColor: colors.surface,
-      border: `2px solid ${colors.borderSubtle}`,
-      borderRadius: SHEET_RADIUS,
-    }}
-  >
-    <DocumentLine name="Document title" span={cues.title} bars={{ lines: [330] }} lineHeight={78}>
-      <div
-        style={{
-          fontFamily: fonts.heading,
-          fontSize: fontSizes.title,
-          fontWeight: 600,
-          letterSpacing: '-0.03em',
-          lineHeight: '78px',
-        }}
-      >
-        Proposal
-      </div>
-    </DocumentLine>
-    <Rule id="R1.1" span={cues.rule1} accentUntil={cues.rule2.enter} bars={[400, 330]} text={texts.rule1} />
-    <Rule id="R1.2" span={cues.rule2} accentUntil={cues.rule3.enter} bars={[430, 500]} text={texts.rule2} />
-    <Rule id="R1.3" span={cues.rule3} accentUntil={cues.line.start} bars={[470, 300]} text={texts.rule3} />
-  </Interactive.Div>
-);
 
 const Label: FC<{ readonly span: TextSpan; readonly text: string }> = ({ span, text }) => {
   const reveal = getReveal(useCurrentFrame(), span);
@@ -124,16 +82,21 @@ const ConnectingLine: FC<Scene2Cues['line']> = ({ start, end }) => {
 export const Scene2: FC<SceneProps> = ({ language, orientation }) => {
   const scene = inLanguage(getScene('Scene2'), language);
   const cues = getScene2Cues(scene);
-  return (
-    <LandscapeFallback orientation={orientation}>
-      <SceneFrame orientation="landscape">
-        {/* Sits above the middle of the frame, which leaves the bottom free for captions. */}
-        <div style={{ position: 'relative', height: SHEET_HEIGHT, marginBottom: 112 }}>
-          <Sheet cues={cues} texts={scene.texts} />
-          <Label span={cues.label} text={scene.texts.label} />
-          <ConnectingLine {...cues.line} />
-        </div>
+  if (orientation === 'vertical') {
+    return (
+      <SceneFrame orientation="vertical">
+        <VerticalLayout cues={cues} texts={scene.texts} />
       </SceneFrame>
-    </LandscapeFallback>
+    );
+  }
+  return (
+    <SceneFrame orientation="landscape">
+      {/* Sits above the middle of the frame, which leaves the bottom free for captions. */}
+      <div style={{ position: 'relative', height: SHEET_HEIGHT, marginBottom: 112 }}>
+        <Sheet cues={cues} texts={scene.texts} width={SHEET_WIDTH} height={SHEET_HEIGHT} padding="52px 60px" />
+        <Label span={cues.label} text={scene.texts.label} />
+        <ConnectingLine {...cues.line} />
+      </div>
+    </SceneFrame>
   );
 };
