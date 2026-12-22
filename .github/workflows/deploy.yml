@@ -86,6 +86,7 @@ jobs:
               .lang, .fmt { display: flex; border: 1px solid #4b4370; border-radius: 999px; overflow: hidden; }
               .lang button, .fmt button { appearance: none; border: 0; background: transparent; color: #c9c3e6; font: inherit; font-size: 15px; padding: 8px 18px; cursor: pointer; }
               .lang button[aria-pressed="true"], .fmt button[aria-pressed="true"] { background: #7c6cf0; color: #fff; }
+              .fmt button { display: flex; align-items: center; padding: 6px 14px; }
               .lang button:focus-visible, .fmt button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
             </style>
           </head>
@@ -96,8 +97,8 @@ jobs:
                 <button type="button" data-lang="zh-TW" lang="zh-TW">中文</button>
               </div>
               <div class="fmt" role="group" aria-label="Format / 畫面">
-                <button type="button" data-format="landscape">Landscape 橫式</button>
-                <button type="button" data-format="vertical">Vertical 直式</button>
+                <button type="button" data-format="landscape" aria-label="Landscape / 橫式" title="Landscape / 橫式"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                <button type="button" data-format="vertical" aria-label="Vertical / 直式" title="Vertical / 直式"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
               </div>
             </div>
             <video controls playsinline preload="metadata"></video>
