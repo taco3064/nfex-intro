@@ -1,9 +1,10 @@
 import type { FC } from 'react';
 import { Interactive, interpolate, useCurrentFrame } from 'remotion';
+import { LandscapeFallback } from '../../components/LandscapeFallback';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene, inLanguage } from '../../storyboard';
-import type { Language } from '../../storyboard';
 import { colors, easings, fonts, fontSizes } from '../../theme';
+import type { SceneProps } from '../props';
 import { getScene2Cues } from './cues';
 import type { Scene2Cues, TextSpan } from './cues';
 import { DocumentLine } from './DocumentLine';
@@ -120,17 +121,19 @@ const ConnectingLine: FC<Scene2Cues['line']> = ({ start, end }) => {
 };
 
 /** A spec document fills with numbered rules, then is named the one source of truth. */
-export const Scene2: FC<{ readonly language: Language }> = ({ language }) => {
+export const Scene2: FC<SceneProps> = ({ language, orientation }) => {
   const scene = inLanguage(getScene('Scene2'), language);
   const cues = getScene2Cues(scene);
   return (
-    <SceneFrame>
-      {/* Sits above the middle of the frame, which leaves the bottom free for captions. */}
-      <div style={{ position: 'relative', height: SHEET_HEIGHT, marginBottom: 112 }}>
-        <Sheet cues={cues} texts={scene.texts} />
-        <Label span={cues.label} text={scene.texts.label} />
-        <ConnectingLine {...cues.line} />
-      </div>
-    </SceneFrame>
+    <LandscapeFallback orientation={orientation}>
+      <SceneFrame orientation="landscape">
+        {/* Sits above the middle of the frame, which leaves the bottom free for captions. */}
+        <div style={{ position: 'relative', height: SHEET_HEIGHT, marginBottom: 112 }}>
+          <Sheet cues={cues} texts={scene.texts} />
+          <Label span={cues.label} text={scene.texts.label} />
+          <ConnectingLine {...cues.line} />
+        </div>
+      </SceneFrame>
+    </LandscapeFallback>
   );
 };

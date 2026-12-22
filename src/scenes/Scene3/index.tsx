@@ -1,10 +1,11 @@
 import type { FC } from 'react';
 import { AbsoluteFill, Img, Interactive, interpolate, useCurrentFrame } from 'remotion';
 import issueScreenshot from '../../../assets/cards/issue-head-dark.png';
+import { LandscapeFallback } from '../../components/LandscapeFallback';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene, inLanguage } from '../../storyboard';
-import type { Language } from '../../storyboard';
 import { colors, easings, fontSizes, safeArea } from '../../theme';
+import type { SceneProps } from '../props';
 import { getBeats } from './beats';
 import type { Beat, Beats } from './beats';
 import { BlockedByArrow } from './BlockedByArrow';
@@ -210,17 +211,19 @@ const Plan: FC<PlanProps> = ({ beats, titles }) => {
 };
 
 /** One message becomes an ordered plan: a chat request splits into Issues linked by Blocked by arrows. */
-export const Scene3: FC<{ readonly language: Language }> = ({ language }) => {
+export const Scene3: FC<SceneProps> = ({ language, orientation }) => {
   const scene = inLanguage(getScene('Scene3'), language);
   const beats = getBeats(scene);
   return (
-    <SceneFrame>
-      {/* Its own stacking context, so the card behind the reply bubble stays in front of the background. */}
-      <AbsoluteFill style={{ isolation: 'isolate' }}>
-        <Request beats={beats} width={REQUEST.width[language]} text={scene.texts.request} />
-        <Reply beats={beats} />
-        <Plan beats={beats} titles={scene.texts} />
-      </AbsoluteFill>
-    </SceneFrame>
+    <LandscapeFallback orientation={orientation}>
+      <SceneFrame orientation="landscape">
+        {/* Its own stacking context, so the card behind the reply bubble stays in front of the background. */}
+        <AbsoluteFill style={{ isolation: 'isolate' }}>
+          <Request beats={beats} width={REQUEST.width[language]} text={scene.texts.request} />
+          <Reply beats={beats} />
+          <Plan beats={beats} titles={scene.texts} />
+        </AbsoluteFill>
+      </SceneFrame>
+    </LandscapeFallback>
   );
 };

@@ -40,7 +40,7 @@ English is the only source of the copy. Each Chinese line records which English 
 
 | Part | Made with |
 | --- | --- |
-| Scenes and animation | Remotion (React and TypeScript), seven scenes, 1920×1080 at 30 fps |
+| Scenes and animation | Remotion (React and TypeScript), seven scenes, a landscape film at 1920×1080 and a vertical one at 1080×1920, both at 30 fps |
 | English narration | [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) through kokoro-js, run on the CPU, with on-screen captions |
 | Traditional Chinese narration | [BreezyVoice](https://huggingface.co/gnehs/BreezyVoice-ONNX), a Taiwanese-accented voice, run on the CPU with onnxruntime-node, with on-screen captions |
 | Music and logo sounds | Synthesized by a script, ducked under the narration |
@@ -56,9 +56,9 @@ Run `npm ci` first. Node 22.18 or newer is required.
 | --- | --- |
 | `npm run lint` | Checks the code with ESLint |
 | `npm run typecheck` | Checks the types |
-| `npm test` | Checks the length, timing and translations of both versions, and the sound levels |
-| `npm run render` | Renders the English film to `out/intro.mp4`, then the Chinese one to `out/intro-zh-TW.mp4`, and sets their final loudness |
-| `npm run stills` | Renders the start, middle and end of each scene in both languages to `out/stills/`, such as `Scene1-start.png` and `Scene1ZhTW-start.png` |
+| `npm test` | Checks the length, timing and translations of both versions, that each vertical composition is as long as its landscape twin, and the sound levels |
+| `npm run render` | Renders four films, English and Chinese in landscape and vertical, to `out/intro.mp4`, `out/intro-zh-TW.mp4`, `out/intro-vertical.mp4` and `out/intro-zh-TW-vertical.mp4`, and sets their final loudness |
+| `npm run stills` | Renders the start, middle and end of each scene in both languages and both orientations to `out/stills/`, such as `Scene1-start.png`, `Scene1ZhTW-start.png`, `Scene1Vertical-start.png` and `Scene1ZhTWVertical-start.png` |
 | `npm run voice` | Generates the narration clips of both languages, with their lengths, in `public/voice/<language>/` |
 | `npm run music` | Synthesizes one music bed per language, `bed-en.wav` and `bed-zh-TW.wav`, and the two logo sounds in `public/music/` |
 
@@ -82,14 +82,16 @@ Both models run on the CPU. They are downloaded on first use and cached in `node
 
 The music files are committed as well. Each film has its own music bed, exactly as long as the film. Run `npm run music` again after changing the length of either film or `scripts/music.mjs`, then commit the result. `npm test` fails while a bed does not match its film's length. The volumes of the narration, the music and the logo sounds are in `src/mix.ts`.
 
-`npm run render` has two steps for each language:
+`npm run render` has two steps for each film:
 
-| Language | Composition | Render | Set the loudness | Result |
+| Film | Composition | Render | Set the loudness | Result |
 | --- | --- | --- | --- | --- |
 | English | `Intro` | `render:mix` writes `out/mix.mp4` | `render:loudness` | `out/intro.mp4` |
 | Traditional Chinese | `IntroZhTW` | `render:mix:zh-TW` writes `out/mix-zh-TW.mp4` | `render:loudness:zh-TW` | `out/intro-zh-TW.mp4` |
+| English, vertical | `IntroVertical` | `render:mix:vertical` writes `out/mix-vertical.mp4` | `render:loudness:vertical` | `out/intro-vertical.mp4` |
+| Traditional Chinese, vertical | `IntroZhTWVertical` | `render:mix:zh-TW-vertical` writes `out/mix-zh-TW-vertical.mp4` | `render:loudness:zh-TW-vertical` | `out/intro-zh-TW-vertical.mp4` |
 
-The two loudness steps aim at different values, because the one-pass filter ends up about 1 LU below its target for the English film and almost on it for the Chinese one. With -13 for English and -14 for Chinese, both films come out close to -14 LUFS.
+The loudness steps aim at different values per language, because the one-pass filter ends up about 1 LU below its target for the English film and almost on it for the Chinese one. With -13 for English and -14 for Chinese, all films come out close to -14 LUFS. A vertical film has the same sound as the landscape film of its language, so it uses the same target.
 
 Studio previews and the `out/mix` files are not at the final loudness. Renderer options go to the `render:mix` scripts, not to `render`. For example, if the browser crashes during a render, lower the concurrency:
 
@@ -98,7 +100,7 @@ npm run render:mix -- --concurrency=2 && npm run render:loudness
 npm run render:mix:zh-TW -- --concurrency=2 && npm run render:loudness:zh-TW
 ```
 
-Each scene is also a composition of its own, `Scene1` to `Scene7` in English and `Scene1ZhTW` to `Scene7ZhTW` in Chinese:
+Each scene is also a composition of its own, `Scene1` to `Scene7` in English and `Scene1ZhTW` to `Scene7ZhTW` in Chinese, and `Scene1Vertical` to `Scene7Vertical` and `Scene1ZhTWVertical` to `Scene7ZhTWVertical` in the vertical frame. Every vertical composition is exactly as long as its landscape twin. Until a scene is laid out again for the tall frame, its vertical composition shows the landscape layout scaled down inside the vertical safe area:
 
 ```sh
 npx remotion render Scene3ZhTW out/scene3-zh-TW.mp4
