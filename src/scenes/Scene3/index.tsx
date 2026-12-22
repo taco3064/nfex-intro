@@ -1,18 +1,17 @@
 import type { FC } from 'react';
 import { AbsoluteFill, Img, Interactive, interpolate, useCurrentFrame } from 'remotion';
 import issueScreenshot from '../../../assets/cards/issue-head-dark.png';
-import { LandscapeFallback } from '../../components/LandscapeFallback';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene, inLanguage } from '../../storyboard';
-import { colors, easings, fontSizes, safeArea } from '../../theme';
+import { colors, easings, fontSizes } from '../../theme';
 import type { SceneProps } from '../props';
 import { getBeats } from './beats';
 import type { Beat, Beats } from './beats';
 import { BlockedByArrow } from './BlockedByArrow';
 import { Bubble } from './Bubble';
 import { IssueCard } from './IssueCard';
-import { BUBBLE_PADDING, FIRST_CARD, REPLY, REQUEST, SCREENSHOT, STEP } from './layout';
-import type { Box } from './layout';
+import { BUBBLE_PADDING, layouts, REQUEST } from './layout';
+import type { Box, Scene3Layout } from './layout';
 
 /** How far a beat has come, from 0 to 1, along one of the theme's curves. */
 const progress = (frame: number, { start, end }: Beat, easing: (t: number) => number): number =>
@@ -26,11 +25,12 @@ const mix = (from: number, to: number, amount: number): number => from + (to - f
 
 type RequestProps = {
   readonly beats: Beats;
+  readonly layout: Scene3Layout;
   readonly width: number;
   readonly text: string;
 };
 
-const Request: FC<RequestProps> = ({ beats, width, text }) => {
+const Request: FC<RequestProps> = ({ beats, layout, width, text }) => {
   const frame = useCurrentFrame();
   const { height } = REQUEST;
   return (
@@ -38,8 +38,8 @@ const Request: FC<RequestProps> = ({ beats, width, text }) => {
       name="Request bubble"
       style={{
         position: 'absolute',
-        right: safeArea.horizontal,
-        top: 90,
+        right: layout.request.right,
+        top: layout.request.top,
         width,
         height,
         opacity: 1 - progress(frame, beats.requestOut, easings.exit),
@@ -64,12 +64,12 @@ const Request: FC<RequestProps> = ({ beats, width, text }) => {
 };
 
 /** Three dots that hop one after another while Nibfin is typing. */
-const TypingDots: FC<{ readonly beats: Beats }> = ({ beats }) => {
+const TypingDots: FC<{ readonly beats: Beats; readonly box: Box }> = ({ beats, box }) => {
   const frame = useCurrentFrame();
   return (
     <svg
-      width={REPLY.typing.width}
-      height={REPLY.typing.height}
+      width={box.width}
+      height={box.height}
       style={{ position: 'absolute', opacity: 1 - progress(frame, beats.dotsOut, easings.exit) }}
     >
       {[0, 1, 2].map((index) => {
@@ -79,8 +79,8 @@ const TypingDots: FC<{ readonly beats: Beats }> = ({ beats }) => {
         return (
           <circle
             key={index}
-            cx={REPLY.typing.width / 2 + (index - 1) * 40}
-            cy={REPLY.typing.height / 2 - 14 * lift}
+            cx={box.width / 2 + (index - 1) * 40}
+            cy={box.height / 2 - 14 * lift}
             r={11}
             fill={colors.secondary}
           />
@@ -91,12 +91,13 @@ const TypingDots: FC<{ readonly beats: Beats }> = ({ beats }) => {
 };
 
 /** One bubble all along: it grows from the dots to the screenshot, then to the whole plan. */
-const Reply: FC<{ readonly beats: Beats }> = ({ beats }) => {
+const Reply: FC<{ readonly beats: Beats; readonly layout: Scene3Layout }> = ({ beats, layout }) => {
   const frame = useCurrentFrame();
+  const { reply, screenshot } = layout;
   const opened = progress(frame, beats.screenshotIn, easings.enter);
   const planned = progress(frame, beats.planOpen, easings.move);
   const size = (key: keyof Box): number =>
-    mix(mix(REPLY.typing[key], REPLY.screenshot[key], opened), REPLY.plan[key], planned);
+    mix(mix(reply.typing[key], reply.screenshot[key], opened), reply.plan[key], planned);
   const screenshotShown = opened * (1 - progress(frame, beats.screenshotOut, easings.exit));
 
   return (
@@ -104,16 +105,16 @@ const Reply: FC<{ readonly beats: Beats }> = ({ beats }) => {
       <Interactive.Div name="Reply bubble" style={{ position: 'absolute', left: size('x'), top: size('y') }}>
         <Bubble width={size('width')} height={size('height')} fill={colors.surface} tail="left" />
       </Interactive.Div>
-      <div style={{ position: 'absolute', left: REPLY.typing.x, top: REPLY.typing.y }}>
-        <TypingDots beats={beats} />
+      <div style={{ position: 'absolute', left: reply.typing.x, top: reply.typing.y }}>
+        <TypingDots beats={beats} box={reply.typing} />
         {/* Grows with the bubble, so the bubble uncovers the picture instead of the picture stretching. */}
         <div
           style={{
             position: 'absolute',
             left: BUBBLE_PADDING,
             top: BUBBLE_PADDING,
-            width: Math.min(size('width') - 2 * BUBBLE_PADDING, SCREENSHOT.width),
-            height: Math.min(size('height') - 2 * BUBBLE_PADDING, SCREENSHOT.height),
+            width: Math.min(size('width') - 2 * BUBBLE_PADDING, screenshot.width),
+            height: Math.min(size('height') - 2 * BUBBLE_PADDING, screenshot.height),
             overflow: 'hidden',
             borderRadius: 18,
             opacity: screenshotShown,
@@ -122,7 +123,7 @@ const Reply: FC<{ readonly beats: Beats }> = ({ beats }) => {
           <Img
             name="Issue card screenshot"
             src={issueScreenshot}
-            style={{ display: 'block', width: SCREENSHOT.width, maxWidth: 'none' }}
+            style={{ display: 'block', width: screenshot.width, maxWidth: 'none' }}
           />
         </div>
       </div>
@@ -132,35 +133,41 @@ const Reply: FC<{ readonly beats: Beats }> = ({ beats }) => {
 
 type PlanProps = {
   readonly beats: Beats;
+  readonly layout: Scene3Layout;
   readonly titles: Readonly<Record<'firstIssue' | 'secondIssue' | 'thirdIssue', string>>;
 };
 
 /** The Issues, each splitting off from the one before it, and the arrows that order them. */
-const Plan: FC<PlanProps> = ({ beats, titles }) => {
+const Plan: FC<PlanProps> = ({ beats, layout, titles }) => {
   const frame = useCurrentFrame();
+  const { firstCard, step, arrow } = layout;
   const out = progress(frame, beats.firstCard, easings.enter);
   const up = progress(frame, beats.firstCardMove, easings.move);
   const first = {
-    x: mix(mix(FIRST_CARD.hidden.x, FIRST_CARD.beside.x, out), FIRST_CARD.top.x, up),
-    y: mix(FIRST_CARD.beside.y, FIRST_CARD.top.y, up),
+    x: mix(mix(firstCard.hidden.x, firstCard.beside.x, out), firstCard.top.x, up),
+    y: mix(mix(firstCard.hidden.y, firstCard.beside.y, out), firstCard.top.y, up),
   };
   const secondStep = progress(frame, beats.secondCard, easings.enter);
-  const second = { x: first.x + STEP.x * secondStep, y: first.y + STEP.y * secondStep };
+  const second = { x: first.x + step.x * secondStep, y: first.y + step.y * secondStep };
   const thirdStep = progress(frame, beats.thirdCard, easings.enter);
-  const third = { x: second.x + STEP.x * thirdStep, y: second.y + STEP.y * thirdStep };
+  const third = { x: second.x + step.x * thirdStep, y: second.y + step.y * thirdStep };
 
   return (
     <>
       <BlockedByArrow
         name="Arrow from #41 to #42"
-        {...FIRST_CARD.top}
+        {...firstCard.top}
+        step={step}
+        kind={arrow}
         draw={beats.firstArrow}
         pulse={beats.firstPulse}
       />
       <BlockedByArrow
         name="Arrow from #42 to #43"
-        x={FIRST_CARD.top.x + STEP.x}
-        y={FIRST_CARD.top.y + STEP.y}
+        x={firstCard.top.x + step.x}
+        y={firstCard.top.y + step.y}
+        step={step}
+        kind={arrow}
         draw={beats.secondArrow}
         pulse={beats.secondPulse}
       />
@@ -214,16 +221,15 @@ const Plan: FC<PlanProps> = ({ beats, titles }) => {
 export const Scene3: FC<SceneProps> = ({ language, orientation }) => {
   const scene = inLanguage(getScene('Scene3'), language);
   const beats = getBeats(scene);
+  const layout = layouts[orientation];
   return (
-    <LandscapeFallback orientation={orientation}>
-      <SceneFrame orientation="landscape">
-        {/* Its own stacking context, so the card behind the reply bubble stays in front of the background. */}
-        <AbsoluteFill style={{ isolation: 'isolate' }}>
-          <Request beats={beats} width={REQUEST.width[language]} text={scene.texts.request} />
-          <Reply beats={beats} />
-          <Plan beats={beats} titles={scene.texts} />
-        </AbsoluteFill>
-      </SceneFrame>
-    </LandscapeFallback>
+    <SceneFrame orientation={orientation}>
+      {/* Its own stacking context, so the card behind the reply bubble stays in front of the background. */}
+      <AbsoluteFill style={{ isolation: 'isolate' }}>
+        <Request beats={beats} layout={layout} width={REQUEST.width[language]} text={scene.texts.request} />
+        <Reply beats={beats} layout={layout} />
+        <Plan beats={beats} layout={layout} titles={scene.texts} />
+      </AbsoluteFill>
+    </SceneFrame>
   );
 };
