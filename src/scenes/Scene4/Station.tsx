@@ -1,18 +1,23 @@
 import type { FC } from 'react';
 import { Interactive, interpolate, interpolateColors, useCurrentFrame } from 'remotion';
-import { colors, easings, fontSizes, safeArea } from '../../theme';
+import { colors, easings, fontSizes } from '../../theme';
 import type { Beats } from './beats';
-import { clamp, rail, screen } from './layout';
-import { getCardX } from './WorkCard';
+import { clamp, STOP_RADIUS } from './layout';
+import type { Scene4Layout } from './layout';
+import { getCardPosition } from './WorkCard';
 
 const STAGES = ['Shape', 'Deliver', 'Review', 'Merge'] as const;
 const RAIL_WIDTH = 6;
-const STOP_RADIUS = 20;
 const TICK_LENGTH = 26;
+/** Space between a stop's edge and its stage name. */
+const LABEL_GAP = 18;
+
+type StationPartProps = { readonly beats: Beats; readonly layout: Scene4Layout };
 
 /** The owner's computer: a laptop outline that takes the accent while the narration says whose it is. */
-const Laptop: FC<{ readonly beats: Beats }> = ({ beats }) => {
+const Laptop: FC<StationPartProps> = ({ beats, layout }) => {
   const frame = useCurrentFrame();
+  const { screen, deck } = layout;
   const outline = `4px solid ${interpolateColors(
     frame,
     [...beats.statementFirstLine, ...beats.underline],
@@ -33,8 +38,8 @@ const Laptop: FC<{ readonly beats: Beats }> = ({ beats }) => {
       <div
         style={{
           position: 'absolute',
-          left: safeArea.horizontal,
-          right: safeArea.horizontal,
+          left: deck.left,
+          width: deck.width,
           top: screen.top + screen.height - 4,
           height: 30,
           boxSizing: 'border-box',
@@ -48,22 +53,33 @@ const Laptop: FC<{ readonly beats: Beats }> = ({ beats }) => {
 };
 
 /** One rail with a stop per stage. It fills behind the card, and each finished stop gets a tick. */
-const Rail: FC<{ readonly beats: Beats }> = ({ beats }) => {
+const Rail: FC<StationPartProps> = ({ beats, layout }) => {
   const frame = useCurrentFrame();
-  const endX = rail.stopXs[rail.stopXs.length - 1];
+  const { rail } = layout;
+  const end = rail.stops[rail.stops.length - 1];
   // Until the first stage starts, the card is only on its way to the rail's start.
-  const filledX = frame < beats.moves[0][0] ? rail.startX : getCardX(frame, beats);
+  const filled = frame < beats.moves[0][0] ? rail.start : getCardPosition(frame, beats, layout)[rail.axis];
+  // Turns a place along the rail and across it into canvas x and y.
+  const point = (along: number, across: number) =>
+    rail.axis === 'x' ? { x: along, y: across } : { x: across, y: along };
+  const line = (from: number, to: number) => {
+    const start = point(from, rail.cross);
+    const finish = point(to, rail.cross);
+    return { x1: start.x, y1: start.y, x2: finish.x, y2: finish.y };
+  };
+  const origin = point(rail.start, rail.cross);
   return (
     <Interactive.Svg name="Rail" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
       <g fill="none" strokeWidth={RAIL_WIDTH}>
-        <line x1={rail.startX} x2={endX} y1={rail.y} y2={rail.y} stroke={colors.borderSubtle} />
-        <line x1={rail.startX} x2={filledX} y1={rail.y} y2={rail.y} stroke={colors.success} />
+        <line {...line(rail.start, end)} stroke={colors.borderSubtle} />
+        <line {...line(rail.start, filled)} stroke={colors.success} />
       </g>
-      <circle cx={rail.startX} cy={rail.y} r={RAIL_WIDTH} fill={colors.border} />
-      {rail.stopXs.map((x, index) => {
+      <circle cx={origin.x} cy={origin.y} r={RAIL_WIDTH} fill={colors.border} />
+      {rail.stops.map((stop, index) => {
         const done = interpolate(frame, beats.ticks[index], [0, 1], { ...clamp, easing: easings.enter });
+        const { x, y } = point(stop, rail.cross);
         return (
-          <g key={x} transform={`translate(${x} ${rail.y})`}>
+          <g key={stop} transform={`translate(${x} ${y})`}>
             <circle r={STOP_RADIUS} fill={colors.background} stroke={colors.border} strokeWidth={4} />
             <circle r={STOP_RADIUS + 2} fill={colors.success} opacity={done} />
             <path
@@ -82,8 +98,9 @@ const Rail: FC<{ readonly beats: Beats }> = ({ beats }) => {
 };
 
 /** All four names come together, so the last one can also be read for long enough. */
-const StageLabels: FC<{ readonly beats: Beats }> = ({ beats }) => {
+const StageLabels: FC<StationPartProps> = ({ beats, layout }) => {
   const frame = useCurrentFrame();
+  const { rail } = layout;
   return (
     <Interactive.Div
       name="Stage labels"
@@ -104,12 +121,20 @@ const StageLabels: FC<{ readonly beats: Beats }> = ({ beats }) => {
       {STAGES.map((stage, index) => (
         <div
           key={stage}
-          style={{
-            position: 'absolute',
-            left: rail.stopXs[index],
-            top: rail.y + STOP_RADIUS + 18,
-            translate: '-50% 0px',
-          }}
+          style={layout.labels === 'below'
+            ? {
+                position: 'absolute',
+                left: rail.stops[index],
+                top: rail.cross + STOP_RADIUS + LABEL_GAP,
+                translate: '-50% 0px',
+              }
+            : {
+                position: 'absolute',
+                left: rail.cross - STOP_RADIUS - LABEL_GAP,
+                top: rail.stops[index],
+                translate: '-100% -50%',
+                whiteSpace: 'nowrap',
+              }}
         >
           {stage}
         </div>
@@ -118,10 +143,10 @@ const StageLabels: FC<{ readonly beats: Beats }> = ({ beats }) => {
   );
 };
 
-export const Station: FC<{ readonly beats: Beats }> = ({ beats }) => (
+export const Station: FC<StationPartProps> = ({ beats, layout }) => (
   <>
-    <Laptop beats={beats} />
-    <Rail beats={beats} />
-    <StageLabels beats={beats} />
+    <Laptop beats={beats} layout={layout} />
+    <Rail beats={beats} layout={layout} />
+    <StageLabels beats={beats} layout={layout} />
   </>
 );

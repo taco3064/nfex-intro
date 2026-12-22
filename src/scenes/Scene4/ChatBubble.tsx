@@ -3,28 +3,25 @@ import { Img, Interactive, interpolate, useCurrentFrame } from 'remotion';
 import statusCard from '../../../assets/cards/status-dark.png';
 import { colors, easings } from '../../theme';
 import type { Beats } from './beats';
-import { bubble, clamp } from './layout';
+import { BUBBLE_BORDER, clamp, getBubbleSize } from './layout';
+import type { Scene4Layout } from './layout';
 
-/** Enlarged so the image's small text reads at about the note size. */
-const SCALE = 1.2;
-const IMAGE_WIDTH = 840 * SCALE;
+type ChatBubbleProps = { readonly beats: Beats; readonly layout: Scene4Layout };
 
-/** The part of the image from "Your Issues" to the bar's legend; what follows belongs to a later scene. */
-const CROP_TOP = 195 * SCALE;
-const CROP_HEIGHT = 290 * SCALE;
-
-const BORDER = 3;
-
-/** A Nibfin chat card with the station's status, as a message in a chat. */
-export const ChatBubble: FC<{ readonly beats: Beats }> = ({ beats }) => {
+/**
+ * A Nibfin chat card with the station's status, as a message in a chat. The screenshot is enlarged
+ * so its small text reads at about the note size.
+ */
+export const ChatBubble: FC<ChatBubbleProps> = ({ beats, layout }) => {
   const frame = useCurrentFrame();
+  const { imageWidth, cropTop, cropHeight, padding } = getBubbleSize(layout.bubble.scale);
   return (
     <Interactive.Div
       name="Chat bubble"
       style={{
         position: 'absolute',
-        left: bubble.left,
-        top: bubble.top,
+        left: layout.bubble.left,
+        top: layout.bubble.top,
         transformOrigin: 'bottom left',
         opacity: interpolate(frame, beats.bubbleExit, [1, 0], { ...clamp, easing: easings.exit }),
         scale: interpolate(frame, beats.bubbleExit, [1, 0.94], { ...clamp, easing: easings.exit }),
@@ -32,19 +29,19 @@ export const ChatBubble: FC<{ readonly beats: Beats }> = ({ beats }) => {
     >
       <div
         style={{
-          width: IMAGE_WIDTH,
-          padding: '12px 0',
+          width: imageWidth,
+          padding: `${padding}px 0`,
           // Keeps the image's square corners inside the bubble's round ones.
           overflow: 'hidden',
           backgroundColor: colors.background,
-          border: `${BORDER}px solid ${colors.border}`,
+          border: `${BUBBLE_BORDER}px solid ${colors.border}`,
           borderRadius: 36,
         }}
       >
-        <div style={{ height: CROP_HEIGHT, overflow: 'hidden' }}>
+        <div style={{ height: cropHeight, overflow: 'hidden' }}>
           <Img
             src={statusCard}
-            style={{ display: 'block', width: IMAGE_WIDTH, marginTop: -CROP_TOP }}
+            style={{ display: 'block', width: imageWidth, marginTop: -cropTop }}
           />
         </div>
       </div>
@@ -52,14 +49,14 @@ export const ChatBubble: FC<{ readonly beats: Beats }> = ({ beats }) => {
       <svg
         width={60}
         height={30}
-        style={{ position: 'absolute', left: 56, top: '100%', marginTop: -BORDER, overflow: 'visible' }}
+        style={{ position: 'absolute', left: 56, top: '100%', marginTop: -BUBBLE_BORDER, overflow: 'visible' }}
       >
         <path d="M0 0 L4 26 L44 0 Z" fill={colors.background} />
         <path
           d="M0 1.5 L4 26 L44 1.5"
           fill="none"
           stroke={colors.border}
-          strokeWidth={BORDER}
+          strokeWidth={BUBBLE_BORDER}
           strokeLinejoin="round"
         />
       </svg>
