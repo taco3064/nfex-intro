@@ -63,6 +63,11 @@ type TextPlacement = {
   readonly top: number;
   /** The width a line wraps at; without one, lines break only where the text does and never wrap. */
   readonly maxWidth?: number;
+  /**
+   * The height of the space the text sits at the bottom of. When the text takes fewer lines than
+   * that space holds, the room is left above it, so whatever follows stays close below the last line.
+   */
+  readonly height?: number;
   readonly fontSize: number;
 };
 
@@ -103,7 +108,15 @@ const getVerticalLayout = (): Scene7Layout => {
 
   return {
     logo: { left, top: top + (bandHeight - LOGO_SIZE) / 2, size: LOGO_SIZE },
-    statement: { left, top: statementTop, maxWidth: contentWidth, fontSize: fontSizes.title },
+    // The statement sits at the bottom of its line budget, so the address follows its last line by
+    // the same gap however many lines the language takes.
+    statement: {
+      left,
+      top: statementTop,
+      maxWidth: contentWidth,
+      height: statementHeight,
+      fontSize: fontSizes.title,
+    },
     // An address must never wrap. At the title size it is wider than the safe area (it measured
     // about 950 px in the rendered still), so it takes the next listed size down.
     website: { left, top: websiteTop, fontSize: fontSizes.label },

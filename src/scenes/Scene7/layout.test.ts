@@ -34,7 +34,7 @@ describe('scene 7 vertical layout', () => {
       left: statement.left,
       top: statement.top,
       width: statement.maxWidth!,
-      height: STATEMENT_LINES * LINE_HEIGHT * statement.fontSize,
+      height: statement.height!,
     },
     website: {
       left: website.left,
@@ -58,6 +58,10 @@ describe('scene 7 vertical layout', () => {
         || a.top + a.height <= b.top || b.top + b.height <= a.top;
       expect(apart).toBe(true);
     }));
+  });
+
+  it('gives the statement room for its whole line budget', () => {
+    expect(statement.height).toBe(STATEMENT_LINES * LINE_HEIGHT * statement.fontSize);
   });
 
   it('fits the project map into its box without stretching it', () => {
