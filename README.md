@@ -26,15 +26,23 @@ Nobody edited this film on a timeline. It went through the same loop [Nibfin](ht
 | Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
 | Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, the `deploy` workflow renders the whole film, checks format, length and loudness, and only then publishes it to GitHub Pages |
+| Verify | After each merge, the `deploy` workflow renders all four films, checks format and loudness, and only then publishes them to GitHub Pages |
 
-What it took, in real numbers:
+## What this experiment shows
 
-| Round | Issues | Time |
-| --- | --- | --- |
-| First version (English) | Ten Issues ([#2](../../issues/2) to [#11](../../issues/11)) opened together. The setup went first, the seven scene Issues then ran side by side, and the narration and music followed | About three hours to deliver all ten |
-| Corrections | A review found two narration lines that claimed more than Nibfin does. The rule was tightened in the Proposal, and [#28](../../issues/28) and [#30](../../issues/30) rewrote the lines and their voice clips | About 25 and 40 minutes |
-| Traditional Chinese version | [#31](../../issues/31) narration, [#32](../../issues/32) rendering, [#33](../../issues/33) music, one after another, then [#34](../../issues/34) for the language switch on the page | About eight and a half hours. Most of it was #31, which generated the Chinese voice on a CPU and retook lines until the product names were clear |
+- **A film can be built from a spec.** Nobody touched a timeline. The first English version, with seven scenes, narration and music, came out of one Proposal in about three hours, with the scenes built side by side.
+- **A rule change reaches the finished film.** When a narration line claimed more than Nibfin does, the rule was tightened in the Proposal; the affected lines and voice clips were rewritten and the film was rendered and checked again on its own.
+- **New versions are new rounds, not a remake.** A Traditional Chinese version and vertical films for Shorts were each added later as a round of their own, reusing the same scenes, copy and sound.
+- **Every merge is verified.** The film that reaches Pages has passed the format and loudness checks; nothing is published by hand.
+
+## Use it as a reference
+
+| To see | Look at |
+| --- | --- |
+| How the Nibfin station is set up for a video project | [`.nibfin/settings.json`](.nibfin/settings.json), the image in [`.nibfin/Containerfile`](.nibfin/Containerfile) and the extended skills in [`.nibfin/skills/`](.nibfin/skills/) |
+| How a finished film is checked and published after each merge | [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) |
+| How the script, timing and both languages are kept in one place | [`src/storyboard.ts`](src/storyboard.ts) |
+| How scenes are laid out for landscape and vertical | [`src/scenes/`](src/scenes/) |
 
 English is the only source of the copy. Each Chinese line records which English line it translates, and the tests fail when an English line changes and its translation or voice clip does not. The Chinese version is a technical demonstration: its voice is a free model running on a CPU, and it shows.
 
