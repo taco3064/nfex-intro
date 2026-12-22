@@ -7,7 +7,7 @@ import { durations } from './beats';
 import type { Beats } from './beats';
 import { CardCrop, cropHeight } from './CardCrop';
 import type { Crop } from './CardCrop';
-import { layout } from './layout';
+import type { SceneLayout } from './layout';
 import { mix, progress } from './motion';
 
 // Every edge falls on a blank row of the screenshot, so no line of text is cut.
@@ -20,16 +20,21 @@ const PADDING = 30;
 const STROKE = 3;
 const RADIUS = 28;
 const PANEL_RADIUS = 16;
-const TAIL_HEIGHT = 22;
+/** How far the tail reaches below the bubble. */
+export const TAIL_HEIGHT = 22;
 
 /** Short enough that the moving label never touches the statement above it. */
-const LABEL_TRAVEL = 20;
+export const LABEL_TRAVEL = 20;
+/** How far the label reaches above the bubble's top edge when it rests there. */
+export const LABEL_OVERHANG = 36;
+/** How far the label's right edge sits in from the bubble's right edge. */
+export const LABEL_INSET = 36;
 
 const questionTop = PADDING + cropHeight(issue) + 14;
 const answerTop = questionTop + cropHeight(question) + 14;
 
 /** The bubble's height as it opens: the Issue alone, then the question, then the answer. */
-const heights = {
+export const heights = {
   issue: PADDING + cropHeight(issue) + PADDING,
   question: questionTop + cropHeight(question) + PADDING,
   answer: answerTop + cropHeight(answer) + PADDING,
@@ -54,8 +59,8 @@ const PendingLabel: FC<{ readonly beats: Beats }> = ({ beats }) => {
       name="Pending label"
       style={{
         position: 'absolute',
-        right: 36,
-        top: -36,
+        right: LABEL_INSET,
+        top: -LABEL_OVERHANG,
         padding: '8px 26px',
         borderRadius: 32,
         border: `${STROKE}px solid ${colors.warning}`,
@@ -74,17 +79,22 @@ const PendingLabel: FC<{ readonly beats: Beats }> = ({ beats }) => {
 };
 
 /** One Issue card in a chat bubble that opens to show Nibfin's question and then the person's answer. */
-export const ChatBubble: FC<{ readonly beats: Beats }> = ({ beats }) => {
+export const ChatBubble: FC<{
+  readonly beats: Beats;
+  readonly bubble: SceneLayout['bubble'];
+}> = ({ beats, bubble }) => {
   const frame = useCurrentFrame();
   const asked = progress(frame, beats.question, durations.questionGrowth, 'move');
   const answered = progress(frame, beats.answer, durations.answerGrowth, 'move');
   const height = heights.issue
     + (heights.question - heights.issue) * asked
     + (heights.answer - heights.question) * answered;
-  const { x, y, width } = layout.bubble;
+  const { x, y, width, scale } = bubble;
+  // The cards, padding, tail and label all shrink together from the bubble's top left corner.
+  const scaled = scale === 1 ? {} : { scale: String(scale), transformOrigin: 'top left' };
 
   return (
-    <div style={{ position: 'absolute', left: x, top: y, width, height }}>
+    <div style={{ position: 'absolute', left: x, top: y, width, height, ...scaled }}>
       <svg
         width={width}
         height={height + TAIL_HEIGHT}

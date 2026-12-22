@@ -1,20 +1,32 @@
-import type { FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 import { AbsoluteFill, Interactive, useCurrentFrame } from 'remotion';
-import { LandscapeFallback } from '../../components/LandscapeFallback';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene, inLanguage } from '../../storyboard';
-import { fonts, fontSizes, safeArea } from '../../theme';
+import { fonts, fontSizes } from '../../theme';
 import { getSceneFrames, getSentenceTimings } from '../../timing';
 import type { SceneProps } from '../props';
 import { durations, getBeats } from './beats';
 import type { Beats } from './beats';
 import { ChatBubble } from './ChatBubble';
-import { layout } from './layout';
+import { layouts } from './layout';
+import type { SceneLayout } from './layout';
 import { mix, progress } from './motion';
 import { Person } from './Person';
 import { WorkLine } from './WorkLine';
 
-const Statement: FC<{ readonly beats: Beats; readonly text: string }> = ({ beats, text }) => {
+/**
+ * Kept on its storyboard lines, or wrapped into lines of even length inside a set width.
+ * Chinese breaks only at its punctuation and spaces, so no phrase is split across the lines.
+ */
+const wrapStyle = (width: number | null): CSSProperties => (width === null
+  ? { whiteSpace: 'nowrap' }
+  : { width, whiteSpace: 'normal', textWrap: 'balance', wordBreak: 'keep-all' });
+
+const Statement: FC<{
+  readonly beats: Beats;
+  readonly text: string;
+  readonly statement: SceneLayout['statement'];
+}> = ({ beats, text, statement }) => {
   const frame = useCurrentFrame();
   const entered = progress(frame, beats.statement, durations.enter, 'enter');
   return (
@@ -22,14 +34,14 @@ const Statement: FC<{ readonly beats: Beats; readonly text: string }> = ({ beats
       name="Statement"
       style={{
         position: 'absolute',
-        left: safeArea.horizontal,
-        top: layout.statementTop,
+        left: statement.left,
+        top: statement.top,
         fontFamily: fonts.heading,
         fontSize: fontSizes.title,
         fontWeight: 600,
         letterSpacing: '-0.03em',
         lineHeight: 1,
-        whiteSpace: 'nowrap',
+        ...wrapStyle(statement.width),
         opacity: entered,
         translate: `0px ${mix(36, 0, entered)}px`,
       }}
@@ -43,16 +55,15 @@ const Statement: FC<{ readonly beats: Beats; readonly text: string }> = ({ beats
 export const Scene6: FC<SceneProps> = ({ language, orientation }) => {
   const scene = inLanguage(getScene('Scene6'), language);
   const beats = getBeats(getSentenceTimings(scene), getSceneFrames(scene));
+  const layout = layouts[orientation];
   return (
-    <LandscapeFallback orientation={orientation}>
-      <SceneFrame orientation="landscape">
-        <AbsoluteFill>
-          <Statement beats={beats} text={scene.texts.statement} />
-          <WorkLine beats={beats} />
-          <ChatBubble beats={beats} />
-          <Person beats={beats} />
-        </AbsoluteFill>
-      </SceneFrame>
-    </LandscapeFallback>
+    <SceneFrame orientation={orientation}>
+      <AbsoluteFill>
+        <Statement beats={beats} text={scene.texts.statement} statement={layout.statement} />
+        <WorkLine beats={beats} workLine={layout.workLine} canvas={layout.canvas} />
+        <ChatBubble beats={beats} bubble={layout.bubble} />
+        <Person beats={beats} person={layout.person} connector={layout.connector} canvas={layout.canvas} />
+      </AbsoluteFill>
+    </SceneFrame>
   );
 };

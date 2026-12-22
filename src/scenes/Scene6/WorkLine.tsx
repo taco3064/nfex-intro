@@ -1,18 +1,22 @@
 import type { FC } from 'react';
 import { interpolateColors, useCurrentFrame } from 'remotion';
-import { HEIGHT, WIDTH } from '../../storyboard';
 import { colors } from '../../theme';
 import { durations } from './beats';
 import type { Beats } from './beats';
-import { layout } from './layout';
+import type { SceneLayout } from './layout';
 import { mix, progress } from './motion';
 
-const MARKER_RADIUS = 20;
+/** Half the size of the travelling marker. */
+export const MARKER_RADIUS = 20;
 
 /** The work itself: a marker that travels, stops square while an answer is missing, then runs to the end. */
-export const WorkLine: FC<{ readonly beats: Beats }> = ({ beats }) => {
+export const WorkLine: FC<{
+  readonly beats: Beats;
+  readonly workLine: SceneLayout['workLine'];
+  readonly canvas: SceneLayout['canvas'];
+}> = ({ beats, workLine, canvas }) => {
   const frame = useCurrentFrame();
-  const { from, stop, to, y } = layout.workLine;
+  const { from, stop, to, y } = workLine;
   const start = from + MARKER_RADIUS;
   const end = to - MARKER_RADIUS;
 
@@ -28,7 +32,7 @@ export const WorkLine: FC<{ readonly beats: Beats }> = ({ beats }) => {
     : interpolateColors(stopped, [0, 1], [colors.text, colors.warning]);
 
   return (
-    <svg width={WIDTH} height={HEIGHT} style={{ position: 'absolute', left: 0, top: 0 }}>
+    <svg width={canvas.width} height={canvas.height} style={{ position: 'absolute', left: 0, top: 0 }}>
       <g strokeWidth={6} strokeLinecap="round" fill="none">
         <line x1={start} y1={y} x2={end} y2={y} stroke={colors.borderSubtle} />
         <circle
