@@ -8,6 +8,8 @@
 > | --- | --- | --- |
 > | [nibfin-intro-video](https://github.com/taco3064/nibfin-intro-video) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nibfin-intro-video/) |
 > | [nibfin-3d-character](https://github.com/taco3064/nibfin-3d-character) | A rigged 3D character, as code | In progress |
+>
+> **Try Nibfin:** [Quick start](https://taco3064.github.io/gh-nibfin/quick-start/) · [How it works](https://taco3064.github.io/gh-nibfin/how-it-works/) · [Beyond software](https://taco3064.github.io/gh-nibfin/extended-uses/) · [Live results](https://taco3064.github.io/gh-nibfin/live/) · [GitHub Marketplace](https://github.com/marketplace/nibfin) · [Claude plugin](https://claude.ai/customize/plugins/id/9d673008-814c-47be-8563-b7cfa7d05827%40anthropic-plugin-directory?via=directory)
 
 A 75-second introduction to [Nibfin](https://taco3064.github.io/gh-nibfin/), made as code with [Remotion](https://www.remotion.dev/) and developed by Nibfin itself.
 
@@ -114,3 +116,9 @@ npx remotion render Scene3ZhTW out/scene3-zh-TW.mp4
 ```
 
 `npx remotion studio` opens a live preview.
+
+## Build your own with Nibfin
+
+Write a Proposal for what you want, and Nibfin plans the Issues, builds each one, verifies the result after every merge and opens a fix when a check fails. It runs on your own Claude subscription, and you can drive it from a chat through the [Nibfin MCP](https://taco3064.github.io/gh-nibfin/mcp/).
+
+[Get started](https://taco3064.github.io/gh-nibfin/quick-start/) · [See what else it builds](https://taco3064.github.io/gh-nibfin/extended-uses/) · [Install from GitHub Marketplace](https://github.com/marketplace/nibfin)
