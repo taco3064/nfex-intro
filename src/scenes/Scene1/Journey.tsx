@@ -1,27 +1,25 @@
 import type { FC } from 'react';
 import { Img, interpolate, Interactive, useCurrentFrame } from 'remotion';
 import logo from '../../../assets/logo.png';
-import { colors, easings, safeArea } from '../../theme';
+import { colors, easings } from '../../theme';
 import { ENTER_FRAMES } from './beats';
 import type { Beats } from './beats';
-import { centredAt, FINAL_STOP_SIZE, LOGO_SIZE, TOKEN_SIZE, track } from './layout';
+import { centredAt } from './layout';
+import type { Scene1Layout } from './layout';
 
 const LINE_HEIGHT = 8;
 const STOP_SIZE = 32;
-/** The line meets the final stop at its edge, not its centre. */
-const LINE_LENGTH = track.endX - FINAL_STOP_SIZE / 2 - safeArea.horizontal;
-
-const lineStyle = {
+const getLineStyle = ({ lineStartX, track }: Scene1Layout) => ({
   position: 'absolute',
   // Shares its left edge with the headline and the chat window.
-  left: safeArea.horizontal,
+  left: lineStartX,
   top: track.y - LINE_HEIGHT / 2,
   height: LINE_HEIGHT,
   borderRadius: LINE_HEIGHT / 2,
-} as const;
+} as const);
 
 /** Where the project is on the track: first as the token, then carried by the logo. */
-const useProjectX = (beats: Beats): number =>
+const useProjectX = (beats: Beats, { track }: Scene1Layout): number =>
   interpolate(
     useCurrentFrame(),
     [beats.moveStart, beats.logoStart, beats.carryStart, beats.carryEnd],
@@ -30,13 +28,17 @@ const useProjectX = (beats: Beats): number =>
   );
 
 /** The way ahead is dim; the part the project has covered is bright. */
-export const Track: FC<{ readonly beats: Beats }> = ({ beats }) => {
+export const Track: FC<{ readonly beats: Beats; readonly layout: Scene1Layout }> = ({ beats, layout }) => {
   const frame = useCurrentFrame();
-  const projectX = useProjectX(beats);
+  const projectX = useProjectX(beats, layout);
+  const { track, finalStopSize, logoSize, lineStartX } = layout;
+  const lineStyle = getLineStyle(layout);
+  // The line meets the final stop at its edge, not its centre.
+  const lineLength = track.endX - finalStopSize / 2 - lineStartX;
   if (frame < beats.moveStart) {
     return null;
   }
-  const drawnLength = interpolate(frame, [beats.moveStart, beats.moveStart + ENTER_FRAMES], [0, LINE_LENGTH], {
+  const drawnLength = interpolate(frame, [beats.moveStart, beats.moveStart + ENTER_FRAMES], [0, lineLength], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: easings.enter,
@@ -55,7 +57,7 @@ export const Track: FC<{ readonly beats: Beats }> = ({ beats }) => {
         style={{
           ...lineStyle,
           backgroundColor: colors.secondary,
-          width: Math.min(projectX - safeArea.horizontal, drawnLength),
+          width: Math.min(projectX - lineStartX, drawnLength),
         }}
       />
       {[track.handoverX, track.middleX].map(x => (
@@ -78,7 +80,7 @@ export const Track: FC<{ readonly beats: Beats }> = ({ beats }) => {
       <Interactive.Div
         name="Final stop"
         style={{
-          ...centredAt(track.endX, track.y, FINAL_STOP_SIZE),
+          ...centredAt(track.endX, track.y, finalStopSize),
           boxSizing: 'border-box',
           borderRadius: '50%',
           border: `6px solid ${colors.borderSubtle}`,
@@ -98,14 +100,14 @@ export const Track: FC<{ readonly beats: Beats }> = ({ beats }) => {
         <Interactive.Div
           name="Completed stop"
           style={{
-            ...centredAt(track.endX, track.y, FINAL_STOP_SIZE),
+            ...centredAt(track.endX, track.y, finalStopSize),
             borderRadius: '50%',
             backgroundColor: colors.success,
             // Grows out from behind the logo, which hides it at its starting size.
             scale: interpolate(
               frame,
               [beats.carryEnd, beats.carryEnd + ENTER_FRAMES],
-              [LOGO_SIZE / FINAL_STOP_SIZE - 0.02, 1],
+              [logoSize / finalStopSize - 0.02, 1],
               { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: easings.enter },
             ),
           }}
@@ -116,13 +118,13 @@ export const Track: FC<{ readonly beats: Beats }> = ({ beats }) => {
 };
 
 /** The token arrives inside the new message, waits while the chat closes, then sets off. */
-const Token: FC<{ readonly beats: Beats }> = ({ beats }) => {
+const Token: FC<{ readonly beats: Beats; readonly size: number }> = ({ beats, size }) => {
   const frame = useCurrentFrame();
   return (
     <Interactive.Div
       name="Token"
       style={{
-        ...centredAt(0, 0, TOKEN_SIZE),
+        ...centredAt(0, 0, size),
         borderRadius: '50%',
         backgroundColor: colors.accent,
         opacity: interpolate(frame, [0, beats.messageSettled], [0, 1], {
@@ -141,13 +143,13 @@ const Token: FC<{ readonly beats: Beats }> = ({ beats }) => {
   );
 };
 
-const Logo: FC<{ readonly beats: Beats }> = ({ beats }) => {
+const Logo: FC<{ readonly beats: Beats; readonly size: number }> = ({ beats, size }) => {
   const frame = useCurrentFrame();
   return (
     <Img
       src={logo}
       style={{
-        ...centredAt(0, 0, LOGO_SIZE),
+        ...centredAt(0, 0, size),
         opacity: interpolate(frame, [beats.logoStart, beats.logoStart + ENTER_FRAMES / 3], [0, 1], {
           extrapolateLeft: 'clamp',
           extrapolateRight: 'clamp',
@@ -164,9 +166,9 @@ const Logo: FC<{ readonly beats: Beats }> = ({ beats }) => {
 };
 
 /** What travels along the track. The logo covers the token, so the hand-over needs no exit. */
-export const Project: FC<{ readonly beats: Beats }> = ({ beats }) => (
-  <div style={{ position: 'absolute', left: useProjectX(beats), top: track.y }}>
-    <Token beats={beats} />
-    <Logo beats={beats} />
+export const Project: FC<{ readonly beats: Beats; readonly layout: Scene1Layout }> = ({ beats, layout }) => (
+  <div style={{ position: 'absolute', left: useProjectX(beats, layout), top: layout.track.y }}>
+    <Token beats={beats} size={layout.tokenSize} />
+    <Logo beats={beats} size={layout.logoSize} />
   </div>
 );

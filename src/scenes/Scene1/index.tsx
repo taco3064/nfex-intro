@@ -1,33 +1,36 @@
 import type { FC } from 'react';
 import { AbsoluteFill, interpolate, Interactive, useCurrentFrame } from 'remotion';
-import { LandscapeFallback } from '../../components/LandscapeFallback';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene, inLanguage } from '../../storyboard';
-import { easings, fonts, fontSizes, safeArea } from '../../theme';
+import { easings, fonts } from '../../theme';
 import type { SceneProps } from '../props';
 import { ENTER_FRAMES, getBeats } from './beats';
 import { ChatWindow } from './ChatWindow';
 import { Project, Track } from './Journey';
+import { layouts } from './layout';
+import type { Scene1Layout } from './layout';
 
-const HeadlineLine: FC<{ readonly text: string; readonly start: number; readonly top: number }> = ({
-  text,
-  start,
-  top,
-}) => {
+const HeadlineLine: FC<{
+  readonly text: string;
+  readonly start: number;
+  readonly top: number;
+  readonly headline: Scene1Layout['headline'];
+}> = ({ text, start, top, headline }) => {
   const frame = useCurrentFrame();
   return (
     <Interactive.Div
       name={text}
       style={{
         position: 'absolute',
-        left: safeArea.horizontal,
+        left: headline.left,
         top,
+        maxWidth: headline.maxWidth,
         fontFamily: fonts.heading,
-        fontSize: fontSizes.headline,
+        fontSize: headline.fontSize,
         fontWeight: 600,
         letterSpacing: '-0.03em',
-        lineHeight: 1,
-        whiteSpace: 'nowrap',
+        lineHeight: headline.lineHeight,
+        whiteSpace: headline.whiteSpace,
         opacity: interpolate(frame, [start, start + ENTER_FRAMES], [0, 1], {
           extrapolateLeft: 'clamp',
           extrapolateRight: 'clamp',
@@ -53,17 +56,17 @@ export const Scene1: FC<SceneProps> = ({ language, orientation }) => {
   const scene = inLanguage(getScene('Scene1'), language);
   const beats = getBeats(scene);
   const [close, move] = scene.narration;
+  const layout = layouts[orientation];
+  const { headline } = layout;
   return (
-    <LandscapeFallback orientation={orientation}>
-      <SceneFrame orientation="landscape">
-        <AbsoluteFill>
-          <HeadlineLine text={close.text} start={beats.closeStart} top={112} />
-          <HeadlineLine text={move.text} start={beats.moveStart} top={240} />
-          <Track beats={beats} />
-          <ChatWindow beats={beats} />
-          <Project beats={beats} />
-        </AbsoluteFill>
-      </SceneFrame>
-    </LandscapeFallback>
+    <SceneFrame orientation={orientation}>
+      <AbsoluteFill>
+        <HeadlineLine text={close.text} start={beats.closeStart} top={headline.tops[0]} headline={headline} />
+        <HeadlineLine text={move.text} start={beats.moveStart} top={headline.tops[1]} headline={headline} />
+        <Track beats={beats} layout={layout} />
+        <ChatWindow beats={beats} layout={layout} />
+        <Project beats={beats} layout={layout} />
+      </AbsoluteFill>
+    </SceneFrame>
   );
 };

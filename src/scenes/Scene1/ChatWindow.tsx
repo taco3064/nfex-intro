@@ -1,10 +1,9 @@
 import type { FC } from 'react';
 import { interpolate, Interactive, useCurrentFrame } from 'remotion';
-import { colors, easings, safeArea } from '../../theme';
+import { colors, easings } from '../../theme';
 import type { Beats } from './beats';
-import { track } from './layout';
+import type { Scene1Layout } from './layout';
 
-const box = { left: safeArea.horizontal, top: 420, width: 1040, height: 380 } as const;
 const HEADER_HEIGHT = 72;
 
 const Line: FC<{ readonly width: number }> = ({ width }) => (
@@ -19,8 +18,9 @@ const CloseIcon: FC = () => (
 );
 
 /** A chat with a new message coming in. It closes by shrinking into the token that message holds. */
-export const ChatWindow: FC<{ readonly beats: Beats }> = ({ beats }) => {
+export const ChatWindow: FC<{ readonly beats: Beats; readonly layout: Scene1Layout }> = ({ beats, layout }) => {
   const frame = useCurrentFrame();
+  const { chatBox: box, track } = layout;
   if (frame >= beats.closeEnd) {
     return null;
   }
