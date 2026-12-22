@@ -22,6 +22,9 @@ const wrapStyle = (width: number | null): CSSProperties => (width === null
   ? { whiteSpace: 'nowrap' }
   : { width, whiteSpace: 'normal', textWrap: 'balance', wordBreak: 'keep-all' });
 
+/** How far below its place the statement starts as it fades in. */
+export const STATEMENT_TRAVEL = 36;
+
 const Statement: FC<{
   readonly beats: Beats;
   readonly text: string;
@@ -43,7 +46,7 @@ const Statement: FC<{
         lineHeight: 1,
         ...wrapStyle(statement.width),
         opacity: entered,
-        translate: `0px ${mix(36, 0, entered)}px`,
+        translate: `0px ${mix(STATEMENT_TRAVEL, 0, entered)}px`,
       }}
     >
       {text}

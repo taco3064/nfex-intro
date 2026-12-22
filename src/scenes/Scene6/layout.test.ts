@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { fontSizes, frames, safeArea } from '../../theme';
 import { heights, LABEL_INSET, LABEL_OVERHANG, LABEL_TRAVEL, TAIL_HEIGHT } from './ChatBubble';
 import { layouts } from './layout';
-import { HALF_HEIGHT, HALF_WIDTH } from './Person';
+import { STATEMENT_TRAVEL } from './index';
+import { personReach } from './Person';
 import { MARKER_RADIUS } from './WorkLine';
 
 type Box = { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number };
@@ -26,17 +27,18 @@ const contentBox: Box = {
 const { statement, bubble, person, connector, workLine } = layout;
 
 const parts: Readonly<Record<string, Box>> = {
+  // From its place down to where it starts its entrance.
   'statement': {
     left: statement.left,
     top: statement.top,
     right: statement.left + (statement.width ?? Infinity),
-    bottom: statement.top + STATEMENT_LINES * fontSizes.title,
+    bottom: statement.top + STATEMENT_LINES * fontSizes.title + STATEMENT_TRAVEL,
   },
   'person': {
-    left: person.x - HALF_WIDTH * person.scale,
-    top: person.y - HALF_HEIGHT * person.scale,
-    right: person.x + HALF_WIDTH * person.scale,
-    bottom: person.y + HALF_HEIGHT * person.scale,
+    left: person.x - personReach(person.scale).x,
+    top: person.y - personReach(person.scale).y,
+    right: person.x + personReach(person.scale).x,
+    bottom: person.y + personReach(person.scale).y,
   },
   'work line': {
     left: workLine.from,

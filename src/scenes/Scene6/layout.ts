@@ -1,6 +1,6 @@
 import { frames, safeArea } from '../../theme';
 import type { Orientation } from '../../theme';
-import { HALF_WIDTH } from './Person';
+import { personReach } from './Person';
 
 type Point = { readonly x: number; readonly y: number };
 
@@ -26,11 +26,13 @@ const verticalRight = vertical.width - vertical.safeArea.right;
 /** The bubble's scale in the tall frame, where its full width would not fit across the safe area. */
 const VERTICAL_BUBBLE_SCALE = 0.9;
 /** The person's scale in the tall frame, small enough to share a row with the work line. */
-const VERTICAL_PERSON_SCALE = 0.5;
+const VERTICAL_PERSON_SCALE = 0.45;
 
-const verticalPersonX = verticalLeft + Math.ceil(HALF_WIDTH * VERTICAL_PERSON_SCALE);
-const verticalPersonY = 538;
-const verticalBubbleY = 684;
+const verticalPersonX = verticalLeft + Math.ceil(personReach(VERTICAL_PERSON_SCALE).x);
+// The person row starts below where the statement begins its entrance, so the two never touch.
+const verticalPersonY = 548;
+const verticalPersonFeet = verticalPersonY + Math.ceil(personReach(VERTICAL_PERSON_SCALE).y);
+const verticalBubbleY = 688;
 const verticalBubbleRight = verticalLeft + Math.round(928 * VERTICAL_BUBBLE_SCALE);
 
 export const layouts: Readonly<Record<Orientation, SceneLayout>> = {
@@ -54,7 +56,7 @@ export const layouts: Readonly<Record<Orientation, SceneLayout>> = {
     bubble: { x: verticalLeft, y: verticalBubbleY, width: 928, scale: VERTICAL_BUBBLE_SCALE },
     connector: {
       from: { x: verticalPersonX, y: verticalBubbleY },
-      to: { x: verticalPersonX, y: verticalPersonY + 90 },
+      to: { x: verticalPersonX, y: verticalPersonFeet },
     },
     person: { x: verticalPersonX, y: verticalPersonY, scale: VERTICAL_PERSON_SCALE },
     workLine: {
