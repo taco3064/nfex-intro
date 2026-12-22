@@ -13,7 +13,9 @@
 
 A 75-second introduction to [Nibfin](https://taco3064.github.io/gh-nibfin/), made as code with [Remotion](https://www.remotion.dev/) and developed by Nibfin itself.
 
-**[Watch the film](https://taco3064.github.io/nibfin-intro-video/)** (1080p, with narration and music) · [English](https://taco3064.github.io/nibfin-intro-video/?lang=en) · [中文](https://taco3064.github.io/nibfin-intro-video/?lang=zh-TW)
+**[Watch the film](https://taco3064.github.io/nibfin-intro-video/)** (with narration and music) · Landscape: [English](https://taco3064.github.io/nibfin-intro-video/?lang=en&format=landscape) · [中文](https://taco3064.github.io/nibfin-intro-video/?lang=zh-TW&format=landscape) · Vertical: [English](https://taco3064.github.io/nibfin-intro-video/?lang=en&format=vertical) · [中文](https://taco3064.github.io/nibfin-intro-video/?lang=zh-TW&format=vertical)
+
+Download the MP4s: [English landscape](https://taco3064.github.io/nibfin-intro-video/intro.mp4) · [English vertical](https://taco3064.github.io/nibfin-intro-video/intro-vertical.mp4) · [中文 橫式](https://taco3064.github.io/nibfin-intro-video/intro-zh-TW.mp4) · [中文 直式](https://taco3064.github.io/nibfin-intro-video/intro-zh-TW-vertical.mp4)
 
 ## How Nibfin built this
 
