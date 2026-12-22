@@ -2,12 +2,13 @@
 
 # nibfin-intro-video
 
-> **Nibfin experiments.** This repository is one of a series that tests whether [Nibfin](https://taco3064.github.io/gh-nibfin/) can build things other than software. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and a workflow verifies and publishes the result after every merge. Nobody edits the output by hand.
+> **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and a workflow verifies and publishes the result after every merge.
 >
 > | Experiment | What Nibfin makes | Status |
 > | --- | --- | --- |
 > | [nibfin-intro-video](https://github.com/taco3064/nibfin-intro-video) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nibfin-intro-video/) |
 > | [nibfin-3d-character](https://github.com/taco3064/nibfin-3d-character) | A rigged 3D character, as code | In progress |
+> | [react-tetris](https://github.com/taco3064/react-tetris) | An old React 15 game, upgraded to React 19 | Upgrade done |
 >
 > **Try Nibfin:** [Quick start](https://taco3064.github.io/gh-nibfin/quick-start/) · [How it works](https://taco3064.github.io/gh-nibfin/how-it-works/) · [Beyond software](https://taco3064.github.io/gh-nibfin/extended-uses/) · [Live results](https://taco3064.github.io/gh-nibfin/live/) · [GitHub Marketplace](https://github.com/marketplace/nibfin) · [Claude plugin](https://claude.ai/customize/plugins/id/9d673008-814c-47be-8563-b7cfa7d05827%40anthropic-plugin-directory?via=directory)
 
