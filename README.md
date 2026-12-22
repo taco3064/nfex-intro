@@ -2,6 +2,13 @@
 
 # nibfin-intro-video
 
+> **Nibfin experiments.** This repository is one of a series that tests whether [Nibfin](https://taco3064.github.io/gh-nibfin/) can build things other than software. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and a workflow verifies and publishes the result after every merge. Nobody edits the output by hand.
+>
+> | Experiment | What Nibfin makes | Status |
+> | --- | --- | --- |
+> | [nibfin-intro-video](https://github.com/taco3064/nibfin-intro-video) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nibfin-intro-video/) |
+> | [nibfin-3d-character](https://github.com/taco3064/nibfin-3d-character) | A rigged 3D character, as code | In progress |
+
 A 75-second introduction to [Nibfin](https://taco3064.github.io/gh-nibfin/), made as code with [Remotion](https://www.remotion.dev/) and developed by Nibfin itself.
 
 **[Watch the film](https://taco3064.github.io/nibfin-intro-video/)** (1080p, with narration and music) · [English](https://taco3064.github.io/nibfin-intro-video/?lang=en) · [中文](https://taco3064.github.io/nibfin-intro-video/?lang=zh-TW)
@@ -31,7 +38,7 @@ English is the only source of the copy. Each Chinese line records which English 
 
 **Not verified. These are ideas to share, not features.** Nobody has built or tested them in this repo.
 
-- **3D characters that act.** Take a rigged 3D model with a clear license, let a delivery job pose it in code or retarget motion from a free motion library, and render the frames as part of the film. One model keeps the character the same in every shot.
+- **3D characters that act.** Use a rigged 3D character, posed and animated in code, as a cast member in the film. One model keeps the character the same in every shot. The character itself is being built in [nibfin-3d-character](https://github.com/taco3064/nibfin-3d-character); putting it in a film is still untried.
 - **Retro sprites from 3D.** Render that model from fixed angles into sprite sheets with a fixed palette, like early video games did, for a pixel-art version of the same scenes.
 - **A cast of voices.** Give each character its own voice in the Proposal and let the narration Issue generate a dialogue instead of one narrator.
 - **Generated footage as an input.** Generate shots with an image or video model in a conversation, commit them as fixed assets, and let the Issues only assemble and check them.
