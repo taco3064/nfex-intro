@@ -1,12 +1,12 @@
 import type { FC } from 'react';
 import { AbsoluteFill } from 'remotion';
-import { LandscapeFallback } from '../../components/LandscapeFallback';
 import { SceneFrame } from '../../components/SceneFrame';
 import { getScene, inLanguage } from '../../storyboard';
 import { getSceneFrames, getSentenceTimings } from '../../timing';
 import type { SceneProps } from '../props';
 import { getBeats } from './beats';
 import { FixIssueCard } from './FixIssueCard';
+import { layouts } from './layout';
 import { ReturnLoop } from './ReturnLoop';
 import { VerificationLine } from './VerificationLine';
 
@@ -17,16 +17,15 @@ import { VerificationLine } from './VerificationLine';
 export const Scene5: FC<SceneProps> = ({ language, orientation }) => {
   const scene = inLanguage(getScene('Scene5'), language);
   const beats = getBeats(getSentenceTimings(scene), getSceneFrames(scene));
+  const layout = layouts[orientation];
   return (
-    <LandscapeFallback orientation={orientation}>
-      <SceneFrame orientation="landscape">
-        {/* Positions are frame coordinates, so this layer covers the whole frame, padding included. */}
-        <AbsoluteFill>
-          <ReturnLoop beats={beats} />
-          <VerificationLine beats={beats} />
-          <FixIssueCard beats={beats} texts={scene.texts} />
-        </AbsoluteFill>
-      </SceneFrame>
-    </LandscapeFallback>
+    <SceneFrame orientation={orientation}>
+      {/* Positions are frame coordinates, so this layer covers the whole frame, padding included. */}
+      <AbsoluteFill>
+        <ReturnLoop beats={beats} layout={layout} />
+        <VerificationLine beats={beats} layout={layout} />
+        <FixIssueCard beats={beats} layout={layout} texts={scene.texts} />
+      </AbsoluteFill>
+    </SceneFrame>
   );
 };
