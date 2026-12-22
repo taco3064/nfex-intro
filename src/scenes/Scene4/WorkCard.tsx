@@ -2,17 +2,36 @@ import type { FC, ReactNode } from 'react';
 import { Interactive, interpolate, interpolateColors, useCurrentFrame } from 'remotion';
 import { colors, easings, fontSizes } from '../../theme';
 import type { Beats } from './beats';
-import { card, clamp, rail } from './layout';
+import { clamp } from './layout';
+import type { Scene4Layout } from './layout';
 
-/** The card's horizontal centre: beside the bubble, then the rail's start, then stop by stop. */
-export const getCardX = (frame: number, { cardSlide, moves }: Beats): number =>
-  interpolate(
-    frame,
-    [cardSlide, ...moves].flat(),
-    [card.waiting.x, rail.startX, ...[rail.startX, ...rail.stopXs].flatMap((x, index, xs) =>
-      index === 0 ? [] : [xs[index - 1], x])],
-    { ...clamp, easing: easings.move },
-  );
+/** Positions along the rail's axis that the card passes, one pair per move: from the previous place, to this stop. */
+const alongRail = ({ rail }: Scene4Layout): number[] =>
+  [rail.start, ...rail.stops].flatMap((place, index, places) => index === 0 ? [] : [places[index - 1], place]);
+
+/**
+ * The card's centre. In a horizontal rail it waits beside the bubble, drops to the height of its
+ * track, slides to the rail's start and then moves stop by stop. In a vertical rail it comes down
+ * out of the bubble to the rail's start, slides across to its track and then moves down stop by stop.
+ */
+export const getCardPosition = (
+  frame: number,
+  { cardDrop, cardSlide, moves }: Beats,
+  layout: Scene4Layout,
+): { x: number; y: number } => {
+  const { card, rail } = layout;
+  const options = { ...clamp, easing: easings.move };
+  if (rail.axis === 'x') {
+    return {
+      x: interpolate(frame, [cardSlide, ...moves].flat(), [card.waiting.x, rail.start, ...alongRail(layout)], options),
+      y: interpolate(frame, cardDrop, [card.waiting.y, card.track], options),
+    };
+  }
+  return {
+    x: interpolate(frame, cardSlide, [card.waiting.x, card.track], options),
+    y: interpolate(frame, [cardDrop, ...moves].flat(), [card.waiting.y, rail.start, ...alongRail(layout)], options),
+  };
+};
 
 const Header: FC<{ readonly opacity: number; readonly children: ReactNode }> = ({ opacity, children }) => (
   <div
@@ -31,12 +50,15 @@ const Header: FC<{ readonly opacity: number; readonly children: ReactNode }> = (
 
 type WorkCardProps = {
   readonly beats: Beats;
+  readonly layout: Scene4Layout;
   readonly texts: Readonly<Record<'issue' | 'merged', string>>;
 };
 
 /** One card for the whole scene: an Issue that becomes its merged PR. */
-export const WorkCard: FC<WorkCardProps> = ({ beats, texts }) => {
+export const WorkCard: FC<WorkCardProps> = ({ beats, layout, texts }) => {
   const frame = useCurrentFrame();
+  const { card } = layout;
+  const position = getCardPosition(frame, beats, layout);
   const [mergeStart, mergeEnd] = beats.merge;
   // The Issue's header is gone before the PR's appears, so the two never overlap.
   const swap = Math.round(mergeStart + (mergeEnd - mergeStart) * 0.4);
@@ -46,11 +68,8 @@ export const WorkCard: FC<WorkCardProps> = ({ beats, texts }) => {
       name="Issue card"
       style={{
         position: 'absolute',
-        left: getCardX(frame, beats) - card.width / 2,
-        top: interpolate(frame, beats.cardDrop, [card.waiting.y, card.railY], {
-          ...clamp,
-          easing: easings.move,
-        }) - card.height / 2,
+        left: position.x - card.width / 2,
+        top: position.y - card.height / 2,
         width: card.width,
         height: card.height,
         boxSizing: 'border-box',
