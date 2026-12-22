@@ -4,17 +4,34 @@ import { colors } from '../../theme';
 import { LOOP_CLOSE_FRAMES } from './beats';
 import type { Beats } from './beats';
 import { DrawnPath, Person } from './glyphs';
-import { CARD, E2E_X, LINE_Y, LOOP_Y, OWNER_RADIUS, START_X, STOP_RADIUS } from './layout';
+import type { Layout } from './layout';
 import { progress } from './motion';
 
 const LOOP_WIDTH = 10;
-const ARROW_TIP_X = START_X + OWNER_RADIUS + 16;
-const OWNER_TOP = LOOP_Y - OWNER_RADIUS;
-const START_BOTTOM = LINE_Y + STOP_RADIUS;
+
+/** The return arrow's stroke and its arrowhead, which stops just short of the owner's ring. */
+const arrowPaths = ({ arrow, card, owner }: Layout): { readonly line: string; readonly head: string } => {
+  if (arrow === 'left') {
+    const tipX = owner.x + owner.radius + 16;
+    return {
+      line: `M ${card.left} ${owner.y} H ${tipX + 6}`,
+      head: `M ${tipX + 30} ${owner.y - 28} L ${tipX} ${owner.y} L ${tipX + 30} ${owner.y + 28}`,
+    };
+  }
+  const tipY = owner.y + owner.radius + 16;
+  return {
+    line: `M ${owner.x} ${card.top} V ${tipY - 6}`,
+    head: `M ${owner.x - 28} ${tipY + 30} L ${owner.x} ${tipY} L ${owner.x + 28} ${tipY + 30}`,
+  };
+};
 
 /** The way back: failed stop to card, card to owner, owner up to the line's start. */
-export const ReturnLoop: FC<{ readonly beats: Beats }> = ({ beats }) => {
+export const ReturnLoop: FC<{ readonly beats: Beats; readonly layout: Layout }> = ({ beats, layout }) => {
   const frame = useCurrentFrame();
+  const { frame: size, card, owner, startX, e2eX, lineY, stopRadius } = layout;
+  const ownerTop = owner.y - owner.radius;
+  const startBottom = lineY + stopRadius;
+  const returnArrow = arrowPaths(layout);
 
   const arrow = progress(frame, beats.arrowStart, beats.ownerReached, 'move');
   const arrowhead = progress(frame, beats.ownerReached - 5, beats.ownerReached + 5, 'enter');
@@ -26,21 +43,21 @@ export const ReturnLoop: FC<{ readonly beats: Beats }> = ({ beats }) => {
 
   return (
     <AbsoluteFill>
-      <svg height={1080} viewBox="0 0 1920 1080" width={1920}>
+      <svg height={size.height} viewBox={`0 0 ${size.width} ${size.height}`} width={size.width}>
         <DrawnPath
           color={color}
-          d={`M ${E2E_X} ${LINE_Y + STOP_RADIUS} V ${CARD.top}`}
+          d={`M ${e2eX} ${lineY + stopRadius} V ${card.top}`}
           drawn={progress(frame, beats.cardIn, beats.cardIn + 10, 'enter')}
           width={LOOP_WIDTH}
         />
         <DrawnPath
           color={color}
-          d={`M ${CARD.left} ${LOOP_Y} H ${ARROW_TIP_X + 6}`}
+          d={returnArrow.line}
           drawn={arrow}
           width={LOOP_WIDTH}
         />
         <path
-          d={`M ${ARROW_TIP_X + 30} ${LOOP_Y - 28} L ${ARROW_TIP_X} ${LOOP_Y} L ${ARROW_TIP_X + 30} ${LOOP_Y + 28}`}
+          d={returnArrow.head}
           fill="none"
           opacity={arrowhead}
           stroke={color}
@@ -48,29 +65,29 @@ export const ReturnLoop: FC<{ readonly beats: Beats }> = ({ beats }) => {
         />
 
         <path
-          d={`M ${START_X} ${OWNER_TOP} V ${START_BOTTOM}`}
+          d={`M ${startX} ${ownerTop} V ${startBottom}`}
           stroke={colors.borderSubtle}
           strokeWidth={LOOP_WIDTH}
         />
         <DrawnPath
           color={color}
-          d={`M ${START_X} ${OWNER_TOP} V ${START_BOTTOM}`}
+          d={`M ${startX} ${ownerTop} V ${startBottom}`}
           drawn={fix}
           width={LOOP_WIDTH}
         />
         {fix > 0 && fix < 1 && (
           <circle
-            cx={START_X}
-            cy={interpolate(fix, [0, 1], [OWNER_TOP, START_BOTTOM])}
+            cx={startX}
+            cy={interpolate(fix, [0, 1], [ownerTop, startBottom])}
             fill={colors.accent}
             r={18}
           />
         )}
 
-        <g transform={`translate(${START_X} ${LOOP_Y}) scale(${1 + 0.14 * (reached - relaxed)})`}>
+        <g transform={`translate(${owner.x} ${owner.y}) scale(${1 + 0.14 * (reached - relaxed)})`}>
           <circle
             fill={colors.surface}
-            r={OWNER_RADIUS - 3}
+            r={owner.radius - 3}
             stroke={interpolateColors(reached, [0, 1], [colors.border, color])}
             strokeWidth={6}
           />

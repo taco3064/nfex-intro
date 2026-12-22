@@ -3,17 +3,15 @@ import { AbsoluteFill, Interactive, interpolate, interpolateColors, useCurrentFr
 import { colors, fontSizes } from '../../theme';
 import type { Beats } from './beats';
 import { DrawnPath, MergeGlyph, TICK_PATH } from './glyphs';
-import { DEPLOY_X, E2E_X, LABEL_TOP, LINE_Y, START_X, STOP_RADIUS, TEST_X } from './layout';
+import type { Layout } from './layout';
 import { progress } from './motion';
 
 const TRACK_WIDTH = 24;
-const LABEL_WIDTH = 268;
-const RING_RADIUS = STOP_RADIUS - 4;
-
-const between = (from: number, to: number): string => `M ${from} ${LINE_Y} H ${to}`;
 
 type StopProps = {
   readonly x: number;
+  readonly y: number;
+  readonly ringRadius: number;
   /** How far the running ring has closed. */
   readonly run: number;
   /** How far the first run's result has appeared. */
@@ -23,7 +21,7 @@ type StopProps = {
   readonly green: number;
 };
 
-const Stop: FC<StopProps> = ({ x, run, settled, failed = false, green }) => {
+const Stop: FC<StopProps> = ({ x, y, ringRadius, run, settled, failed = false, green }) => {
   const result = failed ? colors.danger : colors.secondary;
   const firstFill = failed
     ? interpolateColors(settled, [0, 1], [colors.background, colors.danger])
@@ -34,10 +32,10 @@ const Stop: FC<StopProps> = ({ x, run, settled, failed = false, green }) => {
   const tickColor = interpolateColors(green, [0, 1], [colors.secondary, colors.background]);
 
   return (
-    <g transform={`translate(${x} ${LINE_Y})`}>
+    <g transform={`translate(${x} ${y})`}>
       <circle
         fill={interpolateColors(green, [0, 1], [firstFill, colors.success])}
-        r={RING_RADIUS}
+        r={ringRadius}
         stroke={interpolateColors(green, [0, 1], [
           interpolateColors(settled, [0, 1], [colors.border, result]),
           colors.success,
@@ -47,7 +45,7 @@ const Stop: FC<StopProps> = ({ x, run, settled, failed = false, green }) => {
       <g transform="rotate(-90)">
         <DrawnPath
           color={colors.text}
-          d={`M ${RING_RADIUS} 0 A ${RING_RADIUS} ${RING_RADIUS} 0 1 1 ${-RING_RADIUS} 0 A ${RING_RADIUS} ${RING_RADIUS} 0 1 1 ${RING_RADIUS} 0`}
+          d={`M ${ringRadius} 0 A ${ringRadius} ${ringRadius} 0 1 1 ${-ringRadius} 0 A ${ringRadius} ${ringRadius} 0 1 1 ${ringRadius} 0`}
           drawn={run}
           opacity={1 - settled}
           width={8}
@@ -67,8 +65,11 @@ const Stop: FC<StopProps> = ({ x, run, settled, failed = false, green }) => {
 };
 
 /** One track with a start point and three stops: it runs once and fails, then runs again in green. */
-export const VerificationLine: FC<{ readonly beats: Beats }> = ({ beats }) => {
+export const VerificationLine: FC<{ readonly beats: Beats; readonly layout: Layout }> = ({ beats, layout }) => {
   const frame = useCurrentFrame();
+  const { frame: size, lineY, stopRadius, labelTop, labelWidth, startX, testX, deployX, e2eX } = layout;
+  const ringRadius = stopRadius - 4;
+  const between = (from: number, to: number): string => `M ${from} ${lineY} H ${to}`;
 
   const landed = progress(frame, beats.runStart, beats.runStart + 14, 'enter');
   const failed = progress(frame, beats.e2eFail, beats.e2eFail + 12, 'enter');
@@ -76,39 +77,39 @@ export const VerificationLine: FC<{ readonly beats: Beats }> = ({ beats }) => {
 
   // Each stop turns green as the head of the sweep passes under it.
   const sweep = progress(frame, beats.greenStart, beats.greenEnd, 'move');
-  const sweepX = interpolate(sweep, [0, 1], [START_X, E2E_X]);
+  const sweepX = interpolate(sweep, [0, 1], [startX, e2eX]);
   const greenAt = (x: number): number =>
-    interpolate(sweepX, [x - 2 * STOP_RADIUS, x], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    interpolate(sweepX, [x - 2 * stopRadius, x], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
     <AbsoluteFill>
-      <svg height={1080} viewBox="0 0 1920 1080" width={1920}>
-        <path d={between(START_X, E2E_X)} stroke={colors.borderSubtle} strokeWidth={TRACK_WIDTH} />
+      <svg height={size.height} viewBox={`0 0 ${size.width} ${size.height}`} width={size.width}>
+        <path d={between(startX, e2eX)} stroke={colors.borderSubtle} strokeWidth={TRACK_WIDTH} />
         <DrawnPath
           color={colors.border}
-          d={between(START_X, TEST_X)}
+          d={between(startX, testX)}
           drawn={progress(frame, beats.runStart, beats.testRun, 'move')}
           width={TRACK_WIDTH}
         />
         <DrawnPath
           color={colors.border}
-          d={between(TEST_X, DEPLOY_X)}
+          d={between(testX, deployX)}
           drawn={progress(frame, beats.testPass, beats.deployRun, 'move')}
           width={TRACK_WIDTH}
         />
         <DrawnPath
           color={interpolateColors(failed, [0, 1], [colors.border, colors.danger])}
-          d={between(DEPLOY_X, E2E_X)}
+          d={between(deployX, e2eX)}
           drawn={progress(frame, beats.deployPass, beats.e2eRun, 'move')}
-          opacity={1 - greenAt(E2E_X)}
+          opacity={1 - greenAt(e2eX)}
           width={TRACK_WIDTH}
         />
-        <DrawnPath color={colors.success} d={between(START_X, E2E_X)} drawn={sweep} width={TRACK_WIDTH} />
+        <DrawnPath color={colors.success} d={between(startX, e2eX)} drawn={sweep} width={TRACK_WIDTH} />
 
-        <g transform={`translate(${START_X} ${LINE_Y})`}>
+        <g transform={`translate(${startX} ${lineY})`}>
           <circle
             fill={interpolateColors(startGreen, [0, 1], [colors.background, colors.success])}
-            r={RING_RADIUS}
+            r={ringRadius}
             stroke={interpolateColors(startGreen, [0, 1], [
               interpolateColors(landed, [0, 1], [colors.border, colors.secondary]),
               colors.success,
@@ -124,24 +125,30 @@ export const VerificationLine: FC<{ readonly beats: Beats }> = ({ beats }) => {
         </g>
 
         <Stop
-          green={greenAt(TEST_X)}
+          green={greenAt(testX)}
+          ringRadius={ringRadius}
           run={progress(frame, beats.testRun, beats.testPass, 'move')}
           settled={progress(frame, beats.testPass, beats.testPass + 10, 'enter')}
-          x={TEST_X}
+          x={testX}
+          y={lineY}
         />
         <Stop
-          green={greenAt(DEPLOY_X)}
+          green={greenAt(deployX)}
+          ringRadius={ringRadius}
           run={progress(frame, beats.deployRun, beats.deployPass, 'move')}
           settled={progress(frame, beats.deployPass, beats.deployPass + 10, 'enter')}
-          x={DEPLOY_X}
+          x={deployX}
+          y={lineY}
         />
         {/* This ring never closes: the run breaks off before it is done. */}
         <Stop
           failed
-          green={greenAt(E2E_X)}
+          green={greenAt(e2eX)}
+          ringRadius={ringRadius}
           run={0.8 * progress(frame, beats.e2eRun, beats.e2eFail, 'move')}
           settled={failed}
-          x={E2E_X}
+          x={e2eX}
+          y={lineY}
         />
       </svg>
 
@@ -149,9 +156,9 @@ export const VerificationLine: FC<{ readonly beats: Beats }> = ({ beats }) => {
         name="Start label"
         style={{
           position: 'absolute',
-          left: START_X - LABEL_WIDTH / 2,
-          top: LABEL_TOP,
-          width: LABEL_WIDTH,
+          left: startX - labelWidth / 2,
+          top: labelTop,
+          width: labelWidth,
           color: interpolateColors(startGreen, [0, 1], [colors.text, colors.success]),
           fontSize: fontSizes.label,
           fontWeight: 600,
@@ -166,10 +173,10 @@ export const VerificationLine: FC<{ readonly beats: Beats }> = ({ beats }) => {
         name="Test label"
         style={{
           position: 'absolute',
-          left: TEST_X - LABEL_WIDTH / 2,
-          top: LABEL_TOP,
-          width: LABEL_WIDTH,
-          color: interpolateColors(greenAt(TEST_X), [0, 1], [colors.text, colors.success]),
+          left: testX - labelWidth / 2,
+          top: labelTop,
+          width: labelWidth,
+          color: interpolateColors(greenAt(testX), [0, 1], [colors.text, colors.success]),
           fontSize: fontSizes.label,
           fontWeight: 600,
           lineHeight: 1.2,
@@ -182,10 +189,10 @@ export const VerificationLine: FC<{ readonly beats: Beats }> = ({ beats }) => {
         name="Deploy label"
         style={{
           position: 'absolute',
-          left: DEPLOY_X - LABEL_WIDTH / 2,
-          top: LABEL_TOP,
-          width: LABEL_WIDTH,
-          color: interpolateColors(greenAt(DEPLOY_X), [0, 1], [colors.text, colors.success]),
+          left: deployX - labelWidth / 2,
+          top: labelTop,
+          width: labelWidth,
+          color: interpolateColors(greenAt(deployX), [0, 1], [colors.text, colors.success]),
           fontSize: fontSizes.label,
           fontWeight: 600,
           lineHeight: 1.2,
@@ -198,10 +205,10 @@ export const VerificationLine: FC<{ readonly beats: Beats }> = ({ beats }) => {
         name="E2e label"
         style={{
           position: 'absolute',
-          left: E2E_X - LABEL_WIDTH / 2,
-          top: LABEL_TOP,
-          width: LABEL_WIDTH,
-          color: interpolateColors(greenAt(E2E_X), [0, 1], [
+          left: e2eX - labelWidth / 2,
+          top: labelTop,
+          width: labelWidth,
+          color: interpolateColors(greenAt(e2eX), [0, 1], [
             interpolateColors(failed, [0, 1], [colors.text, colors.danger]),
             colors.success,
           ]),

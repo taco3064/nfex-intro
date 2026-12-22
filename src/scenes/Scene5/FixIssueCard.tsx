@@ -4,17 +4,19 @@ import { colors, easings, fontSizes } from '../../theme';
 import { CARD_IN_FRAMES, LOOP_CLOSE_FRAMES } from './beats';
 import type { Beats } from './beats';
 import { DrawnPath, Person, TICK_PATH } from './glyphs';
-import { CARD, E2E_X } from './layout';
+import type { Layout } from './layout';
 import { progress } from './motion';
 
 type FixIssueCardProps = {
   readonly beats: Beats;
+  readonly layout: Layout;
   readonly texts: Readonly<Record<'fixIssue' | 'owner', string>>;
 };
 
 /** The Issue the failure opens. It drops out of the failed stop and is marked fixed at the end. */
-export const FixIssueCard: FC<FixIssueCardProps> = ({ beats, texts }) => {
+export const FixIssueCard: FC<FixIssueCardProps> = ({ beats, layout, texts }) => {
   const frame = useCurrentFrame();
+  const { card, e2eX } = layout;
   const closed = progress(frame, beats.loopClosed, beats.loopClosed + LOOP_CLOSE_FRAMES, 'move');
   const color = interpolateColors(closed, [0, 1], [colors.accent, colors.success]);
 
@@ -23,10 +25,10 @@ export const FixIssueCard: FC<FixIssueCardProps> = ({ beats, texts }) => {
       name="Fix Issue card"
       style={{
         position: 'absolute',
-        left: CARD.left,
-        top: CARD.top,
-        width: CARD.width,
-        height: CARD.height,
+        left: card.left,
+        top: card.top,
+        width: card.width,
+        height: card.height,
         boxSizing: 'border-box',
         display: 'grid',
         gridTemplateColumns: '64px 1fr',
@@ -41,7 +43,7 @@ export const FixIssueCard: FC<FixIssueCardProps> = ({ beats, texts }) => {
         fontSize: fontSizes.label,
         lineHeight: 1.2,
         whiteSpace: 'nowrap',
-        transformOrigin: `${E2E_X - CARD.left}px 0`,
+        transformOrigin: `${e2eX - card.left}px 0`,
         opacity: interpolate(frame, [beats.cardIn, beats.cardIn + 8], [0, 1], {
           easing: easings.enter,
           extrapolateLeft: 'clamp',
