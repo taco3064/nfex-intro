@@ -8,11 +8,18 @@ import type { SceneLayout } from './layout';
 import { mix, progress } from './motion';
 
 /** Half the height of the silhouette, which is drawn around its own centre. */
-export const HALF_HEIGHT = 170;
-/** Half the width of the silhouette, outline included. */
-export const HALF_WIDTH = 153;
+const HALF_HEIGHT = 170;
 /** The outline's width on screen, whatever the silhouette's scale. */
 const STROKE = 5;
+
+/**
+ * How far the drawn person reaches from their centre at a scale, outline included: the
+ * silhouette spans 300 by 332 units, and its outline keeps the same width on screen.
+ */
+export const personReach = (scale: number): { readonly x: number; readonly y: number } => ({
+  x: 150 * scale + STROKE / 2,
+  y: 166 * scale + STROKE / 2,
+});
 
 const Silhouette: FC = () => (
   <>
