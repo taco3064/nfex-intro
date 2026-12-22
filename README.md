@@ -1,22 +1,23 @@
-[![Nibfin intro video](https://taco3064.github.io/nibfin-intro-video/poster.png)](https://taco3064.github.io/nibfin-intro-video/)
+[![Nibfin intro video](https://taco3064.github.io/nfex-intro/poster.png)](https://taco3064.github.io/nfex-intro/)
 
-# nibfin-intro-video
+# nfex-intro
 
 > **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and a workflow verifies and publishes the result after every merge.
 >
 > | Experiment | What Nibfin makes | Status |
 > | --- | --- | --- |
-> | [nibfin-intro-video](https://github.com/taco3064/nibfin-intro-video) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nibfin-intro-video/) |
-> | [nibfin-3d-character](https://github.com/taco3064/nibfin-3d-character) | A rigged 3D character, as code | In progress |
-> | [react-tetris](https://github.com/taco3064/react-tetris) | An old React 15 game, upgraded to React 19 | Upgrade done · [play it](https://taco3064.github.io/react-tetris/?lan=en) |
+> | [nfex-intro](https://github.com/taco3064/nfex-intro) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nfex-intro/) |
+> | [nfex-3d](https://github.com/taco3064/nfex-3d) | A rigged 3D character, as code | In progress |
+> | [nfex-tetris](https://github.com/taco3064/nfex-tetris) | An old React 15 game, upgraded to React 19 | Upgrade done · [play it](https://taco3064.github.io/nfex-tetris/?lan=en) |
+> | [spring-boot-realworld-example-app](https://github.com/taco3064/spring-boot-realworld-example-app) | A Spring Boot 2.6 backend, upgraded to Spring Boot 4 | In progress |
 >
 > **Try Nibfin:** [Quick start](https://taco3064.github.io/gh-nibfin/quick-start/) · [How it works](https://taco3064.github.io/gh-nibfin/how-it-works/) · [Beyond software](https://taco3064.github.io/gh-nibfin/extended-uses/) · [Live results](https://taco3064.github.io/gh-nibfin/live/) · [GitHub Marketplace](https://github.com/marketplace/nibfin) · [Claude plugin](https://claude.ai/customize/plugins/id/9d673008-814c-47be-8563-b7cfa7d05827%40anthropic-plugin-directory?via=directory)
 
 A 75-second introduction to [Nibfin](https://taco3064.github.io/gh-nibfin/), made as code with [Remotion](https://www.remotion.dev/) and developed by Nibfin itself.
 
-**[Watch the film](https://taco3064.github.io/nibfin-intro-video/)** (with narration and music) · Landscape: [English](https://taco3064.github.io/nibfin-intro-video/?lang=en&format=landscape) · [中文](https://taco3064.github.io/nibfin-intro-video/?lang=zh-TW&format=landscape) · Vertical: [English](https://taco3064.github.io/nibfin-intro-video/?lang=en&format=vertical) · [中文](https://taco3064.github.io/nibfin-intro-video/?lang=zh-TW&format=vertical)
+**[Watch the film](https://taco3064.github.io/nfex-intro/)** (with narration and music) · Landscape: [English](https://taco3064.github.io/nfex-intro/?lang=en&format=landscape) · [中文](https://taco3064.github.io/nfex-intro/?lang=zh-TW&format=landscape) · Vertical: [English](https://taco3064.github.io/nfex-intro/?lang=en&format=vertical) · [中文](https://taco3064.github.io/nfex-intro/?lang=zh-TW&format=vertical)
 
-Download the MP4s: [English landscape](https://taco3064.github.io/nibfin-intro-video/intro.mp4) · [English vertical](https://taco3064.github.io/nibfin-intro-video/intro-vertical.mp4) · [中文 橫式](https://taco3064.github.io/nibfin-intro-video/intro-zh-TW.mp4) · [中文 直式](https://taco3064.github.io/nibfin-intro-video/intro-zh-TW-vertical.mp4)
+Download the MP4s: [English landscape](https://taco3064.github.io/nfex-intro/intro.mp4) · [English vertical](https://taco3064.github.io/nfex-intro/intro-vertical.mp4) · [中文 橫式](https://taco3064.github.io/nfex-intro/intro-zh-TW.mp4) · [中文 直式](https://taco3064.github.io/nfex-intro/intro-zh-TW-vertical.mp4)
 
 ## How Nibfin built this
 
@@ -51,7 +52,7 @@ English is the only source of the copy. Each Chinese line records which English 
 
 **Not verified. These are ideas to share, not features.** Nobody has built or tested them in this repo.
 
-- **3D characters that act.** Use a rigged 3D character, posed and animated in code, as a cast member in the film. One model keeps the character the same in every shot. The character itself is being built in [nibfin-3d-character](https://github.com/taco3064/nibfin-3d-character); putting it in a film is still untried.
+- **3D characters that act.** Use a rigged 3D character, posed and animated in code, as a cast member in the film. One model keeps the character the same in every shot. The character itself is being built in [nfex-3d](https://github.com/taco3064/nfex-3d); putting it in a film is still untried.
 - **Retro sprites from 3D.** Render that model from fixed angles into sprite sheets with a fixed palette, like early video games did, for a pixel-art version of the same scenes.
 - **A cast of voices.** Give each character its own voice in the Proposal and let the narration Issue generate a dialogue instead of one narrator.
 - **Generated footage as an input.** Generate shots with an image or video model in a conversation, commit them as fixed assets, and let the Issues only assemble and check them.
