@@ -16,7 +16,7 @@ const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const getAppearance = (frame: number, start: number): number =>
   interpolate(frame, [start - 1, start + 2], [0, 1], { ...clamp, easing: easings.enter });
 
-const Logo: FC<Scene7Layout['logo'] & { readonly start: number }> = ({ start, left, top, size }) => {
+export const Logo: FC<Scene7Layout['logo'] & { readonly start: number }> = ({ start, left, top, size }) => {
   const frame = useCurrentFrame();
   return (
     <Interactive.Div
@@ -53,7 +53,7 @@ type TextBlockProps = Scene7Layout['statement'] & {
  * the text does; given a `maxWidth`, it also wraps any line wider than that, into lines of even length.
  * Given a `height`, it sits at the bottom of that space.
  */
-const TextBlock: FC<TextBlockProps> = ({ name, start, left, top, maxWidth, height, fontSize, color, fontFamily, text }) => {
+export const TextBlock: FC<TextBlockProps> = ({ name, start, left, top, maxWidth, height, fontSize, color, fontFamily, text }) => {
   const frame = useCurrentFrame();
   return (
     <Interactive.Div

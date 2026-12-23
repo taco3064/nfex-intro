@@ -51,7 +51,7 @@ const boxStyles: Readonly<Record<Orientation, CSSProperties>> = {
   },
 };
 
-const Caption: FC<{ readonly text: string; readonly orientation: Orientation }> = ({ text, orientation }) => (
+export const Caption: FC<{ readonly text: string; readonly orientation: Orientation }> = ({ text, orientation }) => (
   <AbsoluteFill style={areaStyles[orientation]}>
     <div style={boxStyles[orientation]}>
       {text}
