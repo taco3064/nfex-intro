@@ -20,12 +20,13 @@ export const ESTIMATED_WORDS_PER_MINUTE = 155;
 export const ESTIMATED_CHINESE_WORDS_PER_MINUTE = 230;
 
 /** The first sentence starts here, after the incoming transition has finished. */
-const LEAD_IN_SECONDS = 0.5;
+export const LEAD_IN_SECONDS = 0.5;
 
-const SENTENCE_GAP_SECONDS = 0.3;
+/** The pause between two sentences. */
+export const SENTENCE_GAP_SECONDS = 0.3;
 
 /** Rounds up so clips and gaps never get shorter; the epsilon absorbs floating-point noise. */
-const toFrames = (seconds: number): number => Math.ceil(seconds * FPS - 1e-6);
+export const toFrames = (seconds: number): number => Math.ceil(seconds * FPS - 1e-6);
 
 export const countWords = (text: string): number => text.split(/\s+/).length;
 

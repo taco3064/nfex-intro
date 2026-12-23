@@ -17,7 +17,7 @@ export type CompositionEntry = {
 };
 
 /** What each language adds to a composition's id. */
-const languageSuffixes: Readonly<Record<Language, string>> = { 'en': '', 'zh-TW': 'ZhTW' };
+export const languageSuffixes: Readonly<Record<Language, string>> = { 'en': '', 'zh-TW': 'ZhTW' };
 
 /** What each orientation adds to a composition's id, after the language. */
 const orientationSuffixes: Readonly<Record<Orientation, string>> = { landscape: '', vertical: 'Vertical' };

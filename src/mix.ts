@@ -15,9 +15,10 @@ export const BED_OPEN_VOLUME = 0.16;
 export const BED_DUCKED_VOLUME = 0.06;
 
 /** How long the music takes to rise or fall. Each film's first sentence starts after exactly this long. */
-const RAMP_FRAMES = 15;
+export const RAMP_FRAMES = 15;
 
-type FrameRange = { readonly start: number; readonly end: number };
+/** Frames from `start` up to, not including, `end`. */
+export type FrameRange = { readonly start: number; readonly end: number };
 
 /**
  * The frames of each scene's narration in one language's film, from its first sentence to its
@@ -36,11 +37,18 @@ const spokenRanges: Readonly<Record<Language, FrameRange[]>> = {
   'zh-TW': findSpokenRanges('zh-TW'),
 };
 
-/** The music's volume at a frame of one language's film. It is fully ducked from each range's first frame to its last. */
-export const getBedVolume = (filmFrame: number, language: Language): number => {
-  const framesFromSpeech = Math.min(...spokenRanges[language].map(({ start, end }) =>
-    Math.max(start - filmFrame, filmFrame - (end - 1), 0)));
+/**
+ * The music's volume at a frame, given the frames where a voice speaks. It is fully ducked from each
+ * range's first frame to its last and takes RAMP_FRAMES to open fully away from them.
+ */
+export const getDuckedVolume = (frame: number, ranges: readonly FrameRange[]): number => {
+  const framesFromSpeech = Math.min(...ranges.map(({ start, end }) =>
+    Math.max(start - frame, frame - (end - 1), 0)));
   const openness = Math.min(1, framesFromSpeech / RAMP_FRAMES);
   // Equal steps in decibels sound even; equal steps in volume would not.
   return BED_DUCKED_VOLUME * (BED_OPEN_VOLUME / BED_DUCKED_VOLUME) ** openness;
 };
+
+/** The music's volume at a frame of one language's film. It is fully ducked from each range's first frame to its last. */
+export const getBedVolume = (filmFrame: number, language: Language): number =>
+  getDuckedVolume(filmFrame, spokenRanges[language]);
