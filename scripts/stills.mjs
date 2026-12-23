@@ -1,6 +1,9 @@
 // Renders the first, middle and last frame of every scene, in both languages and both orientations,
 // to out/stills/. The files are named after the compositions, such as Scene1-start.png,
-// Scene1ZhTW-start.png, Scene1Vertical-start.png and Scene1ZhTWVertical-start.png.
+// Scene1ZhTW-start.png, Scene1Vertical-start.png and Scene1ZhTWVertical-start.png. For each
+// language's short it also renders the first frame, the frame one second in, the middle and the
+// last frame, such as IntroShort-start.png, IntroShort-1s.png, IntroShort-middle.png and
+// IntroShort-end.png.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,10 +22,23 @@ try {
   if (scenes.length === 0) {
     throw new Error('The bundle has no Scene compositions.');
   }
+  const shorts = compositions.filter(({ id }) => id.endsWith('Short'));
+  if (shorts.length === 0) {
+    throw new Error('The bundle has no Short compositions.');
+  }
 
-  for (const composition of scenes) {
-    const last = composition.durationInFrames - 1;
-    const frames = { start: 0, middle: Math.floor(last / 2), end: last };
+  const stills = [
+    ...scenes.map((composition) => {
+      const last = composition.durationInFrames - 1;
+      return { composition, frames: { start: 0, middle: Math.floor(last / 2), end: last } };
+    }),
+    ...shorts.map((composition) => {
+      const last = composition.durationInFrames - 1;
+      return { composition, frames: { 'start': 0, '1s': composition.fps, 'middle': Math.floor(last / 2), 'end': last } };
+    }),
+  ];
+
+  for (const { composition, frames } of stills) {
     await Promise.all(Object.entries(frames).map(async ([position, frame]) => {
       const name = `${composition.id}-${position}.png`;
       await renderStill({
