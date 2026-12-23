@@ -2,7 +2,7 @@
 
 # nfex-intro
 
-> **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and a workflow verifies and publishes the result after every merge.
+> **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and after every merge Nibfin starts a workflow that verifies and publishes the result.
 >
 > | Experiment | What Nibfin makes | Status |
 > | --- | --- | --- |
@@ -28,7 +28,7 @@ Nobody edited this film on a timeline. It went through the same loop [Nibfin](ht
 | Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
 | Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, the `deploy` workflow renders all four films, checks format and loudness, and only then publishes them to GitHub Pages |
+| Verify | After each merge, Nibfin starts the `deploy` workflow: it renders all four films, checks format and loudness, and only then publishes them to GitHub Pages |
 
 ## What this experiment shows
 
