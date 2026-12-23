@@ -358,3 +358,34 @@ export const inLanguage = <Source extends Scene>(
     logoSentenceId: scene.logoSentenceId,
   };
 };
+
+/** The vertical short for YouTube Shorts: one film per language, cut from sentences the long film already speaks. */
+export type Short = {
+  /** The short's length in each language. Its music bed is made for exactly this long. */
+  readonly seconds: Readonly<Record<Language, number>>;
+  /** The line the short opens on, next to the merged PR. */
+  readonly tagline: ScreenText;
+  /**
+   * The ids of the long film's sentences the short speaks, in order. They reuse the committed
+   * voice clips, so both languages speak the same ids. The last one is spoken as the end logo arrives.
+   */
+  readonly narration: readonly string[];
+};
+
+export const short = {
+  seconds: { 'en': 21, 'zh-TW': 25 },
+  tagline: {
+    text: 'Drop an Issue.\nGet merged, verified code.',
+    zhTW: { text: '丟一張 Issue，\n得到合併並驗證過的\n程式碼。', sourceFingerprint: '096c0c548524' },
+  },
+  // Chosen to fit 20 to 30 seconds in Chinese, whose sentences are the longer ones.
+  narration: ['scene3-2', 'scene4-1', 'scene4-2', 'scene1-3', 'scene7-1'],
+} as const satisfies Short;
+
+/** The short's tagline in one language. */
+export const getTagline = (language: Language): string => {
+  if (language === 'en') {
+    return short.tagline.text;
+  }
+  return short.tagline.zhTW.text;
+};
