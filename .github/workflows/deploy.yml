@@ -16,7 +16,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     outputs:
       ready: ${{ steps.project.outputs.ready }}
     steps:
@@ -32,14 +32,14 @@ jobs:
       - if: steps.project.outputs.ready == 'true'
         run: npm ci
       - if: steps.project.outputs.ready == 'true'
-        name: Render the four films (two languages, landscape and vertical)
+        name: Render the six films (two languages; landscape, vertical and the vertical short)
         run: npm run render
       - if: steps.project.outputs.ready == 'true'
         name: Check format and loudness of each film (R1.1, R1.3, R5.6)
         run: |
           set -euo pipefail
-          for film in out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4; do
-            case "$film" in *vertical*) w=1080; h=1920 ;; *) w=1920; h=1080 ;; esac
+          for film in out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4; do
+            case "$film" in *vertical*|*short*) w=1080; h=1920 ;; *) w=1920; h=1080 ;; esac
             echo "== $film"
             probe=$(npx remotion ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of default=nw=1 "$film")
             echo "$probe"
@@ -61,11 +61,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 _site/
+          cp out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 _site/
           npx remotion still Intro _site/poster.png --frame=90
           npx remotion still IntroZhTW _site/poster-zh-TW.png --frame=90
           npx remotion still IntroVertical _site/poster-vertical.png --frame=90
           npx remotion still IntroZhTWVertical _site/poster-zh-TW-vertical.png --frame=90
+          npx remotion still IntroShort _site/poster-short.png --frame=30
+          npx remotion still IntroZhTWShort _site/poster-zh-TW-short.png --frame=30
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <html lang="en">
@@ -99,6 +101,7 @@ jobs:
               <div class="fmt" role="group" aria-label="Format / 畫面">
                 <button type="button" data-format="landscape" aria-label="Landscape / 橫式" title="Landscape / 橫式"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
                 <button type="button" data-format="vertical" aria-label="Vertical / 直式" title="Vertical / 直式"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+                <button type="button" data-format="short" aria-label="Short / 短版" title="Short / 短版">Short</button>
               </div>
             </div>
             <video controls playsinline preload="metadata"></video>
@@ -108,11 +111,15 @@ jobs:
               <a href="intro-vertical.mp4" download>English vertical</a>
               <a href="intro-zh-TW.mp4" download>中文 橫式</a>
               <a href="intro-zh-TW-vertical.mp4" download>中文 直式</a>
+              <a href="short.mp4" download>English short</a>
+              <a href="short-zh-TW.mp4" download>中文 短版</a>
             </nav>
             <script>
               (() => {
                 const titles = { en: 'Nibfin intro video', 'zh-TW': 'Nibfin 介紹影片' };
-                const file = (lang, format) => 'intro' + (lang === 'zh-TW' ? '-zh-TW' : '') + (format === 'vertical' ? '-vertical' : '');
+                const zh = (lang) => (lang === 'zh-TW' ? '-zh-TW' : '');
+                const file = (lang, format) => (format === 'short' ? 'short' + zh(lang) : 'intro' + zh(lang) + (format === 'vertical' ? '-vertical' : ''));
+                const poster = (lang, format) => (format === 'short' ? 'poster' + zh(lang) + '-short' : 'poster' + zh(lang) + (format === 'vertical' ? '-vertical' : ''));
                 const video = document.querySelector('video');
                 const langButtons = document.querySelectorAll('.lang button');
                 const fmtButtons = document.querySelectorAll('.fmt button');
@@ -120,7 +127,7 @@ jobs:
                 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
                 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } };
                 const langs = ['en', 'zh-TW'];
-                const formats = ['landscape', 'vertical'];
+                const formats = ['landscape', 'vertical', 'short'];
                 const fromBrowser = (navigator.languages || [navigator.language || '']).some((l) => /^zh\b/i.test(l)) ? 'zh-TW' : 'en';
                 const fromWindow = matchMedia('(orientation: portrait)').matches ? 'vertical' : 'landscape';
                 let lang = langs.includes(params.get('lang')) ? params.get('lang') : (langs.includes(read('nibfin-intro-lang')) ? read('nibfin-intro-lang') : fromBrowser);
@@ -131,11 +138,11 @@ jobs:
                   const src = name + '.mp4';
                   if (video.getAttribute('src') !== src) {
                     video.pause();
-                    video.setAttribute('poster', name.replace('intro', 'poster') + '.png');
+                    video.setAttribute('poster', poster(lang, format) + '.png');
                     video.setAttribute('src', src);
                     video.load();
                   }
-                  document.body.classList.toggle('vertical', format === 'vertical');
+                  document.body.classList.toggle('vertical', format !== 'landscape');
                   document.documentElement.lang = lang;
                   document.title = titles[lang];
                   langButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
