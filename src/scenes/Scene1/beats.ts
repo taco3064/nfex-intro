@@ -7,7 +7,7 @@ import type { VoiceManifest } from '../../timing';
 export const ENTER_FRAMES = 15;
 
 /** How long the chat window takes to shrink into the token. */
-const CLOSE_FRAMES = 24;
+export const CLOSE_FRAMES = 24;
 
 /** The logo is given this long to be recognised before it sets off. */
 const LOGO_SETTLE_FRAMES = 8;

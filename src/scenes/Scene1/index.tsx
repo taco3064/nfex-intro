@@ -6,6 +6,8 @@ import { easings, fonts } from '../../theme';
 import type { SceneProps } from '../props';
 import { ENTER_FRAMES, getBeats } from './beats';
 import { ChatWindow } from './ChatWindow';
+import { ColdOpen } from './ColdOpen';
+import { getVerticalBeats } from './coldOpenBeats';
 import { Project, Track } from './Journey';
 import { layouts } from './layout';
 import type { Scene1Layout } from './layout';
@@ -50,11 +52,12 @@ const HeadlineLine: FC<{
 
 /**
  * One project, shown as a small token. The chat it came from closes, but the
- * token keeps moving, and Nibfin carries it to the final stop.
+ * token keeps moving, and Nibfin carries it to the final stop. The vertical films first show the
+ * short's result frame and tagline for 2 s, then wipe it away to this opening.
  */
 export const Scene1: FC<SceneProps> = ({ language, orientation }) => {
   const scene = inLanguage(getScene('Scene1'), language);
-  const beats = getBeats(scene);
+  const beats = orientation === 'vertical' ? getVerticalBeats(scene) : getBeats(scene);
   const [close, move] = scene.narration;
   const layout = layouts[orientation];
   const { headline } = layout;
@@ -67,6 +70,7 @@ export const Scene1: FC<SceneProps> = ({ language, orientation }) => {
         <ChatWindow beats={beats} layout={layout} />
         <Project beats={beats} layout={layout} />
       </AbsoluteFill>
+      {orientation === 'vertical' && <ColdOpen language={language} />}
     </SceneFrame>
   );
 };
