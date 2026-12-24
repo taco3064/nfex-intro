@@ -7,7 +7,6 @@
 > | Experiment | What Nibfin makes | Status |
 > | --- | --- | --- |
 > | [nfex-intro](https://github.com/taco3064/nfex-intro) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nfex-intro/) |
-> | [nfex-3d](https://github.com/taco3064/nfex-3d) | A rigged 3D character, as code | In progress |
 > | [nfex-tetris](https://github.com/taco3064/nfex-tetris) | An old React 15 game, upgraded to React 19 | Upgrade done · [play it](https://taco3064.github.io/nfex-tetris/?lan=en) |
 > | [nfex-spring](https://github.com/taco3064/nfex-spring) | A Spring Boot 2.6 backend, upgraded to Spring Boot 4 | Upgrade done |
 >
@@ -52,8 +51,6 @@ English is the only source of the copy. Each Chinese line records which English 
 
 **Not verified. These are ideas to share, not features.** Nobody has built or tested them in this repo.
 
-- **3D characters that act.** Use a rigged 3D character, posed and animated in code, as a cast member in the film. One model keeps the character the same in every shot. The character itself is being built in [nfex-3d](https://github.com/taco3064/nfex-3d); putting it in a film is still untried.
-- **Retro sprites from 3D.** Render that model from fixed angles into sprite sheets with a fixed palette, like early video games did, for a pixel-art version of the same scenes.
 - **A cast of voices.** Give each character its own voice in the Proposal and let the narration Issue generate a dialogue instead of one narrator.
 - **Generated footage as an input.** Generate shots with an image or video model in a conversation, commit them as fixed assets, and let the Issues only assemble and check them.
 
