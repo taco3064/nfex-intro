@@ -2,22 +2,21 @@ import type { FC } from 'react';
 import { Img, useCurrentFrame } from 'remotion';
 import logo from '../../assets/logo.png';
 import { colors, fonts } from '../theme';
+import { getMenuEndTiming } from './endTiming';
 import { column, COLUMN_CENTER } from './layout';
 import { go, rise } from './motion';
 import type { MenuPartProps } from './props';
-import { getMenuLogoStartFrame } from './timing';
 
 const LOGO_SIZE = 300;
 
 /**
- * Part 8. The Nibfin logo and the website address. All come in with the part's sentence, so the
- * complete address stands for 2 seconds before the film ends.
+ * Part 8. The Nibfin logo and the website address. The logo comes in with the part's sentence,
+ * then the line, then the address, which stands complete for 2 seconds before the film ends.
  */
 export const EndPart: FC<MenuPartProps> = ({ language, texts }) => {
   const frame = useCurrentFrame();
-  const start = getMenuLogoStartFrame(language);
-  const appearance = go(frame, start, 18);
-  const text = rise(go(frame, start), 40);
+  const timing = getMenuEndTiming(language);
+  const appearance = go(frame, timing.logo.start, timing.logo.duration);
   return (
     <>
       <Img
@@ -43,7 +42,7 @@ export const EndPart: FC<MenuPartProps> = ({ language, texts }) => {
           fontSize: 84,
           fontWeight: 700,
           color: colors.text,
-          ...text,
+          ...rise(go(frame, timing.built.start, timing.built.duration), 40),
         }}
       >
         {texts.built}
@@ -58,7 +57,7 @@ export const EndPart: FC<MenuPartProps> = ({ language, texts }) => {
           fontSize: 72,
           fontWeight: 700,
           color: colors.accent,
-          ...text,
+          ...rise(go(frame, timing.address.start, timing.address.duration), 40),
         }}
       >
         nibfin.com
