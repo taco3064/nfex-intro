@@ -45,11 +45,11 @@ describe('the dish counter', () => {
     expect(getCounter(chinese, 23, 7)).toBe('23 道菜，7 個分類');
   });
 
-  it('ends at 23 dishes in 7 categories before the part does', () => {
+  it.each(LANGUAGES)('ends at 23 dishes in 7 categories before the %s part does', (language) => {
     expect(dishes).toHaveLength(23);
     expect(categories).toHaveLength(7);
     expect(countReadDishes(0)).toEqual([0, 0, 0, 0, 0, 0, 0]);
-    expect(countReadDishes(menuShort.frames.dishes - 1)).toEqual([5, 3, 4, 2, 4, 2, 3]);
+    expect(countReadDishes(menuShort.frames[language].dishes - 1)).toEqual([5, 3, 4, 2, 4, 2, 3]);
   });
 });
 

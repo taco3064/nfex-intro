@@ -13,13 +13,15 @@ type OrderProps = {
   readonly start?: number;
   /** Recorded frames per frame of the film; 0 holds the first one. */
   readonly rate?: number;
+  /** The last recorded frame to show, which then stands; without it the recording plays to its end. */
+  readonly end?: number;
 };
 
-/** The recorded order on the ordering page: its first frame until `start`, and its last one once it has played. */
-export const Order: FC<OrderProps> = ({ language, start = 0, rate = 0 }) => {
+/** The recorded order on the ordering page: its first frame until `start`, and its last one, or `end`, once it has played. */
+export const Order: FC<OrderProps> = ({ language, start = 0, rate = 0, end = recordings[language].frames - 1 }) => {
   const recorded = Math.round((useCurrentFrame() - start) * rate);
   return (
-    <Freeze frame={Math.max(0, Math.min(recordings[language].frames - 1, recorded))}>
+    <Freeze frame={Math.max(0, Math.min(end, recorded))}>
       <OffthreadVideo
         muted
         src={staticFile(`menu-case/order-${language}.mp4`)}

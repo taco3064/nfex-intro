@@ -1,6 +1,5 @@
 import type { FC } from 'react';
 import { interpolate, useCurrentFrame } from 'remotion';
-import { menuShort, TRANSITION_FRAMES } from '../storyboard';
 import { easings } from '../theme';
 import { Heading, Note } from './Heading';
 import { MenuPicture } from './MenuPicture';
@@ -10,8 +9,14 @@ import { shadows } from './palette';
 import type { MenuPartProps } from './props';
 import { Phone } from './Phone';
 
-/** How far the menu picture drifts up while the part is on screen, the next part's slide included. */
+/** How far the menu picture drifts up. */
 const DRIFT = 58;
+
+/** How long the drift takes. Then the picture stands still until the part ends. */
+const DRIFT_FRAMES = 97;
+
+/** The recording stops here, before its first dish is selected: this part only shows the finished page. */
+const LAST_RECORDED_FRAME = 32;
 
 /**
  * Part 1. The menu picture starts big enough to read at first sight, then steps back behind the
@@ -20,7 +25,7 @@ const DRIFT = 58;
 export const HookPart: FC<MenuPartProps> = ({ language, texts }) => {
   const frame = useCurrentFrame();
   const away = go(frame, 12, 20, easings.move);
-  const drift = go(frame, 0, menuShort.frames.hook + TRANSITION_FRAMES, easings.move);
+  const drift = go(frame, 0, DRIFT_FRAMES, easings.move);
   const phone = go(frame, 16, 20);
   return (
     <>
@@ -39,7 +44,7 @@ export const HookPart: FC<MenuPartProps> = ({ language, texts }) => {
       />
       <Heading language={language} text={texts.hook} start={-20} />
       <Phone top={560 + (1 - phone) * 1400} style={{ transform: `rotate(${(1 - phone) * 8}deg)` }}>
-        <Order language={language} start={44} rate={28 / 46} />
+        <Order language={language} start={44} rate={28 / 46} end={LAST_RECORDED_FRAME} />
       </Phone>
       <Note fontSize={28} fontWeight={600}>{texts.demo}</Note>
     </>

@@ -2,7 +2,7 @@ import { languageSuffixes } from '../compositions';
 import { LANGUAGES } from '../storyboard';
 import type { Language } from '../storyboard';
 import { frames } from '../theme';
-import { MENU_SHORT_FRAMES } from './timing';
+import { getMenuShortFrames } from './timing';
 
 /** One language's menu case Short. */
 export type MenuShortCompositionEntry = {
@@ -17,7 +17,7 @@ export type MenuShortCompositionEntry = {
 export const getMenuShortCompositions = (): readonly MenuShortCompositionEntry[] => LANGUAGES.map(language => ({
   id: `Menu${languageSuffixes[language]}Short`,
   language,
-  durationInFrames: MENU_SHORT_FRAMES,
+  durationInFrames: getMenuShortFrames(language),
   width: frames.vertical.width,
   height: frames.vertical.height,
 }));
