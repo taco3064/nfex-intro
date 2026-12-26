@@ -82,5 +82,37 @@
   "scene7-3": {
     "seconds": 2.463,
     "fingerprint": "09455de34fa4"
+  },
+  "menu-hook": {
+    "seconds": 2.963,
+    "fingerprint": "7d3eadb6d6d8"
+  },
+  "menu-chat": {
+    "seconds": 1.565,
+    "fingerprint": "1b869e26aa48"
+  },
+  "menu-theme": {
+    "seconds": 2.837,
+    "fingerprint": "e2ba4d008d0c"
+  },
+  "menu-dishes": {
+    "seconds": 2.571,
+    "fingerprint": "ade027f73e47"
+  },
+  "menu-review": {
+    "seconds": 2.898,
+    "fingerprint": "52cd011808b1"
+  },
+  "menu-guest": {
+    "seconds": 3.535,
+    "fingerprint": "4dc43099f90b"
+  },
+  "menu-case": {
+    "seconds": 5.339,
+    "fingerprint": "5c79090c6237"
+  },
+  "menu-end": {
+    "seconds": 1.257,
+    "fingerprint": "61a2cd4a7151"
   }
 }
