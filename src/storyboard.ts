@@ -400,9 +400,12 @@ export type MenuPart = typeof MENU_PARTS[number];
 
 /** The menu case Short: how a restaurant's menu picture becomes its ordering page. */
 export type MenuShort = {
-  /** Each part's length in frames, the same in both languages. The music bed is made for their sum. */
-  readonly frames: Readonly<Record<MenuPart, number>>;
-  /** Each part's sentence. They have voice clips, but the film does not play them yet. */
+  /**
+   * Each part's length in frames, per language: at least its sentence plus 1 second. Each
+   * language's music bed is made for their sum.
+   */
+  readonly frames: Readonly<Record<Language, Readonly<Record<MenuPart, number>>>>;
+  /** The sentence each part speaks. */
   readonly narration: Readonly<Record<MenuPart, Sentence>>;
   /**
    * The words the film draws, by name. The website address and the color codes are the same in
@@ -412,7 +415,10 @@ export type MenuShort = {
 };
 
 export const menuShort = {
-  frames: { hook: 85, chat: 90, theme: 125, dishes: 110, review: 95, guest: 196, case: 130, end: 69 },
+  frames: {
+    'en': { hook: 119, chat: 90, theme: 125, dishes: 110, review: 117, guest: 211, case: 191, end: 90 },
+    'zh-TW': { hook: 100, chat: 90, theme: 125, dishes: 110, review: 108, guest: 211, case: 219, end: 90 },
+  },
   narration: {
     hook: {
       id: 'menu-hook',

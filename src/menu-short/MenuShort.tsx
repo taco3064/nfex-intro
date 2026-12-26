@@ -11,12 +11,13 @@ import { EndPart } from './EndPart';
 import { GuestPart } from './GuestPart';
 import { HookPart } from './HookPart';
 import { go } from './motion';
+import { MenuNarration } from './Narration';
 import { stageColors } from './palette';
 import type { MenuPartProps } from './props';
 import { ReviewPart } from './ReviewPart';
 import { MenuSoundtrack } from './Soundtrack';
 import { ThemePart } from './ThemePart';
-import { MENU_SHORT_FRAMES, menuPartTimings } from './timing';
+import { getMenuPartTimings, getMenuShortFrames } from './timing';
 
 const parts: Readonly<Record<MenuPart, { readonly Part: FC<MenuPartProps>; readonly background: string }>> = {
   hook: { Part: HookPart, background: stageColors.background },
@@ -46,21 +47,21 @@ const Slide: FC<{ readonly isFirst: boolean; readonly background: string; readon
 
 /**
  * The menu case Short in one language: eight parts, each sliding in over the one before it, with
- * music and one logo sound. Every part but the last stays for the length of the slide that covers
- * it, so the film is as long as its parts added up.
+ * narration, music and one logo sound. Every part but the last stays for the length of the slide
+ * that covers it, so the film is as long as its parts added up.
  */
 export const MenuShort: FC<{ readonly language: Language }> = ({ language }) => {
   const texts = getMenuTexts(language);
   return (
     <AbsoluteFill style={{ background: stageColors.background, fontFamily: fonts.body }}>
-      {menuPartTimings.map(({ id, from, to }, index) => {
+      {getMenuPartTimings(language).map(({ id, from, to }, index) => {
         const { Part, background } = parts[id];
         return (
           <Sequence
             key={id}
             name={id}
             from={from}
-            durationInFrames={Math.min(MENU_SHORT_FRAMES, to + TRANSITION_FRAMES) - from}
+            durationInFrames={Math.min(getMenuShortFrames(language), to + TRANSITION_FRAMES) - from}
           >
             <Slide isFirst={index === 0} background={background}>
               <Part language={language} texts={texts} />
@@ -68,7 +69,8 @@ export const MenuShort: FC<{ readonly language: Language }> = ({ language }) => 
           </Sequence>
         );
       })}
-      <MenuSoundtrack />
+      <MenuNarration language={language} />
+      <MenuSoundtrack language={language} />
     </AbsoluteFill>
   );
 };

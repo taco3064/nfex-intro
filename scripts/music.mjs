@@ -1,12 +1,12 @@
-// Synthesizes a music bed for each language's film and short, one that both languages' menu case
-// Shorts share, and the two logo sounds, into public/music/. The files are committed; rendering only plays them. Each bed's length comes from
-// the storyboard, so this must run again when the length of any film or short changes.
+// Synthesizes a music bed for each language's film, short and menu case Short, and the two logo
+// sounds, into public/music/. The files are committed; rendering only plays them. Each bed's length
+// comes from the storyboard, so this must run again when the length of any film or short changes.
 import { Buffer } from 'node:buffer';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FPS, LANGUAGES } from '../src/storyboard.ts';
-import { MENU_SHORT_FRAMES } from '../src/menu-short/timing.ts';
+import { getMenuShortFrames } from '../src/menu-short/timing.ts';
 import { getShortFrames } from '../src/short/timing.ts';
 import { getTotalFrames } from '../src/timing.ts';
 
@@ -16,11 +16,11 @@ const FADE_OUT_SECONDS = 2;
 const FADE_IN_SECONDS = 0.15;
 
 /**
- * How the narrated films' beds sound. Chords change about every `chordSeconds`; the exact length
- * divides the film evenly. `pulseLevel` is how loud the pulse is against the pad.
+ * How the beds of the introduction and its short sound. Chords change about every `chordSeconds`;
+ * the exact length divides the film evenly. `pulseLevel` is how loud the pulse is against the pad.
  */
-const NARRATED_STYLE = { chordSeconds: 6.25, pulseLevel: 0.32 };
-/** The menu case Short has no voice, so its music moves faster and its pulse carries more. */
+const INTRO_STYLE = { chordSeconds: 6.25, pulseLevel: 0.32 };
+/** The menu case Short is cut faster, so its music moves faster and its pulse carries more. */
 const MENU_STYLE = { chordSeconds: 4.2, pulseLevel: 0.6 };
 const CROSSFADE_SECONDS = 2.5;
 const BEATS_PER_CHORD = 8;
@@ -35,7 +35,7 @@ const CHORDS = [
 /** Which chord tone each beat of the pulse plays, one octave above the pad. */
 const PULSE_PATTERN = [1, 3, 2, 4, 1, 4, 2, 3];
 
-/** Loudest sample of each file. The playback volumes are in src/mix.ts and src/menu-short/Soundtrack.tsx. */
+/** Loudest sample of each file. The playback volumes are in src/mix.ts. */
 const BED_PEAK = 0.5;
 const LOGO_PEAK = 0.5;
 
@@ -90,7 +90,7 @@ const addPulseNote = (track, note, start, pan, level) => {
 };
 
 /** Music exactly `seconds` long, for one film or short. */
-const createBed = (seconds, { chordSeconds: approximateChordSeconds, pulseLevel } = NARRATED_STYLE) => {
+const createBed = (seconds, { chordSeconds: approximateChordSeconds, pulseLevel } = INTRO_STYLE) => {
   const track = createTrack(Math.round(seconds * SAMPLE_RATE));
   const chordCount = Math.max(1, Math.round(seconds / approximateChordSeconds));
   const chordSeconds = seconds / chordCount;
@@ -169,8 +169,8 @@ const files = {
   ...Object.fromEntries(LANGUAGES.flatMap(language => [
     [`bed-${language}.wav`, encodeWav(createBed(getTotalFrames(language) / FPS), BED_PEAK)],
     [`bed-short-${language}.wav`, encodeWav(createBed(getShortFrames(language) / FPS), BED_PEAK)],
+    [`bed-menu-short-${language}.wav`, encodeWav(createBed(getMenuShortFrames(language) / FPS, MENU_STYLE), BED_PEAK)],
   ])),
-  'bed-menu-short.wav': encodeWav(createBed(MENU_SHORT_FRAMES / FPS, MENU_STYLE), BED_PEAK),
   'logo-intro.wav': encodeWav(createLogoSound(LOGO_INTRO_NOTES), LOGO_PEAK),
   'logo-outro.wav': encodeWav(createLogoSound(LOGO_OUTRO_NOTES), LOGO_PEAK),
 };

@@ -6,13 +6,13 @@
 // language's short it also renders the first frame, the frame one second in, the middle and the
 // last frame, such as IntroShort-start.png, IntroShort-1s.png, IntroShort-middle.png and
 // IntroShort-end.png. For each language's menu case Short it renders the first frame, and the middle
-// and last frame of each of its eight parts, such as MenuShort-start.png,
-// MenuShort-1-hook-middle.png and MenuZhTWShort-4-dishes-end.png.
+// and last frame of each of its eight parts at that language's own times, such as
+// MenuShort-start.png, MenuShort-1-hook-middle.png and MenuZhTWShort-4-dishes-end.png.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getCompositions, openBrowser, renderStill } from '@remotion/renderer';
-import { menuPartTimings } from '../src/menu-short/timing.ts';
+import { getMenuPartTimings } from '../src/menu-short/timing.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const bundle = join(root, 'out', 'bundle');
@@ -58,7 +58,7 @@ try {
       composition,
       frames: Object.fromEntries([
         ['start', 0],
-        ...menuPartTimings.flatMap(({ id, from, to }, index) => [
+        ...getMenuPartTimings(composition.props.language).flatMap(({ id, from, to }, index) => [
           [`${index + 1}-${id}-middle`, Math.floor((from + to - 1) / 2)],
           [`${index + 1}-${id}-end`, to - 1],
         ]),
