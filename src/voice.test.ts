@@ -2,13 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readVoiceClips, readVoiceManifests } from '../voice-manifest.config';
 import { getFingerprint } from './fingerprint';
-import { FPS, getNarration, inLanguage, LANGUAGES, storyboard } from './storyboard';
+import { FPS, getClipSentences, getNarration, inLanguage, LANGUAGES, storyboard } from './storyboard';
 import type { Language, Scene } from './storyboard';
 import { countChineseWords, countWords, getSentenceTimings } from './timing';
 
 const manifests = readVoiceManifests();
-
-const sentenceIds = storyboard.flatMap(({ narration }) => narration.map(({ id }) => id));
 
 const speakingRates: Record<Language, { count: (text: string) => number; min: number; max: number }> = {
   'en': { count: countWords, min: 140, max: 170 },
@@ -29,8 +27,10 @@ const readWavSeconds = (path: string): number => {
 describe.each(LANGUAGES)('%s voice clips', (language) => {
   const folder = `public/voice/${language}`;
   const manifest = manifests[language];
+  const sentences = getClipSentences(language);
+  const sentenceIds = sentences.map(({ id }) => id);
 
-  it('exist for exactly the sentences of the storyboard', () => {
+  it('exist for exactly the sentences of the language', () => {
     expect(Object.keys(manifest).sort()).toEqual([...sentenceIds].sort());
     const clips = readdirSync(folder).filter(file => file.endsWith('.wav'));
     expect(clips.sort()).toEqual(sentenceIds.map(id => `${id}.wav`).sort());
@@ -43,7 +43,7 @@ describe.each(LANGUAGES)('%s voice clips', (language) => {
 
   it('were generated from the current sentences', () => {
     const clips = readVoiceClips(language);
-    for (const { id, text } of storyboard.flatMap(scene => getNarration(scene, language))) {
+    for (const { id, text } of sentences) {
       expect(
         clips[id]?.fingerprint,
         `The ${language} sentence "${id}" has changed since its clip was made. Run \`npm run voice -- ${language}\`.`,

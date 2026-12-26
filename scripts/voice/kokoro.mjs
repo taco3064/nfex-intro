@@ -19,13 +19,13 @@ export const load = async () => {
   };
 };
 
-/** One factor for all clips prevents clipping and keeps their loudness relative to each other. */
-export const level = (clips) => {
-  const peak = clips.reduce(
-    (highest, { audio }) => audio.reduce((max, sample) => Math.max(max, Math.abs(sample)), highest),
-    0,
-  );
+/**
+ * Turns down only the clips that are too loud, each on its own, so a clip comes out the same
+ * whichever others are generated with it.
+ */
+export const level = clips => clips.map((clip) => {
+  const peak = clip.audio.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
   return peak > MAX_PEAK
-    ? clips.map(clip => ({ ...clip, audio: clip.audio.map(sample => sample * (MAX_PEAK / peak)) }))
-    : clips;
-};
+    ? { ...clip, audio: clip.audio.map(sample => sample * (MAX_PEAK / peak)) }
+    : clip;
+});

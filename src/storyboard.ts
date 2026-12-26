@@ -36,7 +36,10 @@ export type SpokenSentence = {
 };
 
 export type Sentence = SpokenSentence & {
-  /** Every sentence of the film has one; only scenes made up for a test may leave it out. */
+  /**
+   * Every sentence of the storyboard's scenes has one; only scenes made up for a test may leave
+   * it out. A sentence of the menu case Short without one has no clip in that language.
+   */
   readonly zhTW?: Translation;
 };
 
@@ -395,10 +398,12 @@ export const MENU_PARTS = ['hook', 'chat', 'theme', 'dishes', 'review', 'guest',
 
 export type MenuPart = typeof MENU_PARTS[number];
 
-/** The menu case Short: how a restaurant's menu picture becomes its ordering page. It has no narration. */
+/** The menu case Short: how a restaurant's menu picture becomes its ordering page. */
 export type MenuShort = {
   /** Each part's length in frames, the same in both languages. The music bed is made for their sum. */
   readonly frames: Readonly<Record<MenuPart, number>>;
+  /** Each part's sentence. They have voice clips, but the film does not play them yet. */
+  readonly narration: Readonly<Record<MenuPart, Sentence>>;
   /**
    * The words the film draws, by name. The website address and the color codes are the same in
    * every language, so they stay in the film's components.
@@ -408,6 +413,16 @@ export type MenuShort = {
 
 export const menuShort = {
   frames: { hook: 85, chat: 90, theme: 125, dishes: 110, review: 95, guest: 196, case: 130, end: 69 },
+  narration: {
+    hook: { id: 'menu-hook', text: 'One menu picture becomes an ordering page.' },
+    chat: { id: 'menu-chat', text: 'Send the picture to Claude.' },
+    theme: { id: 'menu-theme', text: 'It reads the colors, the font and the corners.' },
+    dishes: { id: 'menu-dishes', text: 'Then it sorts every dish into a category.' },
+    review: { id: 'menu-review', text: 'A manager checks the draft before it goes live.' },
+    guest: { id: 'menu-guest', text: 'Guests open a link, pick their dishes and send the order.' },
+    case: { id: 'menu-case', text: 'Nibfin built the whole system in 25 hours, starting from an empty repo.' },
+    end: { id: 'menu-end', text: 'Built with Nibfin.' },
+  },
   texts: {
     // Part 1: the menu picture becomes the ordering page. Only the English page was translated, so only the English label says so.
     hook: {
@@ -571,3 +586,19 @@ export const menuShort = {
     },
   },
 } as const satisfies MenuShort;
+
+/** The menu case Short's sentences in one language, in the order of its parts. Untranslated ones are left out. */
+export const getMenuNarration = (language: Language): SpokenSentence[] =>
+  MENU_PARTS.flatMap((part) => {
+    const { id, text, zhTW }: Sentence = menuShort.narration[part];
+    if (language === 'en') {
+      return [{ id, text }];
+    }
+    return zhTW ? [{ id, text: zhTW.text }] : [];
+  });
+
+/** Every sentence that needs a voice clip in one language: the long film's, then the menu case Short's. */
+export const getClipSentences = (language: Language): SpokenSentence[] => [
+  ...storyboard.flatMap(scene => getNarration(scene, language)),
+  ...getMenuNarration(language),
+];
