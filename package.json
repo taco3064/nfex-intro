@@ -25,7 +25,7 @@
     "render:mix:zh-TW-short": "remotion render IntroZhTWShort out/mix-zh-TW-short.mp4 --codec=h264",
     "render:loudness:zh-TW-short": "remotion ffmpeg -y -i out/mix-zh-TW-short.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 320k -shortest -movflags +faststart out/short-zh-TW.mp4",
     "render:mix:menu-short": "remotion render MenuShort out/mix-menu-short.mp4 --codec=h264",
-    "render:loudness:menu-short": "remotion ffmpeg -y -i out/mix-menu-short.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 320k -shortest -movflags +faststart out/menu-short.mp4",
+    "render:loudness:menu-short": "remotion ffmpeg -y -i out/mix-menu-short.mp4 -c:v copy -af loudnorm=I=-13:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 320k -shortest -movflags +faststart out/menu-short.mp4",
     "render:mix:zh-TW-menu-short": "remotion render MenuZhTWShort out/mix-zh-TW-menu-short.mp4 --codec=h264",
     "render:loudness:zh-TW-menu-short": "remotion ffmpeg -y -i out/mix-zh-TW-menu-short.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 320k -shortest -movflags +faststart out/menu-short-zh-TW.mp4",
     "stills": "node scripts/stills.mjs",
