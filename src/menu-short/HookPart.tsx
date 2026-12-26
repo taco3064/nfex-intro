@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import { interpolate, useCurrentFrame } from 'remotion';
 import { easings } from '../theme';
 import { Heading, Note } from './Heading';
+import { HOOK_PHONE } from './hook-timing';
 import { MenuPicture } from './MenuPicture';
 import { go } from './motion';
 import { Order } from './Order';
@@ -26,7 +27,7 @@ export const HookPart: FC<MenuPartProps> = ({ language, texts }) => {
   const frame = useCurrentFrame();
   const away = go(frame, 12, 20, easings.move);
   const drift = go(frame, 0, DRIFT_FRAMES, easings.move);
-  const phone = go(frame, 16, 20);
+  const phone = go(frame, HOOK_PHONE.start, HOOK_PHONE.duration);
   return (
     <>
       <MenuPicture
