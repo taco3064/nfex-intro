@@ -28,7 +28,7 @@ Nobody edited this film on a timeline. It went through the same loop [Nibfin](ht
 | Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
 | Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, Nibfin starts the `deploy` workflow: it renders all four films, checks format and loudness, and only then publishes them to GitHub Pages |
+| Verify | After each merge, Nibfin starts the `deploy` workflow: it runs `npm run render`, which makes eight films, checks format and loudness, and only then publishes to GitHub Pages. The two menu case Shorts are not checked or published there yet |
 
 ## What this experiment shows
 
@@ -67,6 +67,19 @@ English is the only source of the copy. Each Chinese line records which English 
 
 The film has an English and a Traditional Chinese version with the same scenes. English is the only source of the copy: when an English line changes, the Chinese translation and voice follow.
 
+### The films
+
+`npm run render` makes eight films, four in each language:
+
+| Film | English | Traditional Chinese |
+| --- | --- | --- |
+| Introduction, landscape | `out/intro.mp4` | `out/intro-zh-TW.mp4` |
+| Introduction, vertical | `out/intro-vertical.mp4` | `out/intro-zh-TW-vertical.mp4` |
+| Short: one Issue from start to merge | `out/short.mp4` | `out/short-zh-TW.mp4` |
+| Menu case Short: a menu picture becomes an ordering page | `out/menu-short.mp4` | `out/menu-short-zh-TW.mp4` |
+
+The menu case Short is 30 seconds long and has music but no narration. It shows a pre-order system that Nibfin built for a restaurant. The shop, the menu and the booking in it are fictional, the chat is recreated, and the English ordering page was translated for the film.
+
 ## Scripts
 
 Run `npm ci` first. Node 22.18 or newer is required.
@@ -75,13 +88,13 @@ Run `npm ci` first. Node 22.18 or newer is required.
 | --- | --- |
 | `npm run lint` | Checks the code with ESLint |
 | `npm run typecheck` | Checks the types |
-| `npm test` | Checks the length, timing and translations of both versions, that each vertical composition is as long as its landscape twin, and the sound levels |
-| `npm run render` | Renders four films, English and Chinese in landscape and vertical, to `out/intro.mp4`, `out/intro-zh-TW.mp4`, `out/intro-vertical.mp4` and `out/intro-zh-TW-vertical.mp4`, and sets their final loudness |
-| `npm run stills` | Renders the start, middle and end of each scene in both languages and both orientations to `out/stills/`, such as `Scene1-start.png`, `Scene1ZhTW-start.png`, `Scene1Vertical-start.png` and `Scene1ZhTWVertical-start.png` |
+| `npm test` | Checks the length, timing and translations of both versions, that each vertical composition is as long as its landscape twin, the length and translations of the Shorts, that each menu case Short is 30 seconds long, that every music bed fits its film, and the sound levels |
+| `npm run render` | Renders eight films, listed under [The films](#the-films), to `out/` and sets their final loudness |
+| `npm run stills` | Renders the start, middle and end of each scene in both languages and both orientations to `out/stills/`, such as `Scene1-start.png`, `Scene1ZhTW-start.png`, `Scene1Vertical-start.png` and `Scene1ZhTWVertical-start.png`. For each menu case Short it renders the first frame, and the middle and end of each of its eight parts, such as `MenuShort-start.png` and `MenuZhTWShort-4-dishes-end.png`; the other Shorts get four frames each |
 | `npm run voice` | Generates the narration clips of both languages, with their lengths, in `public/voice/<language>/` |
-| `npm run music` | Synthesizes one music bed per language, `bed-en.wav` and `bed-zh-TW.wav`, and the two logo sounds in `public/music/` |
+| `npm run music` | Synthesizes the music beds and the two logo sounds in `public/music/`: per language one for the introduction, such as `bed-en.wav`, and one for its Short, such as `bed-short-en.wav`, and `bed-menu-short.wav` for both menu case Shorts |
 
-`src/storyboard.ts` holds each scene's length per language, and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
+`src/storyboard.ts` holds each scene's length per language, the length of the Shorts, and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
 
 The narration clips are committed, and rendering only plays them. After changing a sentence, generate the clips of its language again and commit the result:
 
@@ -99,7 +112,7 @@ npm run voice -- zh-TW
 
 Both models run on the CPU. They are downloaded on first use and cached in `node_modules/`. English takes a few minutes. Chinese takes about 15 to 60 minutes and 2 GB of memory. If the Chinese voice misreads a sentence, change that sentence's seed in `scripts/voice/breezyvoice.mjs` and generate the language again.
 
-The music files are committed as well. Each film has its own music bed, exactly as long as the film. Run `npm run music` again after changing the length of either film or `scripts/music.mjs`, then commit the result. `npm test` fails while a bed does not match its film's length. The volumes of the narration, the music and the logo sounds are in `src/mix.ts`.
+The music files are committed as well. Each music bed is exactly as long as its film. The landscape and vertical introductions of a language share one, its Short has its own, and the two menu case Shorts share one. Run `npm run music` again after changing the length of any film or `scripts/music.mjs`, then commit the result. `npm test` fails while a bed does not match its film's length. The volumes of the narration, the music and the logo sounds are in `src/mix.ts`; those of the menu case Short, which has no narration, are in `src/menu-short/Soundtrack.tsx`.
 
 `npm run render` has two steps for each film:
 
@@ -109,8 +122,12 @@ The music files are committed as well. Each film has its own music bed, exactly 
 | Traditional Chinese | `IntroZhTW` | `render:mix:zh-TW` writes `out/mix-zh-TW.mp4` | `render:loudness:zh-TW` | `out/intro-zh-TW.mp4` |
 | English, vertical | `IntroVertical` | `render:mix:vertical` writes `out/mix-vertical.mp4` | `render:loudness:vertical` | `out/intro-vertical.mp4` |
 | Traditional Chinese, vertical | `IntroZhTWVertical` | `render:mix:zh-TW-vertical` writes `out/mix-zh-TW-vertical.mp4` | `render:loudness:zh-TW-vertical` | `out/intro-zh-TW-vertical.mp4` |
+| English Short | `IntroShort` | `render:mix:short` writes `out/mix-short.mp4` | `render:loudness:short` | `out/short.mp4` |
+| Traditional Chinese Short | `IntroZhTWShort` | `render:mix:zh-TW-short` writes `out/mix-zh-TW-short.mp4` | `render:loudness:zh-TW-short` | `out/short-zh-TW.mp4` |
+| English menu case Short | `MenuShort` | `render:mix:menu-short` writes `out/mix-menu-short.mp4` | `render:loudness:menu-short` | `out/menu-short.mp4` |
+| Traditional Chinese menu case Short | `MenuZhTWShort` | `render:mix:zh-TW-menu-short` writes `out/mix-zh-TW-menu-short.mp4` | `render:loudness:zh-TW-menu-short` | `out/menu-short-zh-TW.mp4` |
 
-The loudness steps aim at different values per language, because the one-pass filter ends up about 1 LU below its target for the English film and almost on it for the Chinese one. With -13 for English and -14 for Chinese, all films come out close to -14 LUFS. A vertical film has the same sound as the landscape film of its language, so it uses the same target.
+The loudness steps aim at different values, because the one-pass filter ends up at a different distance from its target for each film. For the introduction that is about 1 LU below it in English and almost on it in Chinese. With -13 for the English introduction, -14 for the Chinese one, -14 and -15 for the English and Chinese Shorts, and -14 for both menu case Shorts, all films come out close to -14 LUFS. A vertical film has the same sound as the landscape film of its language, so it uses the same target.
 
 Studio previews and the `out/mix` files are not at the final loudness. Renderer options go to the `render:mix` scripts, not to `render`. For example, if the browser crashes during a render, lower the concurrency:
 
