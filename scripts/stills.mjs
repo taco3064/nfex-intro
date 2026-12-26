@@ -5,14 +5,20 @@
 // Scene1Vertical-1s.png and Scene1ZhTWVertical-1s.png. For each
 // language's short it also renders the first frame, the frame one second in, the middle and the
 // last frame, such as IntroShort-start.png, IntroShort-1s.png, IntroShort-middle.png and
-// IntroShort-end.png.
+// IntroShort-end.png. For each language's menu case Short it renders the first frame, and the middle
+// and last frame of each of its eight parts, such as MenuShort-start.png,
+// MenuShort-1-hook-middle.png and MenuZhTWShort-4-dishes-end.png.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getCompositions, openBrowser, renderStill } from '@remotion/renderer';
+import { menuPartTimings } from '../src/menu-short/timing.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const bundle = join(root, 'out', 'bundle');
+
+/** How many stills render at the same time. Each opens its own page, and the menu case Short's pages hold video. */
+const GROUP_SIZE = 4;
 
 // The CLI bundles because it applies remotion.config.ts; the bundler API would not.
 execFileSync('npx', ['remotion', 'bundle', '--out-dir', bundle], { cwd: root, stdio: 'inherit' });
@@ -24,9 +30,13 @@ try {
   if (scenes.length === 0) {
     throw new Error('The bundle has no Scene compositions.');
   }
-  const shorts = compositions.filter(({ id }) => id.endsWith('Short'));
+  const shorts = compositions.filter(({ id }) => /^Intro.*Short$/.test(id));
   if (shorts.length === 0) {
-    throw new Error('The bundle has no Short compositions.');
+    throw new Error('The bundle has no Intro Short compositions.');
+  }
+  const menuShorts = compositions.filter(({ id }) => /^Menu.*Short$/.test(id));
+  if (menuShorts.length === 0) {
+    throw new Error('The bundle has no Menu Short compositions.');
   }
 
   // The vertical scene 1 compositions in both languages, which open on the short's result frame.
@@ -44,20 +54,33 @@ try {
       const last = composition.durationInFrames - 1;
       return { composition, frames: { 'start': 0, '1s': composition.fps, 'middle': Math.floor(last / 2), 'end': last } };
     }),
+    ...menuShorts.map(composition => ({
+      composition,
+      frames: Object.fromEntries([
+        ['start', 0],
+        ...menuPartTimings.flatMap(({ id, from, to }, index) => [
+          [`${index + 1}-${id}-middle`, Math.floor((from + to - 1) / 2)],
+          [`${index + 1}-${id}-end`, to - 1],
+        ]),
+      ]),
+    })),
   ];
 
   for (const { composition, frames } of stills) {
-    await Promise.all(Object.entries(frames).map(async ([position, frame]) => {
-      const name = `${composition.id}-${position}.png`;
-      await renderStill({
-        composition,
-        frame,
-        output: join(root, 'out', 'stills', name),
-        puppeteerInstance: browser,
-        serveUrl: bundle,
-      });
-      console.log(`out/stills/${name} (frame ${frame})`);
-    }));
+    const entries = Object.entries(frames);
+    for (let index = 0; index < entries.length; index += GROUP_SIZE) {
+      await Promise.all(entries.slice(index, index + GROUP_SIZE).map(async ([position, frame]) => {
+        const name = `${composition.id}-${position}.png`;
+        await renderStill({
+          composition,
+          frame,
+          output: join(root, 'out', 'stills', name),
+          puppeteerInstance: browser,
+          serveUrl: bundle,
+        });
+        console.log(`out/stills/${name} (frame ${frame})`);
+      }));
+    }
   }
 }
 finally {
