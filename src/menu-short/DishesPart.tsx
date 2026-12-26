@@ -99,6 +99,8 @@ export const DishesPart: FC<MenuPartProps> = ({ language, texts }) => {
               background: stageColors.card,
               border: `4px solid ${color}`,
               fontSize: 34,
+              // As high as the badge. The Chinese font's own line is taller and would push the last row out of the safe area.
+              lineHeight: '46px',
               fontWeight: 700,
               color: menuColors.text,
               // It comes in with the category's first dish.
@@ -110,7 +112,6 @@ export const DishesPart: FC<MenuPartProps> = ({ language, texts }) => {
               style={{
                 minWidth: 46,
                 height: 46,
-                lineHeight: '46px',
                 textAlign: 'center',
                 borderRadius: 23,
                 background: color,
