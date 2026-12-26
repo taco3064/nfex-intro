@@ -8,22 +8,21 @@ import { MenuPicture } from './MenuPicture';
 import { go, rise } from './motion';
 import { menuColors, shadows, stageColors } from './palette';
 import type { MenuPartProps } from './props';
+import { getThemeStarts, SWATCH_NAME_DELAY, SWATCH_NAME_FRAMES, TAG_FRAMES } from './theme-timing';
 
 type Swatch = {
   readonly name: MenuTextName;
   readonly color: string;
-  /** The frame it is picked. */
-  readonly start: number;
   /** Where the color is in the menu picture, in the picture's own pixels. */
   readonly x: number;
   readonly y: number;
 };
 
 const swatches: readonly Swatch[] = [
-  { name: 'swatchMain', color: menuColors.main, start: 26, x: 460, y: 480 },
-  { name: 'swatchText', color: menuColors.text, start: 42, x: 682, y: 196 },
-  { name: 'swatchPage', color: menuColors.page, start: 58, x: 1040, y: 385 },
-  { name: 'swatchAccent', color: menuColors.accent, start: 74, x: 1075, y: 100 },
+  { name: 'swatchMain', color: menuColors.main, x: 460, y: 480 },
+  { name: 'swatchText', color: menuColors.text, x: 682, y: 196 },
+  { name: 'swatchPage', color: menuColors.page, x: 1040, y: 385 },
+  { name: 'swatchAccent', color: menuColors.accent, x: 1075, y: 100 },
 ];
 
 const PICTURE_TOP = 530;
@@ -33,8 +32,15 @@ const PICTURE_SCALE = column.width / 1190;
 const RING_SIZE = 96;
 const LABEL_WIDTH = 220;
 
+type PickedSwatchProps = Swatch & {
+  /** The frame it is picked. */
+  readonly start: number;
+  readonly index: number;
+  readonly label: string;
+};
+
 /** A color is marked on the menu, then flies down to its place in the row, where its name comes in. */
-const PickedSwatch: FC<Swatch & { readonly index: number; readonly label: string }> = ({ color, start, x, y, index, label }) => {
+const PickedSwatch: FC<PickedSwatchProps> = ({ color, start, x, y, index, label }) => {
   const frame = useCurrentFrame();
   const pop = go(frame, start, 9);
   const fly = go(frame, start + 8, 18, easings.move);
@@ -81,7 +87,7 @@ const PickedSwatch: FC<Swatch & { readonly index: number; readonly label: string
           width: LABEL_WIDTH,
           textAlign: 'center',
           color: menuColors.text,
-          ...rise(go(frame, start + 20, 10), 20),
+          ...rise(go(frame, start + SWATCH_NAME_DELAY, SWATCH_NAME_FRAMES), 20),
         }}
       >
         <div style={{ fontSize: 34, fontWeight: 700 }}>{label}</div>
@@ -94,6 +100,7 @@ const PickedSwatch: FC<Swatch & { readonly index: number; readonly label: string
 /** Part 3. Claude picks four colors from the menu, then the font and the corners. */
 export const ThemePart: FC<MenuPartProps> = ({ language, texts }) => {
   const frame = useCurrentFrame();
+  const starts = getThemeStarts(language);
   return (
     <>
       <Heading language={language} text={texts.theme} />
@@ -113,10 +120,10 @@ export const ThemePart: FC<MenuPartProps> = ({ language, texts }) => {
         <MenuPicture language={language} style={{ position: 'absolute', width: 2520 * PICTURE_SCALE, left: 0, top: 0 }} />
       </div>
       {swatches.map((swatch, index) => (
-        <PickedSwatch key={swatch.name} {...swatch} index={index} label={texts[swatch.name]} />
+        <PickedSwatch key={swatch.name} {...swatch} start={starts.swatches[index]} index={index} label={texts[swatch.name]} />
       ))}
       <div style={{ position: 'absolute', left: column.left, top: 1262, display: 'flex', gap: 20 }}>
-        {[texts.font, texts.corners].map((text, index) => (
+        {[{ text: texts.font, start: starts.font }, { text: texts.corners, start: starts.corners }].map(({ text, start }) => (
           <div
             key={text}
             style={{
@@ -126,7 +133,7 @@ export const ThemePart: FC<MenuPartProps> = ({ language, texts }) => {
               color: menuColors.page,
               fontSize: 36,
               fontWeight: 700,
-              ...rise(go(frame, 98 + index * 8), 30),
+              ...rise(go(frame, start, TAG_FRAMES), 30),
             }}
           >
             {text}
