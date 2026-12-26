@@ -33,14 +33,22 @@ const SEEDS = {
   'scene6-2': 2,
   'scene7-1': 4,
   'scene7-2': 2,
+  'menu-chat': 8,
+  'menu-dishes': 6,
+  'menu-review': 2,
+  'menu-end': 6,
 };
 const DEFAULT_SEED = 1;
 
-/** How names are written for the model only, because it reads these spellings more clearly. */
+/**
+ * How some names and numbers are written for the model only, because it reads these spellings more
+ * clearly. The number is written in Chinese, without the spaces around it, so it is read in Chinese.
+ */
 const RESPELLINGS = [
   [/\bNibfin\b/g, 'Nib fin'],
   [/\bIssue\b/g, 'issue'],
   [/\bClaude\b/g, 'klaud'],
+  [/ ?\b25\b ?/g, '二十五'],
 ];
 
 /** The clips' average level, the same as that of the English clips (-22 dB below full scale). */

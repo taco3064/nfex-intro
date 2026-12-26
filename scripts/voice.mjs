@@ -10,7 +10,7 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promise
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getFingerprint } from '../src/fingerprint.ts';
-import { getClipSentences, getMenuNarration, getNarration, MENU_PARTS, storyboard } from '../src/storyboard.ts';
+import { getClipSentences, getMenuNarration, getNarration, storyboard } from '../src/storyboard.ts';
 import { countChineseWords, countWords } from '../src/timing.ts';
 import { chooseSentences, getWavSeconds, parseVoiceArguments } from '../src/voice-clips.ts';
 import { parseVoiceClips } from '../voice-manifest.config.ts';
@@ -46,10 +46,7 @@ const reportRates = (language, manifest) => {
     reportRate(id, narration);
   }
   reportRate('Film', scenes.flatMap(({ narration }) => narration));
-  const menuNarration = getMenuNarration(language);
-  if (menuNarration.length === MENU_PARTS.length) {
-    reportRate('Menu case Short', menuNarration);
-  }
+  reportRate('Menu case Short', getMenuNarration(language));
 };
 
 const generate = async (language, named) => {
