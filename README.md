@@ -15,9 +15,9 @@
 
 A 75-second introduction to [Nibfin](https://nibfin.com/), made as code with [Remotion](https://www.remotion.dev/) and developed by Nibfin itself.
 
-**[Watch the film](https://taco3064.github.io/nfex-intro/)** (with narration and music) · Landscape: [English](https://taco3064.github.io/nfex-intro/?lang=en&format=landscape) · [中文](https://taco3064.github.io/nfex-intro/?lang=zh-TW&format=landscape) · Vertical: [English](https://taco3064.github.io/nfex-intro/?lang=en&format=vertical) · [中文](https://taco3064.github.io/nfex-intro/?lang=zh-TW&format=vertical)
+**[Watch the film](https://taco3064.github.io/nfex-intro/)** (with narration and music) · Landscape: [English](https://taco3064.github.io/nfex-intro/?lang=en&format=landscape) · [中文](https://taco3064.github.io/nfex-intro/?lang=zh-TW&format=landscape) · Vertical: [English](https://taco3064.github.io/nfex-intro/?lang=en&format=vertical) · [中文](https://taco3064.github.io/nfex-intro/?lang=zh-TW&format=vertical) · Menu case Short: [English](https://taco3064.github.io/nfex-intro/?lang=en&format=menu) · [中文](https://taco3064.github.io/nfex-intro/?lang=zh-TW&format=menu)
 
-Download the MP4s: [English landscape](https://taco3064.github.io/nfex-intro/intro.mp4) · [English vertical](https://taco3064.github.io/nfex-intro/intro-vertical.mp4) · [中文 橫式](https://taco3064.github.io/nfex-intro/intro-zh-TW.mp4) · [中文 直式](https://taco3064.github.io/nfex-intro/intro-zh-TW-vertical.mp4)
+Download the MP4s: [English landscape](https://taco3064.github.io/nfex-intro/intro.mp4) · [English vertical](https://taco3064.github.io/nfex-intro/intro-vertical.mp4) · [中文 橫式](https://taco3064.github.io/nfex-intro/intro-zh-TW.mp4) · [中文 直式](https://taco3064.github.io/nfex-intro/intro-zh-TW-vertical.mp4) · [English menu case Short](https://taco3064.github.io/nfex-intro/menu-short.mp4) · [中文 菜單案例](https://taco3064.github.io/nfex-intro/menu-short-zh-TW.mp4)
 
 ## How Nibfin built this
 
@@ -28,7 +28,7 @@ Nobody edited this film on a timeline. It went through the same loop [Nibfin](ht
 | Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
 | Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, Nibfin starts the `deploy` workflow: it runs `npm run render`, which makes eight films, checks format and loudness, and only then publishes to GitHub Pages. The two menu case Shorts are not checked or published there yet |
+| Verify | After each merge, Nibfin starts the `deploy` workflow: it runs `npm run render`, which makes eight films, checks format and loudness, and only then publishes to GitHub Pages. |
 
 ## What this experiment shows
 
