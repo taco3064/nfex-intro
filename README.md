@@ -78,7 +78,7 @@ The film has an English and a Traditional Chinese version with the same scenes. 
 | Short: one Issue from start to merge | `out/short.mp4` | `out/short-zh-TW.mp4` |
 | Menu case Short: a menu picture becomes an ordering page | `out/menu-short.mp4` | `out/menu-short-zh-TW.mp4` |
 
-The menu case Short is 30 seconds long and has music but no narration. Its English sentences and their voice clips exist, but the film does not play them yet. It shows a pre-order system that Nibfin built for a restaurant. The shop, the menu and the booking in it are fictional, the chat is recreated, and the English ordering page was translated for the film.
+The menu case Short is 30 seconds long and has music but no narration. Its narration sentences and their voice clips exist in both languages, but the film does not play them yet. It shows a pre-order system that Nibfin built for a restaurant. The shop, the menu and the booking in it are fictional, the chat is recreated, and the English ordering page was translated for the film.
 
 ## Scripts
 
@@ -94,7 +94,7 @@ Run `npm ci` first. Node 22.18 or newer is required.
 | `npm run voice` | Generates the narration clips that are missing or out of date, in both languages, with their lengths, in `public/voice/<language>/`. Naming a language, and then sentences of it, generates those sentences again: `npm run voice -- en scene1-1` |
 | `npm run music` | Synthesizes the music beds and the two logo sounds in `public/music/`: per language one for the introduction, such as `bed-en.wav`, and one for its Short, such as `bed-short-en.wav`, and `bed-menu-short.wav` for both menu case Shorts |
 
-`src/storyboard.ts` holds each scene's length per language, the length of the Shorts, and every narration sentence and on-screen text in English with its Traditional Chinese translation. Only the narration sentences of the menu case Short have no translation yet. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
+`src/storyboard.ts` holds each scene's length per language, the length of the Shorts, and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
 
 The narration clips are committed, and rendering only plays them. After changing a sentence, run the command for its language and commit the result:
 

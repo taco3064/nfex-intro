@@ -36,10 +36,7 @@ export type SpokenSentence = {
 };
 
 export type Sentence = SpokenSentence & {
-  /**
-   * Every sentence of the storyboard's scenes has one; only scenes made up for a test may leave
-   * it out. A sentence of the menu case Short without one has no clip in that language.
-   */
+  /** Every sentence of the films has one; only scenes made up for a test may leave it out. */
   readonly zhTW?: Translation;
 };
 
@@ -325,17 +322,20 @@ export const getScene = <Id extends SceneId>(id: Id): SceneWithId<Id> => {
   return scene;
 };
 
+/** One sentence in one language. A missing translation is an error. */
+const getSpokenSentence = ({ id, text, zhTW }: Sentence, language: Language): SpokenSentence => {
+  if (language === 'en') {
+    return { id, text };
+  }
+  if (!zhTW) {
+    throw new Error(`The sentence "${id}" has no ${language} translation.`);
+  }
+  return { id, text: zhTW.text };
+};
+
 /** A scene's sentences in one language. */
 export const getNarration = (scene: Scene, language: Language): SpokenSentence[] =>
-  scene.narration.map(({ id, text, zhTW }) => {
-    if (language === 'en') {
-      return { id, text };
-    }
-    if (!zhTW) {
-      throw new Error(`The sentence "${id}" has no ${language} translation.`);
-    }
-    return { id, text: zhTW.text };
-  });
+  scene.narration.map(sentence => getSpokenSentence(sentence, language));
 
 /** A scene in one language: its length, sentences and on-screen texts. */
 export const inLanguage = <Source extends Scene>(
@@ -414,14 +414,46 @@ export type MenuShort = {
 export const menuShort = {
   frames: { hook: 85, chat: 90, theme: 125, dishes: 110, review: 95, guest: 196, case: 130, end: 69 },
   narration: {
-    hook: { id: 'menu-hook', text: 'One menu picture becomes an ordering page.' },
-    chat: { id: 'menu-chat', text: 'Send the picture to Claude.' },
-    theme: { id: 'menu-theme', text: 'It reads the colors, the font and the corners.' },
-    dishes: { id: 'menu-dishes', text: 'Then it sorts every dish into a category.' },
-    review: { id: 'menu-review', text: 'A manager checks the draft before it goes live.' },
-    guest: { id: 'menu-guest', text: 'Guests open a link, pick their dishes and send the order.' },
-    case: { id: 'menu-case', text: 'Nibfin built the whole system in 25 hours, starting from an empty repo.' },
-    end: { id: 'menu-end', text: 'Built with Nibfin.' },
+    hook: {
+      id: 'menu-hook',
+      text: 'One menu picture becomes an ordering page.',
+      zhTW: { text: '一張菜單，變成點餐網頁。', sourceFingerprint: '7d3eadb6d6d8' },
+    },
+    chat: {
+      id: 'menu-chat',
+      text: 'Send the picture to Claude.',
+      zhTW: { text: '把菜單圖傳給 Claude。', sourceFingerprint: '1b869e26aa48' },
+    },
+    theme: {
+      id: 'menu-theme',
+      text: 'It reads the colors, the font and the corners.',
+      zhTW: { text: '它會讀出顏色、字體和圓角。', sourceFingerprint: 'e2ba4d008d0c' },
+    },
+    dishes: {
+      id: 'menu-dishes',
+      text: 'Then it sorts every dish into a category.',
+      zhTW: { text: '再把每道菜分好類。', sourceFingerprint: 'ade027f73e47' },
+    },
+    review: {
+      id: 'menu-review',
+      text: 'A manager checks the draft before it goes live.',
+      zhTW: { text: '管理人員看過草稿，才會發布。', sourceFingerprint: '52cd011808b1' },
+    },
+    guest: {
+      id: 'menu-guest',
+      text: 'Guests open a link, pick their dishes and send the order.',
+      zhTW: { text: '客人打開連結，選好餐點就能送出。', sourceFingerprint: '4dc43099f90b' },
+    },
+    case: {
+      id: 'menu-case',
+      text: 'Nibfin built the whole system in 25 hours, starting from an empty repo.',
+      zhTW: { text: 'Nibfin 從空的 repo 開始，只花 25 小時就做好整套系統。', sourceFingerprint: '5c79090c6237' },
+    },
+    end: {
+      id: 'menu-end',
+      text: 'Built with Nibfin.',
+      zhTW: { text: '用 Nibfin 打造。', sourceFingerprint: '61a2cd4a7151' },
+    },
   },
   texts: {
     // Part 1: the menu picture becomes the ordering page. Only the English page was translated, so only the English label says so.
@@ -587,15 +619,9 @@ export const menuShort = {
   },
 } as const satisfies MenuShort;
 
-/** The menu case Short's sentences in one language, in the order of its parts. Untranslated ones are left out. */
+/** The menu case Short's sentences in one language, in the order of its parts. */
 export const getMenuNarration = (language: Language): SpokenSentence[] =>
-  MENU_PARTS.flatMap((part) => {
-    const { id, text, zhTW }: Sentence = menuShort.narration[part];
-    if (language === 'en') {
-      return [{ id, text }];
-    }
-    return zhTW ? [{ id, text: zhTW.text }] : [];
-  });
+  MENU_PARTS.map(part => getSpokenSentence(menuShort.narration[part], language));
 
 /** Every sentence that needs a voice clip in one language: the long film's, then the menu case Short's. */
 export const getClipSentences = (language: Language): SpokenSentence[] => [
