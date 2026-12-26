@@ -1,0 +1,67 @@
+import type { FC } from 'react';
+import { Img, useCurrentFrame } from 'remotion';
+import logo from '../../assets/logo.png';
+import { colors, fonts } from '../theme';
+import { column, COLUMN_CENTER } from './layout';
+import { go, rise } from './motion';
+import type { MenuPartProps } from './props';
+import { LOGO_START_FRAME } from './timing';
+
+const LOGO_SIZE = 300;
+
+/** The texts come in this early so both stand for 2 seconds before the film ends. */
+const TEXT_START_FRAME = 8;
+
+/** Part 8. The Nibfin logo and the website address. */
+export const EndPart: FC<MenuPartProps> = ({ texts }) => {
+  const frame = useCurrentFrame();
+  const appearance = go(frame, LOGO_START_FRAME, 18);
+  const text = rise(go(frame, TEXT_START_FRAME), 40);
+  return (
+    <>
+      <Img
+        src={logo}
+        style={{
+          position: 'absolute',
+          left: COLUMN_CENTER - LOGO_SIZE / 2,
+          top: 500,
+          width: LOGO_SIZE,
+          height: LOGO_SIZE,
+          opacity: Math.min(1, appearance * 2),
+          transform: `scale(${0.8 + 0.2 * appearance})`,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: column.left,
+          width: column.width,
+          top: 850,
+          textAlign: 'center',
+          fontFamily: fonts.heading,
+          fontSize: 84,
+          fontWeight: 700,
+          color: colors.text,
+          ...text,
+        }}
+      >
+        {texts.built}
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          left: column.left,
+          width: column.width,
+          top: 975,
+          textAlign: 'center',
+          fontSize: 72,
+          fontWeight: 700,
+          color: colors.accent,
+          ...text,
+        }}
+      >
+        nibfin.com
+      </div>
+    </>
+  );
+};

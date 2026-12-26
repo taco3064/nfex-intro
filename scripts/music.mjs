@@ -1,11 +1,12 @@
-// Synthesizes a music bed for each language's film and short, and the two logo sounds, into
-// public/music/. The files are committed; rendering only plays them. Each bed's length comes from
+// Synthesizes a music bed for each language's film and short, one that both languages' menu case
+// Shorts share, and the two logo sounds, into public/music/. The files are committed; rendering only plays them. Each bed's length comes from
 // the storyboard, so this must run again when the length of any film or short changes.
 import { Buffer } from 'node:buffer';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FPS, LANGUAGES } from '../src/storyboard.ts';
+import { MENU_SHORT_FRAMES } from '../src/menu-short/timing.ts';
 import { getShortFrames } from '../src/short/timing.ts';
 import { getTotalFrames } from '../src/timing.ts';
 
@@ -14,8 +15,13 @@ const FADE_OUT_SECONDS = 2;
 /** Short enough that the music is there from the start, long enough not to click. */
 const FADE_IN_SECONDS = 0.15;
 
-/** Chords change about this often; the exact length divides the film evenly. */
-const APPROXIMATE_CHORD_SECONDS = 6.25;
+/**
+ * How the narrated films' beds sound. Chords change about every `chordSeconds`; the exact length
+ * divides the film evenly. `pulseLevel` is how loud the pulse is against the pad.
+ */
+const NARRATED_STYLE = { chordSeconds: 6.25, pulseLevel: 0.32 };
+/** The menu case Short has no voice, so its music moves faster and its pulse carries more. */
+const MENU_STYLE = { chordSeconds: 4.2, pulseLevel: 0.6 };
 const CROSSFADE_SECONDS = 2.5;
 const BEATS_PER_CHORD = 8;
 
@@ -28,9 +34,8 @@ const CHORDS = [
 ];
 /** Which chord tone each beat of the pulse plays, one octave above the pad. */
 const PULSE_PATTERN = [1, 3, 2, 4, 1, 4, 2, 3];
-const PULSE_LEVEL = 0.32;
 
-/** Loudest sample of each file. The playback volumes are in src/mix.ts. */
+/** Loudest sample of each file. The playback volumes are in src/mix.ts and src/menu-short/Soundtrack.tsx. */
 const BED_PEAK = 0.5;
 const LOGO_PEAK = 0.5;
 
@@ -73,21 +78,21 @@ const addPadNote = (track, note, start, end) => {
 };
 
 /** One soft pluck of the pulse, a little to the left or right. */
-const addPulseNote = (track, note, start, pan) => {
+const addPulseNote = (track, note, start, pan, level) => {
   const speed = 2 * Math.PI * toHertz(note);
   addTone(track, start, start + 1.5, (time, channel) => {
     const age = time - start;
     const envelope = smooth(age / 0.015) * Math.exp(-age / 0.3) * smooth((1.5 - age) / 0.2);
     const side = channel === 0 ? 1 - pan : 1 + pan;
     const phase = speed * age;
-    return PULSE_LEVEL * side * envelope * (Math.sin(phase) + 0.15 * Math.sin(2 * phase));
+    return level * side * envelope * (Math.sin(phase) + 0.15 * Math.sin(2 * phase));
   });
 };
 
 /** Music exactly `seconds` long, for one film or short. */
-const createBed = (seconds) => {
+const createBed = (seconds, { chordSeconds: approximateChordSeconds, pulseLevel } = NARRATED_STYLE) => {
   const track = createTrack(Math.round(seconds * SAMPLE_RATE));
-  const chordCount = Math.max(1, Math.round(seconds / APPROXIMATE_CHORD_SECONDS));
+  const chordCount = Math.max(1, Math.round(seconds / approximateChordSeconds));
   const chordSeconds = seconds / chordCount;
   const beatSeconds = chordSeconds / BEATS_PER_CHORD;
 
@@ -97,7 +102,7 @@ const createBed = (seconds) => {
     const start = index * chordSeconds;
     chord.forEach(note => addPadNote(track, note, start, start + chordSeconds));
     PULSE_PATTERN.forEach((tone, beat) =>
-      addPulseNote(track, chord[tone] + 12, start + beat * beatSeconds, beat % 2 === 0 ? -0.25 : 0.25));
+      addPulseNote(track, chord[tone] + 12, start + beat * beatSeconds, beat % 2 === 0 ? -0.25 : 0.25, pulseLevel));
   }
 
   for (const samples of track) {
@@ -165,6 +170,7 @@ const files = {
     [`bed-${language}.wav`, encodeWav(createBed(getTotalFrames(language) / FPS), BED_PEAK)],
     [`bed-short-${language}.wav`, encodeWav(createBed(getShortFrames(language) / FPS), BED_PEAK)],
   ])),
+  'bed-menu-short.wav': encodeWav(createBed(MENU_SHORT_FRAMES / FPS, MENU_STYLE), BED_PEAK),
   'logo-intro.wav': encodeWav(createLogoSound(LOGO_INTRO_NOTES), LOGO_PEAK),
   'logo-outro.wav': encodeWav(createLogoSound(LOGO_OUTRO_NOTES), LOGO_PEAK),
 };

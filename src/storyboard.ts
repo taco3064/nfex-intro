@@ -389,3 +389,185 @@ export const getTagline = (language: Language): string => {
   }
   return short.tagline.zhTW.text;
 };
+
+/** The parts of the menu case Short, in the order it shows them. */
+export const MENU_PARTS = ['hook', 'chat', 'theme', 'dishes', 'review', 'guest', 'case', 'end'] as const;
+
+export type MenuPart = typeof MENU_PARTS[number];
+
+/** The menu case Short: how a restaurant's menu picture becomes its ordering page. It has no narration. */
+export type MenuShort = {
+  /** Each part's length in frames, the same in both languages. The music bed is made for their sum. */
+  readonly frames: Readonly<Record<MenuPart, number>>;
+  /**
+   * The words the film draws, by name. The website address and the color codes are the same in
+   * every language, so they stay in the film's components.
+   */
+  readonly texts: Readonly<Record<string, ScreenText>>;
+};
+
+export const menuShort = {
+  frames: { hook: 85, chat: 90, theme: 125, dishes: 110, review: 95, guest: 196, case: 130, end: 69 },
+  texts: {
+    // Part 1: the menu picture becomes the ordering page. Only the English page was translated, so only the English label says so.
+    hook: {
+      text: 'One menu picture.\nOne ordering page.',
+      zhTW: { text: '一張菜單，\n變成點餐網頁', sourceFingerprint: '194bc57e5495' },
+    },
+    demo: {
+      text: 'Fictional restaurant, page translated for this video',
+      zhTW: { text: '示範用虛構店家', sourceFingerprint: '845354646411' },
+    },
+    // Part 2: the menu picture goes to Claude. The label is also in part 5.
+    chat: {
+      text: 'Send the menu\nto Claude',
+      zhTW: { text: '把菜單圖\n傳給 Claude', sourceFingerprint: '07aa9c728cd4' },
+    },
+    mock: {
+      text: 'Chat recreated for this video',
+      zhTW: { text: '對話為示意畫面', sourceFingerprint: '4cbaa06aa057' },
+    },
+    ask: {
+      text: 'Here is our new menu. Please update the ordering page.',
+      zhTW: { text: '這是我們的新菜單，幫我更新點餐頁', sourceFingerprint: '498ce48bd845' },
+    },
+    connected: {
+      text: 'Restaurant MCP connected',
+      zhTW: { text: '餐廳的 MCP 已連接', sourceFingerprint: 'c4ff2ce7d1da' },
+    },
+    reading: {
+      text: 'Reading the menu',
+      zhTW: { text: '正在讀取菜單', sourceFingerprint: '07f2c1ac4adc' },
+    },
+    // Part 3: the colors, the font and the corners.
+    theme: {
+      text: 'It reads the design:\ncolors, font, corners',
+      zhTW: { text: '先看懂菜單設計：\n顏色、字體、圓角', sourceFingerprint: 'e5d77f082c29' },
+    },
+    swatchMain: {
+      text: 'Main',
+      zhTW: { text: '主色', sourceFingerprint: 'eb814be3ca3b' },
+    },
+    swatchText: {
+      text: 'Text',
+      zhTW: { text: '文字', sourceFingerprint: '71988c4d8e08' },
+    },
+    swatchPage: {
+      text: 'Page',
+      zhTW: { text: '背景', sourceFingerprint: '0a30a815d67d' },
+    },
+    swatchAccent: {
+      text: 'Accent',
+      zhTW: { text: '點綴', sourceFingerprint: 'a5c6fb18c9af' },
+    },
+    font: {
+      text: 'Font: sans serif',
+      zhTW: { text: '字體：黑體', sourceFingerprint: 'ea0764a0325e' },
+    },
+    corners: {
+      text: 'Corners: 14',
+      zhTW: { text: '圓角：14', sourceFingerprint: 'b83bd404abb6' },
+    },
+    // Part 4: every dish, sorted. The counter fills in {dishes} and {categories}; no dishes yet counts as several of both.
+    dishes: {
+      text: 'Then every dish, sorted',
+      zhTW: { text: '再讀出每道菜並分類', sourceFingerprint: 'c5a1191fbae0' },
+    },
+    counterOneDish: {
+      text: '{dishes} dish, {categories} category',
+      zhTW: { text: '{dishes} 道菜，{categories} 個分類', sourceFingerprint: '6c13e1248d43' },
+    },
+    counterOneCategory: {
+      text: '{dishes} dishes, {categories} category',
+      zhTW: { text: '{dishes} 道菜，{categories} 個分類', sourceFingerprint: 'ad856bb52076' },
+    },
+    counterSeveral: {
+      text: '{dishes} dishes, {categories} categories',
+      zhTW: { text: '{dishes} 道菜，{categories} 個分類', sourceFingerprint: '7e9ac562d160' },
+    },
+    categoryBrunch: {
+      text: 'Brunch Plates',
+      zhTW: { text: '暖陽早午餐盤', sourceFingerprint: 'e57f7d8ba5b4' },
+    },
+    categoryToast: {
+      text: 'Thick Toast',
+      zhTW: { text: '手工厚片吐司', sourceFingerprint: 'dc2abce37b45' },
+    },
+    categoryPasta: {
+      text: 'Risotto & Pasta',
+      zhTW: { text: '燉飯與義大利麵', sourceFingerprint: 'd888c4d23331' },
+    },
+    categorySalad: {
+      text: 'Salad & Soup',
+      zhTW: { text: '溫沙拉與湯', sourceFingerprint: '6bd083527511' },
+    },
+    categorySnacks: {
+      text: 'Snacks',
+      zhTW: { text: '小點拼盤', sourceFingerprint: 'cae5addaab3e' },
+    },
+    categoryKids: {
+      text: 'For Kids',
+      zhTW: { text: '小朋友餐', sourceFingerprint: 'c48c979d1601' },
+    },
+    categoryDesserts: {
+      text: 'Desserts',
+      zhTW: { text: '甜點', sourceFingerprint: 'd96eb901f9d9' },
+    },
+    // Part 5: a manager checks the draft.
+    review: {
+      text: 'A manager checks it\nbefore it goes live',
+      zhTW: { text: '管理人員看過，\n才會發布', sourceFingerprint: '20f2a7b12592' },
+    },
+    draft: {
+      text: 'The draft is ready: 23 dishes in 7 categories, with a theme that matches the menu. Publish after you check it.',
+      zhTW: { text: '草稿好了：23 道菜、7 個分類，主題也照菜單換好了。確認後再發布。', sourceFingerprint: '4afafb0d15e6' },
+    },
+    approve: {
+      text: 'Looks good. Publish both.',
+      zhTW: { text: '看過了，都發布', sourceFingerprint: '85da1f475a4b' },
+    },
+    published: {
+      text: 'Menu and theme published',
+      zhTW: { text: '菜單和主題已發布', sourceFingerprint: '9a08d133d2fd' },
+    },
+    // Part 6: a guest orders.
+    guest: {
+      text: 'Guests open a link\nand order',
+      zhTW: { text: '客人打開連結就能點餐', sourceFingerprint: '4dbb6465b229' },
+    },
+    // Part 7: the facts of the case.
+    made: {
+      text: 'The whole system\nwas built by Nibfin',
+      zhTW: { text: '整套系統，\n由 Nibfin 做出來', sourceFingerprint: '86b5bf3afe99' },
+    },
+    client: {
+      text: 'A pre-order system for a restaurant',
+      zhTW: { text: '幫一家餐廳做的預點餐系統', sourceFingerprint: '1081a0987d1f' },
+    },
+    factTime: {
+      text: '25 hours',
+      zhTW: { text: '25 小時', sourceFingerprint: '41fa48f0db14' },
+    },
+    factTimeDetail: {
+      text: 'from an empty repo to finished',
+      zhTW: { text: '從空的 repo 到全部完成', sourceFingerprint: 'fa3d47f3f0b9' },
+    },
+    factIssues: {
+      text: '32 Issues',
+      zhTW: { text: '32 張 Issue', sourceFingerprint: '38789baa2705' },
+    },
+    factIssuesDetail: {
+      text: 'coded, tested and merged by Nibfin',
+      zhTW: { text: 'Nibfin 寫程式、測試、合併', sourceFingerprint: '3f8ddadae94b' },
+    },
+    people: {
+      text: 'People explained the needs, checked the screens and set up accounts',
+      zhTW: { text: '人負責說明需求、看畫面、設定帳號', sourceFingerprint: '3169d1553c12' },
+    },
+    // Part 8: the logo and the website address.
+    built: {
+      text: 'Built with Nibfin',
+      zhTW: { text: '用 Nibfin 打造', sourceFingerprint: '77beef92ad50' },
+    },
+  },
+} as const satisfies MenuShort;
