@@ -625,6 +625,131 @@ export const menuShort = {
   },
 } as const satisfies MenuShort;
 
+/** The parts of the upgrade horror Short, in the order it shows them. */
+export const UPGRADE_PARTS = ['press', 'news', 'first-error', 'chat', 'dawn', 'fish', 'end'] as const;
+
+export type UpgradePart = typeof UPGRADE_PARTS[number];
+
+/** The upgrade horror Short: an upgrade breaks the code overnight, and Nibfin fixes it in the morning. */
+export type UpgradeShort = {
+  /** Each part's length in frames, the same in every language. They add up to 30 seconds. */
+  readonly frames: Readonly<Record<UpgradePart, number>>;
+  /** The words the film draws, by name. The film has no narration and no captions. */
+  readonly texts: Readonly<Record<string, ScreenText>>;
+  /** Words that are the same in every language, so they are not translations. */
+  readonly sharedTexts: {
+    readonly address: string;
+    /** The time on the clock when the first error appears. */
+    readonly clock: string;
+    /** The error messages that cover the walls: a background pattern, not text to read. */
+    readonly wallErrors: readonly string[];
+  };
+};
+
+export const upgradeShort = {
+  frames: { 'press': 60, 'news': 120, 'first-error': 120, 'chat': 240, 'dawn': 90, 'fish': 150, 'end': 120 },
+  texts: {
+    warning: {
+      text: 'Do NOT press it.',
+      zhTW: { text: '千萬不要按。', sourceFingerprint: '7da6642ae1dc' },
+    },
+    upgrade: {
+      text: 'Upgrade',
+      zhTW: { text: '升級', sourceFingerprint: '7ec0261b8e8a' },
+    },
+    rewind: {
+      text: 'REWIND',
+      zhTW: { text: '倒帶', sourceFingerprint: '1dea2e54630b' },
+    },
+    news: {
+      text: 'Security news',
+      zhTW: { text: '資安新聞', sourceFingerprint: '7555c179ba28' },
+    },
+    now: {
+      text: 'now',
+      zhTW: { text: '現在', sourceFingerprint: 'ed5eb9a37e2d' },
+    },
+    holes: {
+      text: '17 holes in Node.js',
+      zhTW: { text: 'Node.js 17 個漏洞', sourceFingerprint: 'ad93559b332c' },
+    },
+    severity: {
+      text: '4 high severity',
+      zhTW: { text: '4 個高風險', sourceFingerprint: '261e54e10f65' },
+    },
+    boss: {
+      text: 'Quick upgrade,\nright?',
+      zhTW: { text: '升一下，\n很快吧？', sourceFingerprint: 'f73b8e288988' },
+    },
+    oneError: {
+      text: '1 error',
+      zhTW: { text: '1 個錯誤', sourceFingerprint: '882d2f91549d' },
+    },
+    errors: {
+      text: '{count} errors',
+      zhTW: { text: '{count} 個錯誤', sourceFingerprint: '9747a4e2b915' },
+    },
+    fixOne: {
+      text: 'Fix one. Get two.',
+      zhTW: { text: '修好一個，冒出兩個', sourceFingerprint: '81e7c298d764' },
+    },
+    chatFixed: {
+      text: 'Fixed!',
+      zhTW: { text: '修好了！', sourceFingerprint: 'e0bf1b04f177' },
+    },
+    chatBroken: {
+      text: 'Still broken.',
+      zhTW: { text: '還是壞的。', sourceFingerprint: '1e1bd53fc276' },
+    },
+    chatRight: {
+      text: 'You\'re right!',
+      zhTW: { text: '你說得對！', sourceFingerprint: 'a7df3c194fd8' },
+    },
+    scream: {
+      text: 'AAAAAAH',
+      zhTW: { text: '啊啊啊啊', sourceFingerprint: 'fe94ddffc6fd' },
+    },
+    fishFixed: {
+      text: 'Fixed.',
+      zhTW: { text: '修好了。', sourceFingerprint: '13079c2612a9' },
+    },
+    who: {
+      text: '...who\nare you?',
+      zhTW: { text: '……你誰？', sourceFingerprint: 'c7a6c806f2f9' },
+    },
+    end: {
+      text: 'The upgrade broke it.\nNibfin fixed it.',
+      zhTW: { text: '升級弄壞的，\n它自己修。', sourceFingerprint: 'daf1d6b8cf02' },
+    },
+    proof: {
+      text: 'Real test: 17 minutes, hands off',
+      zhTW: { text: '實測 17 分鐘，沒人動手', sourceFingerprint: '156e3c5cd7e6' },
+    },
+    again: {
+      text: 'New Node.js is out.',
+      zhTW: { text: 'Node.js 有新版了。', sourceFingerprint: '030287d3e7e5' },
+    },
+  },
+  sharedTexts: {
+    address: 'nibfin.com',
+    clock: '02:47',
+    wallErrors: [
+      'TypeError: x is not a function',
+      'Cannot find module',
+      'undefined is not defined',
+      'peer dependency conflict',
+      'build failed',
+      'expected true, got maybe',
+      '404 not found',
+      'test suite failed to run',
+      'is deprecated',
+      'is also deprecated',
+      'segmentation fault',
+      'it worked yesterday',
+    ],
+  },
+} as const satisfies UpgradeShort;
+
 /** The menu case Short's sentences in one language, in the order of its parts. */
 export const getMenuNarration = (language: Language): SpokenSentence[] =>
   MENU_PARTS.map(part => getSpokenSentence(menuShort.narration[part], language));
