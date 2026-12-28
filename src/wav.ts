@@ -9,7 +9,7 @@ export type Wav = {
   readonly samples: Float64Array;
 };
 
-/** Reads the two formats in public/: 32-bit float voice clips and 16-bit music, both with a 44-byte header. */
+/** Reads the two formats in public/, both with a 44-byte header: 32-bit float, and 16-bit for music, effects and some voices. */
 export const readWav = (path: string): Wav => {
   const wav = readFileSync(path);
   expect(wav.toString('latin1', 36, 40)).toBe('data');

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FPS } from '../storyboard';
+import { FPS, LANGUAGES } from '../storyboard';
 import { frames } from '../theme';
 import { upgradeShotTimings } from './timing';
 
@@ -73,8 +73,9 @@ const readVideoTrack = (track: Buffer) => {
 };
 
 describe('the clips of the clay paintings Short', () => {
-  it('are one for every shot, and no others', () => {
-    expect(readdirSync(folder).sort()).toEqual(upgradeShotTimings.map(({ clip }) => clip).sort());
+  it('are one for every shot, next to the sound files and nothing else', () => {
+    expect(readdirSync(folder).sort())
+      .toEqual([...upgradeShotTimings.map(({ clip }) => clip), 'music.wav', 'effects.wav', ...LANGUAGES].sort());
   });
 
   it.each(upgradeShotTimings)('$clip is silent, fills the frame and is exactly as long as its shot', ({ clip, from, to }) => {
