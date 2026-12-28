@@ -29,9 +29,9 @@
     "render:mix:zh-TW-menu-short": "remotion render MenuZhTWShort out/mix-zh-TW-menu-short.mp4 --codec=h264",
     "render:loudness:zh-TW-menu-short": "remotion ffmpeg -y -i out/mix-zh-TW-menu-short.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 320k -shortest -movflags +faststart out/menu-short-zh-TW.mp4",
     "render:mix:upgrade-short": "remotion render UpgradeShort out/mix-upgrade-short.mp4 --codec=h264",
-    "render:loudness:upgrade-short": "remotion ffmpeg -y -i out/mix-upgrade-short.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 320k -shortest -movflags +faststart out/upgrade-short.mp4",
+    "render:loudness:upgrade-short": "remotion ffmpeg -y -i out/mix-upgrade-short.mp4 -c:v copy -af loudnorm=I=-13:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 320k -shortest -movflags +faststart out/upgrade-short.mp4",
     "render:mix:zh-TW-upgrade-short": "remotion render UpgradeZhTWShort out/mix-zh-TW-upgrade-short.mp4 --codec=h264",
-    "render:loudness:zh-TW-upgrade-short": "remotion ffmpeg -y -i out/mix-zh-TW-upgrade-short.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 320k -shortest -movflags +faststart out/upgrade-short-zh-TW.mp4",
+    "render:loudness:zh-TW-upgrade-short": "remotion ffmpeg -y -i out/mix-zh-TW-upgrade-short.mp4 -c:v copy -af loudnorm=I=-13:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 320k -shortest -movflags +faststart out/upgrade-short-zh-TW.mp4",
     "stills": "node scripts/stills.mjs",
     "music": "node scripts/music.mjs",
     "voice": "node scripts/voice.mjs"
