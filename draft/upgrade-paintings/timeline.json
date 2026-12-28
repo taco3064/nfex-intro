@@ -1,0 +1,1029 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "frames": 1410,
+ "shots": [
+  {
+   "id": "wave",
+   "to": 120,
+   "frames": 120,
+   "clip": "clips/01-wave.mp4",
+   "from": 0
+  },
+  {
+   "id": "napoleon",
+   "to": 252,
+   "frames": 132,
+   "clip": "clips/02-napoleon.mp4",
+   "from": 120
+  },
+  {
+   "id": "scream",
+   "to": 360,
+   "frames": 108,
+   "clip": "clips/03-scream.mp4",
+   "from": 252
+  },
+  {
+   "id": "gleaners",
+   "to": 465,
+   "frames": 105,
+   "clip": "clips/04-gleaners.mp4",
+   "from": 360
+  },
+  {
+   "id": "marat",
+   "to": 555,
+   "frames": 90,
+   "clip": "clips/05-marat.mp4",
+   "from": 465
+  },
+  {
+   "id": "adam",
+   "to": 675,
+   "frames": 120,
+   "clip": "clips/06-adam.mp4",
+   "from": 555
+  },
+  {
+   "id": "supper",
+   "to": 930,
+   "frames": 255,
+   "clip": "clips/07-supper.mp4",
+   "from": 675
+  },
+  {
+   "id": "dinner",
+   "to": 1122,
+   "frames": 192,
+   "clip": "clips/08-dinner.mp4",
+   "from": 930
+  },
+  {
+   "id": "starry-night",
+   "to": 1230,
+   "frames": 108,
+   "clip": "clips/09-starry-night.mp4",
+   "from": 1122
+  },
+  {
+   "id": "mona-lisa",
+   "to": 1410,
+   "frames": 180,
+   "clip": "clips/10-mona-lisa.mp4",
+   "from": 1230
+  }
+ ],
+ "styles": {
+  "news": {
+   "plate": "#fff4e0",
+   "text": "#1b1633"
+  },
+  "alarm": {
+   "plate": "#ffc21a",
+   "text": "#1b1633"
+  },
+  "shout": {
+   "plate": "#c4121f",
+   "text": "#ffffff"
+  },
+  "fish": {
+   "plate": "#ffffff",
+   "text": "#4a2fc0"
+  },
+  "narration": {
+   "plate": "#1b1633",
+   "text": "#ffffff"
+  },
+  "step": {
+   "plate": "#5b3df0",
+   "text": "#ffffff"
+  },
+  "address": {
+   "plate": "#5b3df0",
+   "text": "#ffffff"
+  }
+ },
+ "texts": [
+  {
+   "id": "node",
+   "shot": "wave",
+   "from": 0,
+   "to": 120,
+   "style": "news",
+   "en": "Node.js",
+   "zh-TW": "Node.js",
+   "center": [
+    350,
+    585
+   ],
+   "size": {
+    "en": 118,
+    "zh-TW": 118
+   },
+   "rotate": -3
+  },
+  {
+   "id": "holes",
+   "shot": "wave",
+   "from": 21,
+   "to": 120,
+   "style": "news",
+   "en": "17 security holes",
+   "zh-TW": "17 個漏洞",
+   "center": [
+    350,
+    735
+   ],
+   "size": {
+    "en": 62,
+    "zh-TW": 78
+   },
+   "rotate": 2
+  },
+  {
+   "id": "severity",
+   "shot": "wave",
+   "from": 78,
+   "to": 120,
+   "style": "alarm",
+   "en": "4 high severity",
+   "zh-TW": "4 個高風險",
+   "center": [
+    350,
+    870
+   ],
+   "size": {
+    "en": 70,
+    "zh-TW": 84
+   },
+   "rotate": -2
+  },
+  {
+   "id": "boss-upgrade",
+   "shot": "napoleon",
+   "from": 123,
+   "to": 163,
+   "style": "shout",
+   "en": "Upgrade it!\nNow!",
+   "zh-TW": "給我升級！！",
+   "center": [
+    507,
+    420
+   ],
+   "size": {
+    "en": 84,
+    "zh-TW": 118
+   },
+   "rotate": -4
+  },
+  {
+   "id": "boss-now",
+   "shot": "napoleon",
+   "from": 165,
+   "to": 208,
+   "style": "shout",
+   "en": "Right now!\nHurry up!",
+   "zh-TW": "現在！！\n馬上！！",
+   "center": [
+    507,
+    420
+   ],
+   "size": {
+    "en": 88,
+    "zh-TW": 90
+   },
+   "rotate": 3
+  },
+  {
+   "id": "boss-done",
+   "shot": "napoleon",
+   "from": 210,
+   "to": 252,
+   "style": "shout",
+   "en": "Is it done\nyet?!",
+   "zh-TW": "到底好了沒！！",
+   "center": [
+    507,
+    420
+   ],
+   "size": {
+    "en": 88,
+    "zh-TW": 110
+   },
+   "rotate": -3
+  },
+  {
+   "id": "burning",
+   "shot": "scream",
+   "from": 255,
+   "to": 315,
+   "style": "alarm",
+   "en": "BURNING OUT",
+   "zh-TW": "爆肝中",
+   "center": [
+    507,
+    385
+   ],
+   "size": {
+    "en": 102,
+    "zh-TW": 112
+   },
+   "rotate": -3
+  },
+  {
+   "id": "boss-ask",
+   "shot": "scream",
+   "from": 318,
+   "to": 360,
+   "style": "shout",
+   "en": "Is it done yet?",
+   "zh-TW": "好了嗎？",
+   "center": [
+    507,
+    375
+   ],
+   "size": {
+    "en": 92,
+    "zh-TW": 92
+   },
+   "rotate": 2
+  },
+  {
+   "id": "fix-one",
+   "shot": "gleaners",
+   "from": 366,
+   "to": 465,
+   "style": "news",
+   "en": "Fix one. Get two.",
+   "zh-TW": "修好一個，冒出兩個",
+   "center": [
+    507,
+    380
+   ],
+   "size": {
+    "en": 86,
+    "zh-TW": 86
+   },
+   "rotate": 0
+  },
+  {
+   "id": "day-three",
+   "shot": "marat",
+   "from": 474,
+   "to": 555,
+   "style": "news",
+   "en": "Day three",
+   "zh-TW": "第三天",
+   "center": [
+    330,
+    385
+   ],
+   "size": {
+    "en": 84,
+    "zh-TW": 84
+   },
+   "rotate": 0
+  },
+  {
+   "id": "fish",
+   "shot": "adam",
+   "from": 588,
+   "to": 675,
+   "style": "fish",
+   "en": "Leave it.\nI'll do the upgrade!",
+   "zh-TW": "放著，\n交給我來升級！",
+   "center": [
+    440,
+    420
+   ],
+   "size": {
+    "en": 72,
+    "zh-TW": 72
+   },
+   "rotate": -2
+  },
+  {
+   "id": "issue",
+   "shot": "supper",
+   "from": 690,
+   "to": 807,
+   "style": "narration",
+   "en": "The moment a fix is out,\nan issue opens by itself.",
+   "zh-TW": "官方一發布修正，\n就自動開單。",
+   "center": [
+    507,
+    390
+   ],
+   "size": {
+    "en": 62,
+    "zh-TW": 62
+   },
+   "rotate": 0
+  },
+  {
+   "id": "step-issue",
+   "shot": "supper",
+   "from": 717,
+   "to": 747,
+   "style": "step",
+   "en": "Issue",
+   "zh-TW": "開單",
+   "center": [
+    542,
+    635
+   ],
+   "size": {
+    "en": 66,
+    "zh-TW": 66
+   },
+   "rotate": 0,
+   "path": [
+    [
+     717,
+     542,
+     635
+    ],
+    [
+     720,
+     543,
+     617
+    ],
+    [
+     723,
+     544,
+     605
+    ],
+    [
+     726,
+     544,
+     600
+    ],
+    [
+     729,
+     543,
+     604
+    ],
+    [
+     732,
+     542,
+     615
+    ],
+    [
+     735,
+     518,
+     631
+    ],
+    [
+     738,
+     494,
+     647
+    ],
+    [
+     741,
+     470,
+     662
+    ],
+    [
+     744,
+     408,
+     655
+    ],
+    [
+     747,
+     289,
+     641
+    ]
+   ]
+  },
+  {
+   "id": "step-plan",
+   "shot": "supper",
+   "from": 756,
+   "to": 786,
+   "style": "step",
+   "en": "Plan",
+   "zh-TW": "拆單",
+   "center": [
+    635,
+    633
+   ],
+   "size": {
+    "en": 66,
+    "zh-TW": 66
+   },
+   "rotate": 0,
+   "path": [
+    [
+     756,
+     635,
+     633
+    ],
+    [
+     759,
+     613,
+     626
+    ],
+    [
+     762,
+     590,
+     623
+    ],
+    [
+     765,
+     567,
+     623
+    ],
+    [
+     768,
+     543,
+     627
+    ],
+    [
+     771,
+     519,
+     632
+    ],
+    [
+     774,
+     495,
+     638
+    ],
+    [
+     777,
+     472,
+     644
+    ],
+    [
+     780,
+     448,
+     649
+    ],
+    [
+     783,
+     386,
+     638
+    ],
+    [
+     786,
+     267,
+     626
+    ]
+   ]
+  },
+  {
+   "id": "step-code",
+   "shot": "supper",
+   "from": 795,
+   "to": 825,
+   "style": "step",
+   "en": "Code",
+   "zh-TW": "寫程式",
+   "center": [
+    618,
+    654
+   ],
+   "size": {
+    "en": 66,
+    "zh-TW": 66
+   },
+   "rotate": 0,
+   "path": [
+    [
+     795,
+     618,
+     654
+    ],
+    [
+     798,
+     596,
+     647
+    ],
+    [
+     801,
+     574,
+     638
+    ],
+    [
+     804,
+     552,
+     629
+    ],
+    [
+     807,
+     529,
+     620
+    ],
+    [
+     810,
+     506,
+     615
+    ],
+    [
+     813,
+     483,
+     615
+    ],
+    [
+     816,
+     461,
+     620
+    ],
+    [
+     819,
+     440,
+     631
+    ],
+    [
+     822,
+     379,
+     628
+    ],
+    [
+     825,
+     261,
+     624
+    ]
+   ]
+  },
+  {
+   "id": "tests",
+   "shot": "supper",
+   "from": 810,
+   "to": 930,
+   "style": "narration",
+   "en": "It upgrades, then\nruns the full tests.",
+   "zh-TW": "自動升級，\n再跑完整測試。",
+   "center": [
+    507,
+    390
+   ],
+   "size": {
+    "en": 62,
+    "zh-TW": 62
+   },
+   "rotate": 0
+  },
+  {
+   "id": "step-review",
+   "shot": "supper",
+   "from": 834,
+   "to": 864,
+   "style": "step",
+   "en": "Review",
+   "zh-TW": "審查",
+   "center": [
+    614,
+    661
+   ],
+   "size": {
+    "en": 66,
+    "zh-TW": 66
+   },
+   "rotate": 0,
+   "path": [
+    [
+     834,
+     614,
+     661
+    ],
+    [
+     837,
+     594,
+     642
+    ],
+    [
+     840,
+     573,
+     622
+    ],
+    [
+     843,
+     551,
+     606
+    ],
+    [
+     846,
+     529,
+     597
+    ],
+    [
+     849,
+     507,
+     596
+    ],
+    [
+     852,
+     484,
+     605
+    ],
+    [
+     855,
+     462,
+     621
+    ],
+    [
+     858,
+     439,
+     641
+    ],
+    [
+     861,
+     378,
+     643
+    ],
+    [
+     864,
+     259,
+     638
+    ]
+   ]
+  },
+  {
+   "id": "step-test",
+   "shot": "supper",
+   "from": 873,
+   "to": 897,
+   "style": "step",
+   "en": "Test",
+   "zh-TW": "測試",
+   "center": [
+    610,
+    640
+   ],
+   "size": {
+    "en": 66,
+    "zh-TW": 66
+   },
+   "rotate": 0,
+   "path": [
+    [
+     873,
+     610,
+     640
+    ],
+    [
+     876,
+     589,
+     620
+    ],
+    [
+     879,
+     567,
+     605
+    ],
+    [
+     882,
+     544,
+     598
+    ],
+    [
+     885,
+     544,
+     601
+    ],
+    [
+     888,
+     543,
+     612
+    ],
+    [
+     891,
+     541,
+     628
+    ],
+    [
+     894,
+     540,
+     646
+    ],
+    [
+     897,
+     538,
+     663
+    ]
+   ]
+  },
+  {
+   "id": "fix",
+   "shot": "dinner",
+   "from": 948,
+   "to": 1050,
+   "style": "narration",
+   "en": "If one fails, it fixes it.\nDone means they pass.",
+   "zh-TW": "沒過就自己修，\n測過才算完成。",
+   "center": [
+    507,
+    390
+   ],
+   "size": {
+    "en": 62,
+    "zh-TW": 62
+   },
+   "rotate": 0
+  },
+  {
+   "id": "ask",
+   "shot": "dinner",
+   "from": 1053,
+   "to": 1122,
+   "style": "narration",
+   "en": "It asks you only\nwhen you must decide.",
+   "zh-TW": "真的要你決定，\n才會來問你。",
+   "center": [
+    507,
+    390
+   ],
+   "size": {
+    "en": 62,
+    "zh-TW": 62
+   },
+   "rotate": 0
+  },
+  {
+   "id": "boss-again",
+   "shot": "starry-night",
+   "from": 1137,
+   "to": 1174,
+   "style": "shout",
+   "en": "Is it done yet?!",
+   "zh-TW": "好了沒？",
+   "center": [
+    560,
+    395
+   ],
+   "size": {
+    "en": 92,
+    "zh-TW": 92
+   },
+   "rotate": 3
+  },
+  {
+   "id": "engineer-done",
+   "shot": "starry-night",
+   "from": 1179,
+   "to": 1230,
+   "style": "news",
+   "en": "Already done.",
+   "zh-TW": "早就好了。",
+   "center": [
+    507,
+    395
+   ],
+   "size": {
+    "en": 88,
+    "zh-TW": 88
+   },
+   "rotate": 0
+  },
+  {
+   "id": "coming",
+   "shot": "mona-lisa",
+   "from": 1254,
+   "to": 1317,
+   "style": "narration",
+   "en": "New holes will keep coming.",
+   "zh-TW": "漏洞會一直來。",
+   "center": [
+    507,
+    390
+   ],
+   "size": {
+    "en": 62,
+    "zh-TW": 62
+   },
+   "rotate": 0
+  },
+  {
+   "id": "nibfin",
+   "shot": "mona-lisa",
+   "from": 1320,
+   "to": 1410,
+   "style": "narration",
+   "en": "Leave the upgrades\nto Nibfin.",
+   "zh-TW": "升級，\n就交給 Nibfin。",
+   "center": [
+    507,
+    390
+   ],
+   "size": {
+    "en": 74,
+    "zh-TW": 74
+   },
+   "rotate": 0
+  },
+  {
+   "id": "address",
+   "shot": "mona-lisa",
+   "from": 1320,
+   "to": 1410,
+   "style": "address",
+   "en": "nibfin.com",
+   "zh-TW": "nibfin.com",
+   "center": [
+    507,
+    1264
+   ],
+   "size": {
+    "en": 100,
+    "zh-TW": 100
+   },
+   "rotate": 0
+  }
+ ],
+ "lines": [
+  {
+   "id": "boss-upgrade",
+   "from": 123,
+   "start": 4.1,
+   "speaker": "boss",
+   "text": "boss-upgrade",
+   "seconds": {
+    "en": 1.29,
+    "zh-TW": 1.198
+   },
+   "music": 0.55
+  },
+  {
+   "id": "boss-now",
+   "from": 165,
+   "start": 5.5,
+   "speaker": "boss",
+   "text": "boss-now",
+   "seconds": {
+    "en": 1.307,
+    "zh-TW": 1.393
+   },
+   "music": 0.55
+  },
+  {
+   "id": "boss-done",
+   "from": 210,
+   "start": 7.0,
+   "speaker": "boss",
+   "text": "boss-done",
+   "seconds": {
+    "en": 1.184,
+    "zh-TW": 1.135
+   },
+   "music": 0.55
+  },
+  {
+   "id": "boss-ask",
+   "from": 318,
+   "start": 10.6,
+   "speaker": "boss",
+   "text": "boss-ask",
+   "seconds": {
+    "en": 1.184,
+    "zh-TW": 0.783
+   },
+   "music": 0.55
+  },
+  {
+   "id": "fish",
+   "from": 588,
+   "start": 19.6,
+   "speaker": "fish",
+   "text": "fish",
+   "seconds": {
+    "en": 1.66,
+    "zh-TW": 2.082
+   },
+   "music": 0.3
+  },
+  {
+   "id": "issue",
+   "from": 690,
+   "start": 23.0,
+   "speaker": "narrator",
+   "text": "issue",
+   "seconds": {
+    "en": 3.224,
+    "zh-TW": 2.516
+   },
+   "music": 0.3
+  },
+  {
+   "id": "tests",
+   "from": 810,
+   "start": 27.0,
+   "speaker": "narrator",
+   "text": "tests",
+   "seconds": {
+    "en": 2.264,
+    "zh-TW": 2.156
+   },
+   "music": 0.3
+  },
+  {
+   "id": "fix",
+   "from": 948,
+   "start": 31.6,
+   "speaker": "narrator",
+   "text": "fix",
+   "seconds": {
+    "en": 3.099,
+    "zh-TW": 2.798
+   },
+   "music": 0.3
+  },
+  {
+   "id": "ask",
+   "from": 1053,
+   "start": 35.1,
+   "speaker": "narrator",
+   "text": "ask",
+   "seconds": {
+    "en": 1.965,
+    "zh-TW": 2.022
+   },
+   "music": 0.3
+  },
+  {
+   "id": "boss-again",
+   "from": 1137,
+   "start": 37.9,
+   "speaker": "boss",
+   "text": "boss-again",
+   "seconds": {
+    "en": 1.184,
+    "zh-TW": 0.643
+   },
+   "music": 0.3
+  },
+  {
+   "id": "engineer-done",
+   "from": 1179,
+   "start": 39.3,
+   "speaker": "engineer",
+   "text": "engineer-done",
+   "seconds": {
+    "en": 0.881,
+    "zh-TW": 0.953
+   },
+   "music": 0.3
+  },
+  {
+   "id": "coming",
+   "from": 1254,
+   "start": 41.8,
+   "speaker": "narrator",
+   "text": "coming",
+   "seconds": {
+    "en": 1.51,
+    "zh-TW": 1.761
+   },
+   "music": 0.17
+  },
+  {
+   "id": "nibfin",
+   "from": 1320,
+   "start": 44.0,
+   "speaker": "narrator",
+   "text": "nibfin",
+   "seconds": {
+    "en": 1.661,
+    "zh-TW": 1.522
+   },
+   "music": 0.17
+  }
+ ],
+ "mix": {
+  "voice": 0.9,
+  "music": 0.42,
+  "effects": 0.5,
+  "rampSeconds": 0.25
+ },
+ "keyFrames": [
+  0,
+  30,
+  100,
+  135,
+  180,
+  235,
+  280,
+  340,
+  372,
+  420,
+  455,
+  500,
+  600,
+  640,
+  700,
+  730,
+  768,
+  800,
+  845,
+  890,
+  960,
+  1010,
+  1090,
+  1140,
+  1195,
+  1270,
+  1350,
+  1409
+ ]
+}
