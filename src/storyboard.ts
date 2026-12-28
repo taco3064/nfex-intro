@@ -625,130 +625,173 @@ export const menuShort = {
   },
 } as const satisfies MenuShort;
 
-/** The parts of the upgrade horror Short, in the order it shows them. */
-export const UPGRADE_PARTS = ['press', 'news', 'first-error', 'chat', 'dawn', 'fish', 'end'] as const;
+/** The shots of the clay paintings Short, in the order it shows them. Each is a famous painting remade in clay. */
+export const UPGRADE_SHOTS = [
+  'wave',
+  'napoleon',
+  'scream',
+  'gleaners',
+  'marat',
+  'adam',
+  'supper',
+  'dinner',
+  'starry-night',
+  'mona-lisa',
+] as const;
 
-export type UpgradePart = typeof UPGRADE_PARTS[number];
+export type UpgradeShot = typeof UPGRADE_SHOTS[number];
 
-/** The upgrade horror Short: an upgrade breaks the code overnight, and Nibfin fixes it in the morning. */
+/**
+ * The clay paintings Short: holes in Node.js are published, the boss rushes, the engineer burns
+ * out, and Nibfin takes over the upgrades. Its people, their talk and "day three" are fiction.
+ */
 export type UpgradeShort = {
-  /** Each part's length in frames, the same in every language. They add up to 30 seconds. */
-  readonly frames: Readonly<Record<UpgradePart, number>>;
-  /** The words the film draws, by name. The film has no narration and no captions. */
+  /** Each shot's length in frames, the same in every language and exactly as long as its clip. They add up to 47 seconds. */
+  readonly frames: Readonly<Record<UpgradeShot, number>>;
+  /** Every word the film shows or speaks, by name. Names such as Node.js have the same words in every language. */
   readonly texts: Readonly<Record<string, ScreenText>>;
-  /** Words that are the same in every language, so they are not translations. */
-  readonly sharedTexts: {
-    readonly address: string;
-    /** The time on the clock when the first error appears. */
-    readonly clock: string;
-    /** The error messages that cover the walls: a background pattern, not text to read. */
-    readonly wallErrors: readonly string[];
-  };
+  /**
+   * What the film speaks, in order. A line names the text whose words it speaks instead of
+   * repeating them, because that text is on screen while the line is spoken.
+   */
+  readonly lines: readonly { readonly id: string; readonly text: string }[];
 };
 
 export const upgradeShort = {
-  frames: { 'press': 60, 'news': 120, 'first-error': 120, 'chat': 240, 'dawn': 90, 'fish': 150, 'end': 120 },
+  frames: {
+    'wave': 120,
+    'napoleon': 132,
+    'scream': 108,
+    'gleaners': 105,
+    'marat': 90,
+    'adam': 120,
+    'supper': 255,
+    'dinner': 192,
+    'starry-night': 108,
+    'mona-lisa': 180,
+  },
   texts: {
-    warning: {
-      text: 'Do NOT press it.',
-      zhTW: { text: '千萬不要按。', sourceFingerprint: '7da6642ae1dc' },
+    'node': {
+      text: 'Node.js',
+      zhTW: { text: 'Node.js', sourceFingerprint: '1fc0c785332e' },
     },
-    upgrade: {
-      text: 'Upgrade',
-      zhTW: { text: '升級', sourceFingerprint: '7ec0261b8e8a' },
+    'holes': {
+      text: '17 security holes',
+      zhTW: { text: '17 個漏洞', sourceFingerprint: 'd9058d528879' },
     },
-    rewind: {
-      text: 'REWIND',
-      zhTW: { text: '倒帶', sourceFingerprint: '1dea2e54630b' },
-    },
-    news: {
-      text: 'Security news',
-      zhTW: { text: '資安新聞', sourceFingerprint: '7555c179ba28' },
-    },
-    now: {
-      text: 'now',
-      zhTW: { text: '現在', sourceFingerprint: 'ed5eb9a37e2d' },
-    },
-    holes: {
-      text: '17 holes in Node.js',
-      zhTW: { text: 'Node.js 17 個漏洞', sourceFingerprint: 'ad93559b332c' },
-    },
-    severity: {
+    'severity': {
       text: '4 high severity',
       zhTW: { text: '4 個高風險', sourceFingerprint: '261e54e10f65' },
     },
-    boss: {
-      text: 'Quick upgrade,\nright?',
-      zhTW: { text: '升一下，\n很快吧？', sourceFingerprint: 'f73b8e288988' },
+    'boss-upgrade': {
+      text: 'Upgrade it!\nNow!',
+      zhTW: { text: '給我升級！！', sourceFingerprint: '50b0680a84b3' },
     },
-    oneError: {
-      text: '1 error',
-      zhTW: { text: '1 個錯誤', sourceFingerprint: '882d2f91549d' },
+    'boss-now': {
+      text: 'Right now!\nHurry up!',
+      zhTW: { text: '現在！！\n馬上！！', sourceFingerprint: 'b0f820a45070' },
     },
-    errors: {
-      text: '{count} errors',
-      zhTW: { text: '{count} 個錯誤', sourceFingerprint: '9747a4e2b915' },
+    'boss-done': {
+      text: 'Is it done\nyet?!',
+      zhTW: { text: '到底好了沒！！', sourceFingerprint: '0553e7215dad' },
     },
-    fixOne: {
+    'burning': {
+      text: 'BURNING OUT',
+      zhTW: { text: '爆肝中', sourceFingerprint: 'f488351618fa' },
+    },
+    'boss-ask': {
+      text: 'Is it done yet?',
+      zhTW: { text: '好了嗎？', sourceFingerprint: 'c7da3889d18b' },
+    },
+    'fix-one': {
       text: 'Fix one. Get two.',
       zhTW: { text: '修好一個，冒出兩個', sourceFingerprint: '81e7c298d764' },
     },
-    chatFixed: {
-      text: 'Fixed!',
-      zhTW: { text: '修好了！', sourceFingerprint: 'e0bf1b04f177' },
+    'day-three': {
+      text: 'Day three',
+      zhTW: { text: '第三天', sourceFingerprint: 'd91e409a86ec' },
     },
-    chatBroken: {
-      text: 'Still broken.',
-      zhTW: { text: '還是壞的。', sourceFingerprint: '1e1bd53fc276' },
+    'fish': {
+      text: 'Leave it.\nI\'ll do the upgrade!',
+      zhTW: { text: '放著，\n交給我來升級！', sourceFingerprint: '8a33977783e4' },
     },
-    chatRight: {
-      text: 'You\'re right!',
-      zhTW: { text: '你說得對！', sourceFingerprint: 'a7df3c194fd8' },
+    'issue': {
+      text: 'The moment a fix is out,\nan issue opens by itself.',
+      zhTW: { text: '官方一發布修正，\n就自動開單。', sourceFingerprint: 'c1f8b99a4000' },
     },
-    scream: {
-      text: 'AAAAAAH',
-      zhTW: { text: '啊啊啊啊', sourceFingerprint: 'fe94ddffc6fd' },
+    'step-issue': {
+      text: 'Issue',
+      zhTW: { text: '開單', sourceFingerprint: '48dc76dfa23a' },
     },
-    fishFixed: {
-      text: 'Fixed.',
-      zhTW: { text: '修好了。', sourceFingerprint: '13079c2612a9' },
+    'step-plan': {
+      text: 'Plan',
+      zhTW: { text: '拆單', sourceFingerprint: 'fa8ed0bdabdd' },
     },
-    who: {
-      text: '...who\nare you?',
-      zhTW: { text: '……你誰？', sourceFingerprint: 'c7a6c806f2f9' },
+    'step-code': {
+      text: 'Code',
+      zhTW: { text: '寫程式', sourceFingerprint: '340f463033e0' },
     },
-    end: {
-      text: 'The upgrade broke it.\nNibfin fixed it.',
-      zhTW: { text: '升級弄壞的，\n它自己修。', sourceFingerprint: 'daf1d6b8cf02' },
+    'tests': {
+      text: 'It upgrades, then\nruns the full tests.',
+      zhTW: { text: '自動升級，\n再跑完整測試。', sourceFingerprint: '7c535150391b' },
     },
-    proof: {
-      text: 'Real test: 17 minutes, hands off',
-      zhTW: { text: '實測 17 分鐘，沒人動手', sourceFingerprint: '156e3c5cd7e6' },
+    'step-review': {
+      text: 'Review',
+      zhTW: { text: '審查', sourceFingerprint: 'aff0766a5290' },
     },
-    again: {
-      text: 'New Node.js is out.',
-      zhTW: { text: 'Node.js 有新版了。', sourceFingerprint: '030287d3e7e5' },
+    'step-test': {
+      text: 'Test',
+      zhTW: { text: '測試', sourceFingerprint: '532eaabd9574' },
+    },
+    'fix': {
+      text: 'If one fails, it fixes it.\nDone means they pass.',
+      zhTW: { text: '沒過就自己修，\n測過才算完成。', sourceFingerprint: '3f185679c9e0' },
+    },
+    'ask': {
+      text: 'It asks you only\nwhen you must decide.',
+      zhTW: { text: '真的要你決定，\n才會來問你。', sourceFingerprint: '5d21200b3f85' },
+    },
+    'boss-again': {
+      text: 'Is it done yet?!',
+      zhTW: { text: '好了沒？', sourceFingerprint: '0c403ca4ca6b' },
+    },
+    'engineer-done': {
+      text: 'Already done.',
+      zhTW: { text: '早就好了。', sourceFingerprint: '28eea6921f47' },
+    },
+    'coming': {
+      text: 'New holes will keep coming.',
+      zhTW: { text: '漏洞會一直來。', sourceFingerprint: '1bbbfdab9430' },
+    },
+    'nibfin': {
+      text: 'Leave the upgrades\nto Nibfin.',
+      zhTW: { text: '升級，\n就交給 Nibfin。', sourceFingerprint: '79714b2051a6' },
+    },
+    'address': {
+      text: 'nibfin.com',
+      zhTW: { text: 'nibfin.com', sourceFingerprint: 'def7351b8a3a' },
     },
   },
-  sharedTexts: {
-    address: 'nibfin.com',
-    clock: '02:47',
-    wallErrors: [
-      'TypeError: x is not a function',
-      'Cannot find module',
-      'undefined is not defined',
-      'peer dependency conflict',
-      'build failed',
-      'expected true, got maybe',
-      '404 not found',
-      'test suite failed to run',
-      'is deprecated',
-      'is also deprecated',
-      'segmentation fault',
-      'it worked yesterday',
-    ],
-  },
+  lines: [
+    { id: 'boss-upgrade', text: 'boss-upgrade' },
+    { id: 'boss-now', text: 'boss-now' },
+    { id: 'boss-done', text: 'boss-done' },
+    { id: 'boss-ask', text: 'boss-ask' },
+    { id: 'fish', text: 'fish' },
+    { id: 'issue', text: 'issue' },
+    { id: 'tests', text: 'tests' },
+    { id: 'fix', text: 'fix' },
+    { id: 'ask', text: 'ask' },
+    { id: 'boss-again', text: 'boss-again' },
+    { id: 'engineer-done', text: 'engineer-done' },
+    { id: 'coming', text: 'coming' },
+    { id: 'nibfin', text: 'nibfin' },
+  ],
 } as const satisfies UpgradeShort;
+
+export type UpgradeTextName = keyof typeof upgradeShort.texts;
+
+export type UpgradeLineId = typeof upgradeShort.lines[number]['id'];
 
 /** The menu case Short's sentences in one language, in the order of its parts. */
 export const getMenuNarration = (language: Language): SpokenSentence[] =>
