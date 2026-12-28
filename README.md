@@ -82,7 +82,7 @@ The film has an English and a Traditional Chinese version with the same scenes. 
 
 Each menu case Short is about 35 seconds long and has narration and music, but no captions: the texts on screen say what the voice says. It shows a pre-order system that Nibfin built for a restaurant. The shop, the menu and the booking in it are fictional, the chat is recreated, and the English ordering page was translated for the film.
 
-Each clay paintings Short is a 47-second comedy with ten famous paintings remade in clay. Its people, their talk and "day three" are fiction, and the holes in Node.js are only the reason for the upgrade. The clay picture, the voices and the music are finished material made outside this repository; the ten clips are in `public/upgrade-short/`, shared by both languages. For now the film shows its picture only, without texts or sound.
+Each clay paintings Short is a 47-second comedy with ten famous paintings remade in clay. Its people, their talk and "day three" are fiction, and the holes in Node.js are only the reason for the upgrade. The clay picture, the voices and the music are finished material made outside this repository; the ten clips are in `public/upgrade-short/`, shared by both languages. The words are drawn over the clips by code. For now the first six shots show their words; the words of the last four shots and the sound are still missing.
 
 ## Scripts
 
