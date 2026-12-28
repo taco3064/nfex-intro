@@ -7,12 +7,16 @@
 // last frame, such as IntroShort-start.png, IntroShort-1s.png, IntroShort-middle.png and
 // IntroShort-end.png. For each language's menu case Short it renders the first frame, and the middle
 // and last frame of each of its eight parts at that language's own times, such as
-// MenuShort-start.png, MenuShort-1-hook-middle.png and MenuZhTWShort-4-dishes-end.png.
+// MenuShort-start.png, MenuShort-1-hook-middle.png and MenuZhTWShort-4-dishes-end.png. For each
+// language's upgrade horror Short it renders the frames that show each part's main moments, named
+// after the part and the frame of the film, such as UpgradeShort-1-press-f000.png and
+// UpgradeZhTWShort-7-end-f885.png.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getCompositions, openBrowser, renderStill } from '@remotion/renderer';
 import { getMenuPartTimings } from '../src/menu-short/timing.ts';
+import { upgradeKeyFrames, upgradePartTimings } from '../src/upgrade-short/timing.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const bundle = join(root, 'out', 'bundle');
@@ -37,6 +41,10 @@ try {
   const menuShorts = compositions.filter(({ id }) => /^Menu.*Short$/.test(id));
   if (menuShorts.length === 0) {
     throw new Error('The bundle has no Menu Short compositions.');
+  }
+  const upgradeShorts = compositions.filter(({ id }) => /^Upgrade.*Short$/.test(id));
+  if (upgradeShorts.length === 0) {
+    throw new Error('The bundle has no Upgrade Short compositions.');
   }
 
   // The vertical scene 1 compositions in both languages, which open on the short's result frame.
@@ -63,6 +71,12 @@ try {
           [`${index + 1}-${id}-end`, to - 1],
         ]),
       ]),
+    })),
+    ...upgradeShorts.map(composition => ({
+      composition,
+      frames: Object.fromEntries(upgradePartTimings.flatMap(({ id }, index) => upgradeKeyFrames[id].map(
+        frame => [`${index + 1}-${id}-f${String(frame).padStart(3, '0')}`, frame],
+      ))),
     })),
   ];
 

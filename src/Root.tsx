@@ -11,8 +11,10 @@ import { MenuShort } from './menu-short/MenuShort';
 import { getShortCompositions } from './short/compositions';
 import { Short } from './short/Short';
 import { FPS } from './storyboard';
+import { getUpgradeShortCompositions } from './upgrade-short/compositions';
+import { UpgradeShort } from './upgrade-short/UpgradeShort';
 
-/** In every language and orientation, the whole film and each scene on its own, and each language's vertical short and menu case Short. */
+/** In every language and orientation, the whole film and each scene on its own, and each language's vertical short, menu case Short and upgrade horror Short. */
 export const Root: FC = () => (
   <>
     {getCompositions().map(entry => (
@@ -44,6 +46,18 @@ export const Root: FC = () => (
         key={entry.id}
         id={entry.id}
         component={MenuShort}
+        defaultProps={{ language: entry.language }}
+        durationInFrames={entry.durationInFrames}
+        fps={FPS}
+        width={entry.width}
+        height={entry.height}
+      />
+    ))}
+    {getUpgradeShortCompositions().map(entry => (
+      <Composition
+        key={entry.id}
+        id={entry.id}
+        component={UpgradeShort}
         defaultProps={{ language: entry.language }}
         durationInFrames={entry.durationInFrames}
         fps={FPS}
