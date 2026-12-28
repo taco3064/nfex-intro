@@ -28,7 +28,7 @@ Nobody edited this film on a timeline. It went through the same loop [Nibfin](ht
 | Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
 | Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, Nibfin starts the `deploy` workflow: it runs `npm run render`, which makes ten films, checks the format and loudness of eight of them, and only then publishes those eight to GitHub Pages. The two upgrade horror Shorts are rendered, but not yet checked or published there. |
+| Verify | After each merge, Nibfin starts the `deploy` workflow: it runs `npm run render`, which makes ten films, checks the format and loudness of eight of them, and only then publishes those eight to GitHub Pages. The two clay paintings Shorts are rendered, but not yet checked or published there. |
 
 ## What this experiment shows
 
@@ -62,7 +62,8 @@ English is the only source of the copy. Each Chinese line records which English 
 | Scenes and animation | Remotion (React and TypeScript), seven scenes, a landscape film at 1920×1080 and a vertical one at 1080×1920, both at 30 fps |
 | English narration | [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) through kokoro-js, run on the CPU, with on-screen captions |
 | Traditional Chinese narration | [BreezyVoice](https://huggingface.co/gnehs/BreezyVoice-ONNX), a Taiwanese-accented voice, run on the CPU with onnxruntime-node, with on-screen captions |
-| Music, logo sounds and sound effects | Synthesized by a script; the music is ducked under the narration, and the effects are the only sound of the upgrade horror Short |
+| Music and logo sounds | Synthesized by a script; the music is ducked under the narration |
+| Clay paintings Short | Its clay picture, voices and music are finished material made outside this repository; Remotion puts the film together |
 | Loudness | The finished film is set to -14 LUFS |
 
 The film has an English and a Traditional Chinese version with the same scenes. English is the only source of the copy: when an English line changes, the Chinese translation and voice follow.
@@ -77,11 +78,11 @@ The film has an English and a Traditional Chinese version with the same scenes. 
 | Introduction, vertical | `out/intro-vertical.mp4` | `out/intro-zh-TW-vertical.mp4` |
 | Short: one Issue from start to merge | `out/short.mp4` | `out/short-zh-TW.mp4` |
 | Menu case Short: a menu picture becomes an ordering page | `out/menu-short.mp4` | `out/menu-short-zh-TW.mp4` |
-| Upgrade horror Short: an upgrade breaks the code overnight, and Nibfin fixes it | `out/upgrade-short.mp4` | `out/upgrade-short-zh-TW.mp4` |
+| Clay paintings Short: security holes are published, the boss rushes, the engineer burns out, and Nibfin takes over the upgrades | `out/upgrade-short.mp4` | `out/upgrade-short-zh-TW.mp4` |
 
 Each menu case Short is about 35 seconds long and has narration and music, but no captions: the texts on screen say what the voice says. It shows a pre-order system that Nibfin built for a restaurant. The shop, the menu and the booking in it are fictional, the chat is recreated, and the English ordering page was translated for the film.
 
-Each upgrade horror Short is a 30-second comedy without narration, with sound effects only. The engineer, the chat and the number of errors are fiction; the 17 minutes come from a real test in which Nibfin found and repaired an upgrade that was merged broken on purpose.
+Each clay paintings Short is a 47-second comedy with ten famous paintings remade in clay. Its people, their talk and "day three" are fiction, and the holes in Node.js are only the reason for the upgrade. The clay picture, the voices and the music are finished material made outside this repository; the ten clips are in `public/upgrade-short/`, shared by both languages. For now the film shows its picture only, without texts or sound.
 
 ## Scripts
 
@@ -91,13 +92,13 @@ Run `npm ci` first. Node 22.18 or newer is required.
 | --- | --- |
 | `npm run lint` | Checks the code with ESLint |
 | `npm run typecheck` | Checks the types |
-| `npm test` | Checks the length, timing and translations of both versions, that each vertical composition is as long as its landscape twin, the length and translations of the Shorts, that each menu case Short is 30 to 40 seconds long and each of its parts is long enough for its sentence, that each upgrade horror Short is 30 seconds long and its effect track is as long, can be heard at its main moments and pauses after the scream, that every music bed fits its film, and the sound levels |
+| `npm test` | Checks the length, timing and translations of both versions, that each vertical composition is as long as its landscape twin, the length and translations of the Shorts, that each menu case Short is 30 to 40 seconds long and each of its parts is long enough for its sentence, that each clay paintings Short is 47 seconds long, each of its clips is exactly as long as its shot, and its texts and spoken lines fit their shots, that every music bed fits its film, and the sound levels |
 | `npm run render` | Renders ten films, listed under [The films](#the-films), to `out/` and sets their final loudness |
-| `npm run stills` | Renders the start, middle and end of each scene in both languages and both orientations to `out/stills/`, such as `Scene1-start.png`, `Scene1ZhTW-start.png`, `Scene1Vertical-start.png` and `Scene1ZhTWVertical-start.png`. For each menu case Short it renders the first frame, and the middle and end of each of its eight parts, such as `MenuShort-start.png` and `MenuZhTWShort-4-dishes-end.png`. For each upgrade horror Short it renders the key frames of each of its seven parts, such as `UpgradeShort-1-press-f000.png`. The Shorts about one Issue get four frames each |
+| `npm run stills` | Renders the start, middle and end of each scene in both languages and both orientations to `out/stills/`, such as `Scene1-start.png`, `Scene1ZhTW-start.png`, `Scene1Vertical-start.png` and `Scene1ZhTWVertical-start.png`. For each menu case Short it renders the first frame, and the middle and end of each of its eight parts, such as `MenuShort-start.png` and `MenuZhTWShort-4-dishes-end.png`. For each clay paintings Short it renders 28 key frames from its ten shots, such as `UpgradeShort-1-wave-f0000.png`. The Shorts about one Issue get four frames each |
 | `npm run voice` | Generates the narration clips that are missing or out of date, in both languages, with their lengths, in `public/voice/<language>/`. Naming a language, and then sentences of it, generates those sentences again: `npm run voice -- en scene1-1` |
-| `npm run music` | Synthesizes the music beds, the two logo sounds and the sound effects in `public/music/`: per language one for the introduction, such as `bed-en.wav`, one for its Short, such as `bed-short-en.wav`, and one for the menu case Short, such as `bed-menu-short-en.wav`; and `effects-upgrade-short.wav`, which both languages of the upgrade horror Short share |
+| `npm run music` | Synthesizes the music beds and the two logo sounds in `public/music/`: per language one for the introduction, such as `bed-en.wav`, one for its Short, such as `bed-short-en.wav`, and one for the menu case Short, such as `bed-menu-short-en.wav` |
 
-`src/storyboard.ts` holds each scene's length per language, the length of the Shorts (for the menu case Short, the length of each part per language), and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
+`src/storyboard.ts` holds each scene's length per language, the length of the Shorts (for the menu case Short, the length of each part per language; for the clay paintings Short, the length of each shot, the same in both), and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. The clay paintings Short has all its words in the storyboard, such names included, and the times and places of its texts and spoken lines in `src/upgrade-short/timing.ts`. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
 
 The narration clips are committed, and rendering only plays them. After changing a sentence, run the command for its language and commit the result:
 
@@ -123,7 +124,7 @@ After a change that affects every clip, such as the voice or the speed, delete t
 
 Both models run on the CPU. They are downloaded on first use and cached in `node_modules/`. Generating a whole language takes a few minutes in English, and about 15 to 60 minutes and 2 GB of memory in Chinese. If the Chinese voice misreads a sentence, change that sentence's seed in `scripts/voice/breezyvoice.mjs` and generate that sentence by name, for example `npm run voice -- zh-TW scene5-2`. A changed respelling in the same file affects every sentence with that word, so name each of them.
 
-The music files are committed as well. Each music bed is exactly as long as its film. The landscape and vertical introductions of a language share one; its Short and its menu case Short each have their own. The effect track of the upgrade horror Short is as long as that film and takes the times of its effects from `src/upgrade-short/timing.ts`. Run `npm run music` again after changing the length of any film, that file, `scripts/music.mjs` or `scripts/upgrade-sound.mjs`, then commit the result. `npm test` fails while a bed or the effect track does not match its film's length. The volumes of the narration, the music and the logo sounds are in `src/mix.ts`.
+The music files are committed as well. Each music bed is exactly as long as its film. The landscape and vertical introductions of a language share one; its Short and its menu case Short each have their own. Run `npm run music` again after changing the length of any of these films or `scripts/music.mjs`, then commit the result. `npm test` fails while a bed does not match its film's length. The volumes of the narration, the music and the logo sounds are in `src/mix.ts`.
 
 `npm run render` has two steps for each film:
 
@@ -137,10 +138,10 @@ The music files are committed as well. Each music bed is exactly as long as its 
 | Traditional Chinese Short | `IntroZhTWShort` | `render:mix:zh-TW-short` writes `out/mix-zh-TW-short.mp4` | `render:loudness:zh-TW-short` | `out/short-zh-TW.mp4` |
 | English menu case Short | `MenuShort` | `render:mix:menu-short` writes `out/mix-menu-short.mp4` | `render:loudness:menu-short` | `out/menu-short.mp4` |
 | Traditional Chinese menu case Short | `MenuZhTWShort` | `render:mix:zh-TW-menu-short` writes `out/mix-zh-TW-menu-short.mp4` | `render:loudness:zh-TW-menu-short` | `out/menu-short-zh-TW.mp4` |
-| English upgrade horror Short | `UpgradeShort` | `render:mix:upgrade-short` writes `out/mix-upgrade-short.mp4` | `render:loudness:upgrade-short` | `out/upgrade-short.mp4` |
-| Traditional Chinese upgrade horror Short | `UpgradeZhTWShort` | `render:mix:zh-TW-upgrade-short` writes `out/mix-zh-TW-upgrade-short.mp4` | `render:loudness:zh-TW-upgrade-short` | `out/upgrade-short-zh-TW.mp4` |
+| English clay paintings Short | `UpgradeShort` | `render:mix:upgrade-short` writes `out/mix-upgrade-short.mp4` | `render:loudness:upgrade-short` | `out/upgrade-short.mp4` |
+| Traditional Chinese clay paintings Short | `UpgradeZhTWShort` | `render:mix:zh-TW-upgrade-short` writes `out/mix-zh-TW-upgrade-short.mp4` | `render:loudness:zh-TW-upgrade-short` | `out/upgrade-short-zh-TW.mp4` |
 
-The loudness steps aim at different values, because the one-pass filter ends up at a different distance from its target for each film. For the introduction that is about 1 LU below it in English and almost on it in Chinese. With -13 for the English introduction, -14 for the Chinese one, -14 and -15 for the English and Chinese Shorts, -13 and -14 for the English and Chinese menu case Shorts, and -14 for both upgrade horror Shorts, which share one track, all films come out close to -14 LUFS. A vertical film has the same sound as the landscape film of its language, so it uses the same target.
+The loudness steps aim at different values, because the one-pass filter ends up at a different distance from its target for each film. For the introduction that is about 1 LU below it in English and almost on it in Chinese. With -13 for the English introduction, -14 for the Chinese one, -14 and -15 for the English and Chinese Shorts, and -13 and -14 for the English and Chinese menu case Shorts, these films come out close to -14 LUFS. The clay paintings Shorts have no sound yet, so their loudness step changes nothing and their loudness does not count for now. A vertical film has the same sound as the landscape film of its language, so it uses the same target.
 
 Studio previews and the `out/mix` files are not at the final loudness. Renderer options go to the `render:mix` scripts, not to `render`. For example, if the browser crashes during a render, lower the concurrency:
 
