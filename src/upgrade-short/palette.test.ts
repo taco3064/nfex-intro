@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { colors } from '../theme';
-import { dayColors, endColors, pressColors, sharedColors } from './palette';
+import { dayColors, endColors, nightColors, pressColors, sharedColors } from './palette';
 
 const getLuminance = (color: string): number => {
   const [red, green, blue] = [1, 3, 5].map((start) => {
@@ -27,6 +27,11 @@ describe('upgrade horror Short colors', () => {
     ['number of holes', dayColors.newsHoles, dayColors.news],
     ['severity', dayColors.newsSeverity, dayColors.news],
     ['boss\'s bubble', dayColors.bubbleText, dayColors.bubble],
+    ['clock', nightColors.clock, nightColors.ceiling],
+    ['caption at night', nightColors.caption, nightColors.ceiling],
+    ['error on the back wall', nightColors.error, nightColors.backWall],
+    ['AI\'s bubble', nightColors.aiBubbleText, nightColors.aiBubble],
+    ['engineer\'s bubble', nightColors.engineerBubbleText, nightColors.engineerBubble],
     ['first end line', endColors.firstLine, endColors.background],
     ['second end line', endColors.secondLine, endColors.background],
     ['proof line', endColors.proof, endColors.background],
