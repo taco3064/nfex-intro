@@ -102,8 +102,8 @@ export const upgradeTextTimings: Readonly<Record<UpgradeTextName, UpgradeTextTim
     from: 123,
     to: 163,
     style: 'shout',
-    center: [507, 420],
-    size: { 'en': 84, 'zh-TW': 118 },
+    center: [507, 406],
+    size: { 'en': 70, 'zh-TW': 118 },
     rotate: -4,
   },
   'boss-now': {
