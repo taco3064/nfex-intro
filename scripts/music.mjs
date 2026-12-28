@@ -1,8 +1,6 @@
-// Synthesizes a music bed for each language's film, short and menu case Short, the two logo sounds,
-// and the sound effects of the upgrade horror Short, into public/music/. The files are committed;
-// rendering only plays them. Each length comes from the storyboard and the effects follow the times in
-// src/upgrade-short/timing.ts, so this must run again when the length of any film or short, or one of
-// those times, changes.
+// Synthesizes a music bed for each language's film, short and menu case Short, and the two logo
+// sounds, into public/music/. The files are committed; rendering only plays them. Each length comes
+// from the storyboard, so this must run again when the length of any of these films changes.
 import { Buffer } from 'node:buffer';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -11,7 +9,6 @@ import { FPS, LANGUAGES } from '../src/storyboard.ts';
 import { getMenuShortFrames } from '../src/menu-short/timing.ts';
 import { getShortFrames } from '../src/short/timing.ts';
 import { getTotalFrames } from '../src/timing.ts';
-import { createUpgradeSound } from './upgrade-sound.mjs';
 
 const SAMPLE_RATE = 48000;
 const FADE_OUT_SECONDS = 2;
@@ -41,7 +38,6 @@ const PULSE_PATTERN = [1, 3, 2, 4, 1, 4, 2, 3];
 /** Loudest sample of each file. The playback volumes are in src/mix.ts. */
 const BED_PEAK = 0.5;
 const LOGO_PEAK = 0.5;
-const EFFECTS_PEAK = 0.5;
 
 const LOGO_SECONDS = 1.2;
 /** Notes of D major, which fit every chord of the bed. The outro answers the intro and rises home to D. */
@@ -177,7 +173,6 @@ const files = {
   ])),
   'logo-intro.wav': encodeWav(createLogoSound(LOGO_INTRO_NOTES), LOGO_PEAK),
   'logo-outro.wav': encodeWav(createLogoSound(LOGO_OUTRO_NOTES), LOGO_PEAK),
-  'effects-upgrade-short.wav': encodeWav(createUpgradeSound(SAMPLE_RATE), EFFECTS_PEAK),
 };
 
 await mkdir(folder, { recursive: true });

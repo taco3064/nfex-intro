@@ -8,15 +8,15 @@
 // IntroShort-end.png. For each language's menu case Short it renders the first frame, and the middle
 // and last frame of each of its eight parts at that language's own times, such as
 // MenuShort-start.png, MenuShort-1-hook-middle.png and MenuZhTWShort-4-dishes-end.png. For each
-// language's upgrade horror Short it renders the frames that show each part's main moments, named
-// after the part and the frame of the film, such as UpgradeShort-1-press-f000.png and
-// UpgradeZhTWShort-7-end-f885.png.
+// language's clay paintings Short it renders the frames that show its main moments, named after the
+// shot and the frame of the film, such as UpgradeShort-1-wave-f0000.png and
+// UpgradeZhTWShort-10-mona-lisa-f1409.png.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getCompositions, openBrowser, renderStill } from '@remotion/renderer';
 import { getMenuPartTimings } from '../src/menu-short/timing.ts';
-import { upgradeKeyFrames, upgradePartTimings } from '../src/upgrade-short/timing.ts';
+import { getUpgradeShotAt, upgradeKeyFrames, upgradeShotTimings } from '../src/upgrade-short/timing.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const bundle = join(root, 'out', 'bundle');
@@ -74,9 +74,10 @@ try {
     })),
     ...upgradeShorts.map(composition => ({
       composition,
-      frames: Object.fromEntries(upgradePartTimings.flatMap(({ id }, index) => upgradeKeyFrames[id].map(
-        frame => [`${index + 1}-${id}-f${String(frame).padStart(3, '0')}`, frame],
-      ))),
+      frames: Object.fromEntries(upgradeKeyFrames.map((frame) => {
+        const shot = getUpgradeShotAt(frame);
+        return [`${upgradeShotTimings.indexOf(shot) + 1}-${shot.id}-f${String(frame).padStart(4, '0')}`, frame];
+      })),
     })),
   ];
 

@@ -1,78 +1,103 @@
 import { describe, expect, it } from 'vitest';
-import { FPS } from '../storyboard';
-import type { UpgradePart } from '../storyboard';
+import { FPS, LANGUAGES } from '../storyboard';
 import { getUpgradeShortCompositions } from './compositions';
-import { UPGRADE_SHORT_FRAMES, upgradeKeyFrames, upgradePartTimings, upgradeTimes } from './timing';
+import {
+  UPGRADE_SHORT_FRAMES,
+  getUpgradeShotAt,
+  upgradeKeyFrames,
+  upgradeLineTimings,
+  upgradeShotTimings,
+  upgradeTextTimings,
+} from './timing';
 
-/** Every time in a value of `upgradeTimes`: a number, a list of numbers, or a list of chat lines. */
-const getTimes = (value: unknown): number[] => {
-  if (typeof value === 'number') {
-    return [value];
-  }
-  return Array.isArray(value) ? value.flatMap(item => getTimes(item)) : [(value as { at: number }).at];
-};
+const texts = Object.entries(upgradeTextTimings).map(([name, timing]) => ({ name, ...timing }));
 
-const getPart = (id: UpgradePart) => upgradePartTimings.find(part => part.id === id)!;
-
-describe('upgrade horror Short compositions', () => {
-  it('are UpgradeShort and UpgradeZhTWShort, 1080×1920 and exactly 30 seconds long', () => {
+describe('clay paintings Short compositions', () => {
+  it('are UpgradeShort and UpgradeZhTWShort, 1080×1920 and exactly 47 seconds long', () => {
     expect(FPS).toBe(30);
+    expect(UPGRADE_SHORT_FRAMES / FPS).toBe(47);
     expect(getUpgradeShortCompositions()).toEqual([
-      { id: 'UpgradeShort', language: 'en', durationInFrames: 900, width: 1080, height: 1920 },
-      { id: 'UpgradeZhTWShort', language: 'zh-TW', durationInFrames: 900, width: 1080, height: 1920 },
+      { id: 'UpgradeShort', language: 'en', durationInFrames: 1410, width: 1080, height: 1920 },
+      { id: 'UpgradeZhTWShort', language: 'zh-TW', durationInFrames: 1410, width: 1080, height: 1920 },
     ]);
   });
 });
 
-describe('the upgrade horror Short\'s parts', () => {
+describe('the clay paintings Short\'s shots', () => {
   it('have their lengths, in order', () => {
-    expect(upgradePartTimings.map(({ id, from, to }) => [id, to - from])).toEqual([
-      ['press', 60],
-      ['news', 120],
-      ['first-error', 120],
-      ['chat', 240],
-      ['dawn', 90],
-      ['fish', 150],
-      ['end', 120],
+    expect(upgradeShotTimings.map(({ id, from, to }) => [id, to - from])).toEqual([
+      ['wave', 120],
+      ['napoleon', 132],
+      ['scream', 108],
+      ['gleaners', 105],
+      ['marat', 90],
+      ['adam', 120],
+      ['supper', 255],
+      ['dinner', 192],
+      ['starry-night', 108],
+      ['mona-lisa', 180],
     ]);
   });
 
-  it('follow each other without a gap and add up to 30 seconds', () => {
-    expect(upgradePartTimings[0].from).toBe(0);
-    upgradePartTimings.slice(1).forEach(({ id, from }, index) => {
-      expect(from, id).toBe(upgradePartTimings[index].to);
+  it('follow each other without a gap or an overlap, from the first frame to the last', () => {
+    expect(upgradeShotTimings[0].from).toBe(0);
+    upgradeShotTimings.slice(1).forEach(({ id, from }, index) => {
+      expect(from, id).toBe(upgradeShotTimings[index].to);
     });
-    expect(upgradePartTimings.at(-1)!.to).toBe(UPGRADE_SHORT_FRAMES);
-    expect(UPGRADE_SHORT_FRAMES / FPS).toBe(30);
+    expect(upgradeShotTimings.at(-1)!.to).toBe(UPGRADE_SHORT_FRAMES);
   });
 
-  it.each(upgradePartTimings)('show the key frames of $id inside it', ({ id, from, to }) => {
-    expect(upgradeKeyFrames[id].length).toBeGreaterThan(0);
-    for (const frame of upgradeKeyFrames[id]) {
-      expect(frame).toBeGreaterThanOrEqual(from);
-      expect(frame).toBeLessThan(to);
+  it('are found by their frames, and only by those', () => {
+    for (const shot of upgradeShotTimings) {
+      expect(getUpgradeShotAt(shot.from)).toBe(shot);
+      expect(getUpgradeShotAt(shot.to - 1)).toBe(shot);
+    }
+    expect(() => getUpgradeShotAt(-1)).toThrow('has no frame -1');
+    expect(() => getUpgradeShotAt(UPGRADE_SHORT_FRAMES)).toThrow(`has no frame ${UPGRADE_SHORT_FRAMES}`);
+  });
+});
+
+describe('the clay paintings Short\'s texts', () => {
+  it.each(texts)('show $name inside its shot', ({ shot, from, to }) => {
+    const { from: shotFrom, to: shotTo } = upgradeShotTimings.find(({ id }) => id === shot)!;
+    expect(from).toBeGreaterThanOrEqual(shotFrom);
+    expect(to).toBeGreaterThan(from);
+    expect(to).toBeLessThanOrEqual(shotTo);
+  });
+
+  it.each(texts.filter(({ path }) => path))('move $name from its center, from its first frame to its end', ({ from, to, center, path }) => {
+    const frames = path!.map(([frame]) => frame);
+    expect(path![0]).toEqual([from, ...center]);
+    expect(frames.at(-1)).toBe(to);
+    expect(frames).toEqual([...new Set(frames)].sort((a, b) => a - b));
+  });
+});
+
+describe('the clay paintings Short\'s spoken lines', () => {
+  it('are spoken one after the other', () => {
+    expect(upgradeLineTimings).toHaveLength(13);
+    upgradeLineTimings.slice(1).forEach(({ id, from }, index) => {
+      const before = upgradeLineTimings[index];
+      for (const language of LANGUAGES) {
+        expect(from, `${id} in ${language}`).toBeGreaterThanOrEqual(before.from + before.seconds[language] * FPS);
+      }
+    });
+  });
+
+  it.each(upgradeLineTimings)('speak $id while its text is on screen', ({ from, text, seconds }) => {
+    const shown = upgradeTextTimings[text];
+    expect(from).toBe(shown.from);
+    for (const language of LANGUAGES) {
+      expect(from + seconds[language] * FPS, language).toBeLessThan(shown.to);
     }
   });
 });
 
-describe('the times that picture and sound share', () => {
-  it.each(Object.keys(upgradeTimes) as UpgradePart[])('lie inside %s', (id) => {
-    const { from, to } = getPart(id);
-    for (const [name, value] of Object.entries(upgradeTimes[id])) {
-      for (const time of getTimes(value)) {
-        expect(time * FPS, name).toBeGreaterThanOrEqual(from);
-        expect(time * FPS, name).toBeLessThan(to);
-      }
-    }
-  });
-
-  it('have every line of the conversation, every new error and every bite, in order', () => {
-    const { lines } = upgradeTimes.chat;
-    const lists = [lines.map(({ at }) => at), upgradeTimes['first-error'].newErrors, upgradeTimes.fish.bites];
-    expect(lists.map(list => list.length)).toEqual([20, 6, 6]);
-    for (const list of lists) {
-      expect([...list]).toEqual([...list].sort((a, b) => a - b));
-    }
-    expect(lines.every(({ speaker, text }) => (speaker === 'engineer') === (text === 'chatBroken'))).toBe(true);
+describe('the clay paintings Short\'s key frames', () => {
+  it('are 28 frames of the film in order, with at least one in every shot', () => {
+    expect(upgradeKeyFrames).toHaveLength(28);
+    expect(upgradeKeyFrames).toEqual([...new Set(upgradeKeyFrames)].sort((a, b) => a - b));
+    // Throws for a frame outside the film.
+    expect(new Set(upgradeKeyFrames.map(getUpgradeShotAt))).toEqual(new Set(upgradeShotTimings));
   });
 });

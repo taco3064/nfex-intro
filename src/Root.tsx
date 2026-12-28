@@ -14,7 +14,7 @@ import { FPS } from './storyboard';
 import { getUpgradeShortCompositions } from './upgrade-short/compositions';
 import { UpgradeShort } from './upgrade-short/UpgradeShort';
 
-/** In every language and orientation, the whole film and each scene on its own, and each language's vertical short, menu case Short and upgrade horror Short. */
+/** In every language and orientation, the whole film and each scene on its own, and each language's vertical short, menu case Short and clay paintings Short. */
 export const Root: FC = () => (
   <>
     {getCompositions().map(entry => (
