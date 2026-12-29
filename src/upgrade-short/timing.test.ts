@@ -75,7 +75,7 @@ describe('the clay paintings Short\'s texts', () => {
 
 describe('the clay paintings Short\'s spoken lines', () => {
   it('are spoken one after the other', () => {
-    expect(upgradeLineTimings).toHaveLength(13);
+    expect(upgradeLineTimings).toHaveLength(14);
     upgradeLineTimings.slice(1).forEach(({ id, from }, index) => {
       const before = upgradeLineTimings[index];
       for (const language of LANGUAGES) {

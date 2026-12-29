@@ -379,6 +379,7 @@ const lineTimes: Readonly<Record<UpgradeLineId, Omit<UpgradeLineTiming, 'id' | '
   'boss-now': { from: 165, speaker: 'boss', seconds: { 'en': 1.307, 'zh-TW': 1.393 }, music: 0.55 },
   'boss-done': { from: 210, speaker: 'boss', seconds: { 'en': 1.184, 'zh-TW': 1.135 }, music: 0.55 },
   'boss-ask': { from: 318, speaker: 'boss', seconds: { 'en': 1.184, 'zh-TW': 0.783 }, music: 0.55 },
+  'fix-one': { from: 366, speaker: 'engineer', seconds: { 'en': 1.335, 'zh-TW': 2.354 }, music: 0.3 },
   'fish': { from: 588, speaker: 'fish', seconds: { 'en': 1.66, 'zh-TW': 2.082 }, music: 0.3 },
   'issue': { from: 690, speaker: 'narrator', seconds: { 'en': 3.224, 'zh-TW': 2.516 }, music: 0.3 },
   'tests': { from: 810, speaker: 'narrator', seconds: { 'en': 2.264, 'zh-TW': 2.156 }, music: 0.3 },
