@@ -337,7 +337,7 @@ export const upgradeTextTimings: Readonly<Record<UpgradeTextName, UpgradeTextTim
     to: 1317,
     style: 'narration',
     center: [507, 390],
-    size: { 'en': 62, 'zh-TW': 62 },
+    size: { 'en': 61, 'zh-TW': 62 },
     rotate: 0,
   },
   'nibfin': {

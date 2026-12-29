@@ -1,17 +1,14 @@
 import type { FC } from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import type { Language, UpgradeShot, UpgradeTextName } from '../storyboard';
+import type { Language, UpgradeTextName } from '../storyboard';
 import { getUpgradeTexts } from './copy';
 import { Plate } from './Plate';
 import { getTextMotion } from './text-motion';
+import { getTextCenter } from './text-place';
 import { upgradeTextTimings } from './timing';
 import { usePlateFont } from './use-fonts';
 
-/** The shots whose texts are drawn. The last four shots do not show theirs yet. */
-const shotsWithTexts: readonly UpgradeShot[] = ['wave', 'napoleon', 'scream', 'gleaners', 'marat', 'adam'];
-
-const names = (Object.keys(upgradeTextTimings) as UpgradeTextName[])
-  .filter(name => shotsWithTexts.includes(upgradeTextTimings[name].shot));
+const names = Object.keys(upgradeTextTimings) as UpgradeTextName[];
 
 /** The texts over the clay picture. They move on every frame, while the clay moves in steps of three. */
 export const Texts: FC<{ readonly language: Language }> = ({ language }) => {
@@ -29,7 +26,7 @@ export const Texts: FC<{ readonly language: Language }> = ({ language }) => {
             key={name}
             text={texts[name]}
             style={timing.style}
-            center={timing.center}
+            center={getTextCenter(frame, timing)}
             size={timing.size[language]}
             rotate={timing.rotate}
             motion={motion}
