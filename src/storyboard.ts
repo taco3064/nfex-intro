@@ -777,6 +777,7 @@ export const upgradeShort = {
     { id: 'boss-now', text: 'boss-now' },
     { id: 'boss-done', text: 'boss-done' },
     { id: 'boss-ask', text: 'boss-ask' },
+    { id: 'fix-one', text: 'fix-one' },
     { id: 'fish', text: 'fish' },
     { id: 'issue', text: 'issue' },
     { id: 'tests', text: 'tests' },

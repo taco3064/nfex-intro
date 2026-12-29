@@ -85,7 +85,7 @@ describe.each(LANGUAGES)('%s clay paintings Short', (language) => {
     expect(lines[lines.length - 1].end).toBeLessThanOrEqual(UPGRADE_SHORT_FRAMES);
   });
 
-  it.each(lines.filter(({ speaker }) => speaker === 'narrator'))(
+  it.each(lines.filter(({ speaker }) => speaker === 'narrator' || speaker === 'engineer'))(
     'keeps the music at least 12 dB below $id',
     ({ id, start, end }) => {
       const voice = getRms(readLine(id).samples) * UPGRADE_VOICE_VOLUME;
