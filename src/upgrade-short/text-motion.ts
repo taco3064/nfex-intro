@@ -1,5 +1,6 @@
 import { go } from '../menu-short/motion';
 import { easings } from '../theme';
+import { UPGRADE_SHORT_FRAMES } from './timing';
 import type { UpgradeTextTiming } from './timing';
 
 /** How a text differs from its settled place and look on one frame. */
@@ -46,7 +47,7 @@ const slamIn = (age: number): TextMotion => {
 /**
  * A text's motion on a frame of the film, or null when the text is not on screen. Shouts slam in
  * and shake; the others pop in. Every text is opaque from its first frame, stands still at its
- * place, and shrinks and fades in its last few frames.
+ * place, and shrinks and fades in its last few frames. A text that ends with the film stays to the end.
  */
 export const getTextMotion = (frame: number, { from, to, style }: Pick<UpgradeTextTiming, 'from' | 'to' | 'style'>): TextMotion | null => {
   if (frame < from || frame >= to) {
@@ -54,7 +55,8 @@ export const getTextMotion = (frame: number, { from, to, style }: Pick<UpgradeTe
   }
   // The last frame that stands still. The text would be gone exactly at `to`.
   const leaveFrom = to - LEAVE_FRAMES - 1;
-  if (frame > leaveFrom) {
+  // The film's last texts stay readable up to its last frame, so they have no exit.
+  if (frame > leaveFrom && to < UPGRADE_SHORT_FRAMES) {
     const duration = to - leaveFrom;
     return {
       ...settled,
