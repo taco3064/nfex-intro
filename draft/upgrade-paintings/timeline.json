@@ -882,6 +882,18 @@
    "music": 0.55
   },
   {
+   "id": "fix-one",
+   "from": 369,
+   "start": 12.3,
+   "speaker": "engineer",
+   "text": "fix-one",
+   "seconds": {
+    "en": 1.335,
+    "zh-TW": 2.354
+   },
+   "music": 0.3
+  },
+  {
    "id": "fish",
    "from": 588,
    "start": 19.6,
