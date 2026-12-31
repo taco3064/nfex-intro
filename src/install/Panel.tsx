@@ -14,6 +14,9 @@ type PanelProps = {
 /** One gold-framed screen. Its clip starts with the shot, so the part from before the panel appears is skipped. */
 const Panel: FC<PanelProps> = ({ panel, language }) => {
   const motion = getPanelMotion(useCurrentFrame(), panel);
+  if (!motion) {
+    return null;
+  }
   const { x, y, width, height, radius } = installPanel;
 
   return (
@@ -26,9 +29,9 @@ const Panel: FC<PanelProps> = ({ panel, language }) => {
         height,
         borderRadius: radius,
         overflow: 'hidden',
-        boxShadow: `0 18px 50px ${installColors.panelShadow}`,
-        opacity: motion?.opacity ?? 0,
-        transform: `translateX(${motion?.x ?? 0}px)`,
+        boxShadow: `0 26px 56px ${installColors.panelShadow}`,
+        opacity: motion.opacity,
+        transform: `translateX(${motion.x}px)`,
       }}
     >
       <Sequence name={`${panel.shot} panel`} from={panel.from} durationInFrames={panel.to - panel.from} layout="none">
