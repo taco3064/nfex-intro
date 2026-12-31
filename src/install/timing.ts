@@ -113,6 +113,7 @@ export type InstallStepTiming = {
   readonly text: InstallTextName;
   /** The text in the round badge before the title, or null for a title without a badge. */
   readonly mark: InstallTextName | null;
+  readonly style: InstallTextStyle;
   readonly shot: InstallShot;
   readonly from: number;
   readonly to: number;
@@ -125,15 +126,15 @@ export type InstallStepTiming = {
 
 /** The step titles at the top of the picture. */
 export const installStepTimings: readonly InstallStepTiming[] = [
-  { text: 'step-vitruvian', mark: null, shot: 'vitruvian', from: 366, to: 780, align: 'center', x: 960, y: 28 },
-  { text: 'step-pearl', mark: 'mark-pearl', shot: 'pearl', from: 786, to: 1380, align: 'left', x: 44, y: 40 },
-  { text: 'step-venus', mark: 'mark-venus', shot: 'venus', from: 1386, to: 1920, align: 'left', x: 44, y: 40 },
-  { text: 'step-babel', mark: 'mark-babel', shot: 'babel', from: 1926, to: 2700, align: 'left', x: 44, y: 40 },
-  { text: 'step-watch', mark: 'mark-watch', shot: 'watch', from: 2706, to: 3480, align: 'left', x: 44, y: 40 },
-  { text: 'step-wedding', mark: 'mark-wedding', shot: 'wedding', from: 3486, to: 4260, align: 'left', x: 44, y: 40 },
-  { text: 'step-oath', mark: 'mark-oath', shot: 'oath', from: 4266, to: 4800, align: 'left', x: 44, y: 40 },
-  { text: 'step-calling', mark: 'mark-calling', shot: 'calling', from: 4806, to: 5520, align: 'left', x: 44, y: 40 },
-  { text: 'step-train', mark: null, shot: 'train', from: 5526, to: 6000, align: 'left', x: 44, y: 40 },
+  { text: 'step-vitruvian', mark: null, style: 'step', shot: 'vitruvian', from: 366, to: 780, align: 'center', x: 960, y: 28 },
+  { text: 'step-pearl', mark: 'mark-pearl', style: 'step', shot: 'pearl', from: 786, to: 1380, align: 'left', x: 44, y: 40 },
+  { text: 'step-venus', mark: 'mark-venus', style: 'step', shot: 'venus', from: 1386, to: 1920, align: 'left', x: 44, y: 40 },
+  { text: 'step-babel', mark: 'mark-babel', style: 'step', shot: 'babel', from: 1926, to: 2700, align: 'left', x: 44, y: 40 },
+  { text: 'step-watch', mark: 'mark-watch', style: 'step', shot: 'watch', from: 2706, to: 3480, align: 'left', x: 44, y: 40 },
+  { text: 'step-wedding', mark: 'mark-wedding', style: 'step', shot: 'wedding', from: 3486, to: 4260, align: 'left', x: 44, y: 40 },
+  { text: 'step-oath', mark: 'mark-oath', style: 'step', shot: 'oath', from: 4266, to: 4800, align: 'left', x: 44, y: 40 },
+  { text: 'step-calling', mark: 'mark-calling', style: 'step', shot: 'calling', from: 4806, to: 5520, align: 'left', x: 44, y: 40 },
+  { text: 'step-train', mark: null, style: 'step', shot: 'train', from: 5526, to: 6000, align: 'left', x: 44, y: 40 },
 ];
 
 /** The plate of a step title, as wide as its words. The badge and the title are centered on its height. Measured. */
@@ -143,6 +144,7 @@ export const installStepPlate = {
   paddingLeft: 34,
   paddingRight: 34,
   badge: {
+    style: 'mark' satisfies InstallTextStyle,
     /** The diameter. */
     size: 62,
     /** From the plate's left edge to the badge. It replaces `paddingLeft`. */
@@ -154,6 +156,7 @@ export const installStepPlate = {
 
 export type InstallHandTiming = {
   readonly text: InstallTextName;
+  readonly style: InstallTextStyle;
   readonly shot: InstallShot;
   readonly from: number;
   readonly to: number;
@@ -166,12 +169,12 @@ export type InstallHandTiming = {
 
 /** The labels beside the six hands of the vitruvian shot. They have no plate. */
 export const installHandTimings: readonly InstallHandTiming[] = [
-  { text: 'hand-claude', shot: 'vitruvian', from: 387, to: 780, x: 515, y: 335, side: 'left' },
-  { text: 'hand-app', shot: 'vitruvian', from: 405, to: 780, x: 663, y: 148, side: 'left' },
-  { text: 'hand-repo', shot: 'vitruvian', from: 423, to: 780, x: 1252, y: 148, side: 'right' },
-  { text: 'hand-station', shot: 'vitruvian', from: 441, to: 780, x: 1399, y: 337, side: 'right' },
-  { text: 'hand-team', shot: 'vitruvian', from: 459, to: 780, x: 1433, y: 622, side: 'right' },
-  { text: 'hand-issue', shot: 'vitruvian', from: 480, to: 780, x: 482, y: 622, side: 'left' },
+  { text: 'hand-claude', style: 'hand', shot: 'vitruvian', from: 387, to: 780, x: 515, y: 335, side: 'left' },
+  { text: 'hand-app', style: 'hand', shot: 'vitruvian', from: 405, to: 780, x: 663, y: 148, side: 'left' },
+  { text: 'hand-repo', style: 'hand', shot: 'vitruvian', from: 423, to: 780, x: 1252, y: 148, side: 'right' },
+  { text: 'hand-station', style: 'hand', shot: 'vitruvian', from: 441, to: 780, x: 1399, y: 337, side: 'right' },
+  { text: 'hand-team', style: 'hand', shot: 'vitruvian', from: 459, to: 780, x: 1433, y: 622, side: 'right' },
+  { text: 'hand-issue', style: 'hand', shot: 'vitruvian', from: 480, to: 780, x: 482, y: 622, side: 'left' },
 ];
 
 /** From the center of a clay badge to the near edge of its label. The label is centered on the badge's height. */
@@ -293,14 +296,25 @@ export const installRoad = {
   radius: 20,
   stops: roadStops,
   /** The plates of the stops. The first and the last touch the insets, and the gaps between all of them are equal. Measured. */
-  stopPlate: { y: 168, height: 61, insetX: 26, paddingTop: 6, paddingBottom: 8, paddingX: 22, radius: 12, lineHeight: 1.3 },
-  /** The middle of the times, each centered under its stop. Measured. */
-  timeY: 255,
+  stopPlate: {
+    style: 'stop' satisfies InstallTextStyle,
+    y: 168,
+    height: 61,
+    insetX: 26,
+    paddingTop: 6,
+    paddingBottom: 8,
+    paddingX: 22,
+    radius: 12,
+    lineHeight: 1.3,
+  },
+  /** The times, each centered under its stop. `y` is the middle of their height. Measured. */
+  time: { style: 'stop-time' satisfies InstallTextStyle, y: 255 },
   /** The line between two stops: the middle of its height, and the space between it and a plate. Measured. */
   connector: { y: 197, thickness: 6, gap: 10 },
   /** The note's plate, as wide as its words and placed by its right edge. Measured. */
   note: {
     text: 'road-note' satisfies InstallTextName,
+    style: 'note' satisfies InstallTextStyle,
     right: 1258,
     y: 104,
     height: 44,
@@ -334,8 +348,8 @@ export const installEnd = {
   /** The whole square image assets/logo.png, whose circle is a little smaller than the image. */
   logo: { x: 760, y: 80, size: 124 },
   /** The left and top edge of each text's line box, whose height is the font size. */
-  name: { text: 'end-name' satisfies InstallTextName, x: 914, y: 78 },
-  address: { text: 'end-address' satisfies InstallTextName, x: 914, y: 153 },
+  name: { text: 'end-name' satisfies InstallTextName, style: 'end-name' satisfies InstallTextStyle, x: 914, y: 78 },
+  address: { text: 'end-address' satisfies InstallTextName, style: 'end-address' satisfies InstallTextStyle, x: 914, y: 153 },
 } as const;
 
 /** The frames of the film that show its main moments. `npm run stills` renders them. */
