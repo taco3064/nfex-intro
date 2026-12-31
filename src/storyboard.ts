@@ -794,6 +794,362 @@ export type UpgradeTextName = keyof typeof upgradeShort.texts;
 
 export type UpgradeLineId = typeof upgradeShort.lines[number]['id'];
 
+/** The shots of the installation film, in the order it shows them. Each is a famous painting remade in clay. */
+export const INSTALL_SHOTS = [
+  'liberty',
+  'vitruvian',
+  'pearl',
+  'venus',
+  'babel',
+  'watch',
+  'wedding',
+  'oath',
+  'calling',
+  'train',
+  'park',
+] as const;
+
+export type InstallShot = typeof INSTALL_SHOTS[number];
+
+/**
+ * The installation film: how to install Nibfin, told with eleven famous paintings remade in clay.
+ * Its people and their talk are fiction; the steps are those of Nibfin's installation guide.
+ */
+export type InstallFilm = {
+  /** Each shot's length in frames, the same in every language and exactly as long as its clip. They add up to 216 seconds. */
+  readonly frames: Readonly<Record<InstallShot, number>>;
+  /** Every word the film shows or speaks, by name. Names such as nibfin.com have the same words in every language. */
+  readonly texts: Readonly<Record<string, ScreenText>>;
+  /** What the film speaks, in order: the line's id, which names its sound file, and the text with its words. */
+  readonly lines: readonly { readonly id: string; readonly text: string }[];
+};
+
+export const installFilm = {
+  frames: {
+    liberty: 360,
+    vitruvian: 420,
+    pearl: 600,
+    venus: 540,
+    babel: 780,
+    watch: 780,
+    wedding: 780,
+    oath: 540,
+    calling: 720,
+    train: 480,
+    park: 480,
+  },
+  texts: {
+    // The step titles at the top, and the number or mark in front of some of them.
+    'step-vitruvian': {
+      text: 'The big picture',
+      zhTW: { text: '先看全圖', sourceFingerprint: '6a1c7bdd1527' },
+    },
+    'step-pearl': {
+      text: 'Connect Nibfin to Claude',
+      zhTW: { text: '把 Nibfin 接上 Claude', sourceFingerprint: 'd0207c0055ed' },
+    },
+    'mark-pearl': {
+      text: '1',
+      zhTW: { text: '1', sourceFingerprint: '6b86b273ff34' },
+    },
+    'step-venus': {
+      text: 'Install the Nibfin App',
+      zhTW: { text: '安裝 Nibfin App', sourceFingerprint: 'fb7411a6e353' },
+    },
+    'mark-venus': {
+      text: '2',
+      zhTW: { text: '2', sourceFingerprint: 'd4735e3a265e' },
+    },
+    'step-babel': {
+      text: 'Prepare the repository',
+      zhTW: { text: '準備 repo', sourceFingerprint: 'f00f7cf87176' },
+    },
+    'mark-babel': {
+      text: '3',
+      zhTW: { text: '3', sourceFingerprint: '4e07408562be' },
+    },
+    'step-watch': {
+      text: 'Set up a station',
+      zhTW: { text: '找一台電腦當工作站', sourceFingerprint: '3c480b934a8b' },
+    },
+    'mark-watch': {
+      text: '4',
+      zhTW: { text: '4', sourceFingerprint: '4b227777d4dd' },
+    },
+    'step-wedding': {
+      text: 'Sign in twice',
+      zhTW: { text: '再簽兩次名', sourceFingerprint: '5f1f5ffa5ad1' },
+    },
+    'mark-wedding': {
+      text: '4',
+      zhTW: { text: '4', sourceFingerprint: '4b227777d4dd' },
+    },
+    'step-oath': {
+      text: 'Only your team opens Issues',
+      zhTW: { text: '只讓自己人開單', sourceFingerprint: '7827df0c7169' },
+    },
+    'mark-oath': {
+      text: '5',
+      zhTW: { text: '5', sourceFingerprint: 'ef2d127de37b' },
+    },
+    'step-calling': {
+      text: 'Publish the first Issue',
+      zhTW: { text: '發第一張單', sourceFingerprint: 'aaa3a18e1bb3' },
+    },
+    'mark-calling': {
+      text: '✓',
+      zhTW: { text: '✓', sourceFingerprint: '1dabba21cdad' },
+    },
+    'step-train': {
+      text: 'Nibfin takes over',
+      zhTW: { text: '交給尼芬魚', sourceFingerprint: '7d7bfdda71c0' },
+    },
+    // The labels beside the six hands of the vitruvian shot.
+    'hand-claude': {
+      text: 'Connect Claude',
+      zhTW: { text: '接上 Claude', sourceFingerprint: 'afbabbba4f2d' },
+    },
+    'hand-app': {
+      text: 'Install the App',
+      zhTW: { text: '安裝 App', sourceFingerprint: '860a6b447318' },
+    },
+    'hand-repo': {
+      text: 'Prepare the repo',
+      zhTW: { text: '準備 repo', sourceFingerprint: 'a795c3f6677d' },
+    },
+    'hand-station': {
+      text: 'Station',
+      zhTW: { text: '工作站', sourceFingerprint: '115ccf961065' },
+    },
+    'hand-team': {
+      text: 'Team only',
+      zhTW: { text: '只限自己人', sourceFingerprint: 'a3de86644e3c' },
+    },
+    'hand-issue': {
+      text: 'First Issue',
+      zhTW: { text: '第一張單', sourceFingerprint: '26f78d506f82' },
+    },
+    // The spoken lines, which are also their captions.
+    'line-boss-automate': {
+      text: 'Automate everything!',
+      zhTW: { text: '全部自動化！', sourceFingerprint: '3495ea93bee8' },
+    },
+    'line-s1': {
+      text: 'Don\'t panic. Follow the paintings and set up Nibfin.',
+      zhTW: { text: '別慌。跟著名畫走，一起安裝 Nibfin。', sourceFingerprint: 'f6d1327a85ea' },
+    },
+    'line-s2a': {
+      text: 'Five steps, then your first Issue.',
+      zhTW: { text: '五個步驟，再發第一張單。', sourceFingerprint: '33ae2d06de7a' },
+    },
+    'line-s2b': {
+      text: 'You need a Claude account, a GitHub repository you manage,\nand a computer that stays on.',
+      zhTW: { text: '你要有 Claude 帳號、一個你管理的 GitHub repo，\n還有一台不關機的電腦。', sourceFingerprint: 'b6207ac2ca77' },
+    },
+    'line-s3a': {
+      text: 'Open the link in the description and add Nibfin to Claude.',
+      zhTW: { text: '打開說明欄的連結，在 Claude 加入 Nibfin。', sourceFingerprint: '9bf234a62700' },
+    },
+    'line-s3b': {
+      text: 'Then tell Claude: Set up Nibfin in, and your repository\'s name.',
+      zhTW: { text: '然後把畫面上這句話打給 Claude，加上你的 repo 名稱。', sourceFingerprint: '5dc552af600c' },
+    },
+    'line-s3c': {
+      text: 'When it asks you to sign in, use GitHub.',
+      zhTW: { text: '要你登入的時候，用 GitHub 登入。', sourceFingerprint: '74d4cc0bcbce' },
+    },
+    'line-s4a': {
+      text: 'Claude gives you the install link.',
+      zhTW: { text: 'Claude 會給你安裝連結。', sourceFingerprint: '4c2a02e2bb84' },
+    },
+    'line-s4b': {
+      text: 'Choose the account, switch from all repositories\nto only the one you want,',
+      zhTW: { text: '選帳號，預設是全部 repo，改成只選要用的。', sourceFingerprint: '752326a4ef2c' },
+    },
+    'line-s4c': {
+      text: 'choose Install, then tell Claude to continue.',
+      zhTW: { text: '按下安裝，再回來跟 Claude 說繼續。', sourceFingerprint: '59518a0eef7b' },
+    },
+    'line-s5a': {
+      text: 'Claude lists every setting it will change\nand waits for your yes.',
+      zhTW: { text: 'Claude 會先列出要改的設定，你同意才動手。', sourceFingerprint: '17f6496cc8f3' },
+    },
+    'line-s5b': {
+      text: 'The preview shows today\'s values. Take a screenshot,\nbecause nothing restores them for you.',
+      zhTW: { text: '預覽上有現在的值，先截圖留著，因為之後不會自動還原。', sourceFingerprint: '1842a186707e' },
+    },
+    'line-s5c': {
+      text: 'Also, Nibfin merges once its own review passes.',
+      zhTW: { text: '還有，審查通過就會自己合併。', sourceFingerprint: '0fb3371e214c' },
+    },
+    'line-s5d': {
+      text: 'To keep the final say, require one approval\nin the branch ruleset.',
+      zhTW: { text: '想親自把關，就在保護規則裡，把核准人數設成 1。', sourceFingerprint: '0f72b8ae61cb' },
+    },
+    'line-s6a': {
+      text: 'The station is the computer that does the work, so it stays on.',
+      zhTW: { text: '工作站就是幫你做事的電腦，不能關機。', sourceFingerprint: 'f47fda24f82f' },
+    },
+    'line-s6b': {
+      text: 'Install the GitHub CLI and Podman from the links below,\nand log in with the same GitHub account.',
+      zhTW: { text: '先照說明欄的連結，把兩個工具裝好，\n再用同一個 GitHub 帳號登入。', sourceFingerprint: '91889f0faabf' },
+    },
+    'line-s6c': {
+      text: 'Then type these two lines in that computer\'s terminal.',
+      zhTW: { text: '然後在這台電腦的終端機，照順序打這兩行。', sourceFingerprint: '92a8ac918622' },
+    },
+    'line-s7a': {
+      text: 'It asks before it installs. Press y.',
+      zhTW: { text: '它會先問你要不要安裝，按 y。', sourceFingerprint: '4048d6966805' },
+    },
+    'line-s7b': {
+      text: 'Then sign in twice: first to Claude, then open\nthe GitHub address on screen and enter the code.',
+      zhTW: { text: '接著登入兩次：先登入 Claude，\n再打開畫面上的 GitHub 網址，輸入代碼。', sourceFingerprint: '000321c173a2' },
+    },
+    'line-s7c': {
+      text: 'It\'s not a repeat: this one lets this computer work for you.',
+      zhTW: { text: '沒有重複，這次是讓這台電腦能替你做事。', sourceFingerprint: '7032acf2007e' },
+    },
+    'line-fish-duty': {
+      text: 'On duty!',
+      zhTW: { text: '上工！', sourceFingerprint: 'e9d8152e8b51' },
+    },
+    'line-stranger': {
+      text: 'I\'d like to open one too.',
+      zhTW: { text: '我也要開單。', sourceFingerprint: '47b6b6d36831' },
+    },
+    'line-s8a': {
+      text: 'The Issue is what the AI works from.',
+      zhTW: { text: '單子寫什麼，AI 就做什麼。', sourceFingerprint: '3caa8a303ba8' },
+    },
+    'line-s8b': {
+      text: 'So in this repository\'s Settings,\nlet only collaborators open Issues.',
+      zhTW: { text: '所以打開這個 repo 的設定，把開單的人，改成只限協作者。', sourceFingerprint: '25cfbbc0f92c' },
+    },
+    'line-s8c': {
+      text: 'GitHub has no API for it, so set it yourself.',
+      zhTW: { text: 'GitHub 沒有開放代設，這一項要你自己來。', sourceFingerprint: 'b03e531b3876' },
+    },
+    'line-fish-me': {
+      text: 'Me?',
+      zhTW: { text: '我？', sourceFingerprint: '0b71d27200d1' },
+    },
+    'line-s9a': {
+      text: 'Back in Claude, type the sentence on screen,\nand add what you want built.',
+      zhTW: { text: '回到 Claude，照畫面這句打，後面接上你想做的事。', sourceFingerprint: '4262e5e85e8f' },
+    },
+    'line-s9b': {
+      text: 'Check the plan, then the preview.\nIt is published only after you agree.',
+      zhTW: { text: '先看計畫，再看要發布的內容，都同意了才會發出去。', sourceFingerprint: 'd64a59d85db6' },
+    },
+    'line-s10a': {
+      text: 'Now it plans, writes, reviews and merges on its own.',
+      zhTW: { text: '接下來它自己想清楚、寫程式、審查、合併。', sourceFingerprint: '49b3d57dc105' },
+    },
+    'line-s10b': {
+      text: 'When it\'s done, the Issue says delivered.',
+      zhTW: { text: '做完，單子會標上 delivered。', sourceFingerprint: '8b07de7cdc97' },
+    },
+    'line-boss-ask': {
+      text: 'Is it installed yet?',
+      zhTW: { text: '裝好了沒？', sourceFingerprint: '7a2c6d044f42' },
+    },
+    'line-engineer-done': {
+      text: 'Ages ago.',
+      zhTW: { text: '早就好了。', sourceFingerprint: 'a8a3da8e1255' },
+    },
+    'line-s11': {
+      text: 'Add Nibfin from Claude. The link is in the description.',
+      zhTW: { text: '從 Claude 就能加入 Nibfin。連結在說明欄。', sourceFingerprint: 'f618fc5c14e5' },
+    },
+    // The strip of the train shot: the real times of the demo Issue.
+    'road-note': {
+      text: 'Real time (min:sec), sped up',
+      zhTW: { text: '實際時間（分:秒），畫面快轉', sourceFingerprint: 'fc9986fd37dd' },
+    },
+    'road-scope': {
+      text: 'scope',
+      zhTW: { text: 'scope', sourceFingerprint: '5f161c914988' },
+    },
+    'road-scope-time': {
+      text: '0:00',
+      zhTW: { text: '0:00', sourceFingerprint: 'a1810a5d5813' },
+    },
+    'road-shaped': {
+      text: 'shaped',
+      zhTW: { text: 'shaped', sourceFingerprint: '0266a143d4d0' },
+    },
+    'road-shaped-time': {
+      text: '1:48',
+      zhTW: { text: '1:48', sourceFingerprint: 'e428624f393e' },
+    },
+    'road-pr': {
+      text: 'PR',
+      zhTW: { text: 'PR', sourceFingerprint: 'c3972ccd7354' },
+    },
+    'road-pr-time': {
+      text: '3:28',
+      zhTW: { text: '3:28', sourceFingerprint: 'd2c2bee58f1c' },
+    },
+    'road-delivered': {
+      text: 'delivered',
+      zhTW: { text: 'delivered', sourceFingerprint: '373e0712c83c' },
+    },
+    'road-delivered-time': {
+      text: '4:20',
+      zhTW: { text: '4:20', sourceFingerprint: '8801535c6742' },
+    },
+    // The end card of the park shot.
+    'end-name': {
+      text: 'Nibfin',
+      zhTW: { text: 'Nibfin', sourceFingerprint: '930f91bfbd2d' },
+    },
+    'end-address': {
+      text: 'nibfin.com',
+      zhTW: { text: 'nibfin.com', sourceFingerprint: 'def7351b8a3a' },
+    },
+  },
+  lines: [
+    { id: 'boss-automate', text: 'line-boss-automate' },
+    { id: 's1', text: 'line-s1' },
+    { id: 's2a', text: 'line-s2a' },
+    { id: 's2b', text: 'line-s2b' },
+    { id: 's3a', text: 'line-s3a' },
+    { id: 's3b', text: 'line-s3b' },
+    { id: 's3c', text: 'line-s3c' },
+    { id: 's4a', text: 'line-s4a' },
+    { id: 's4b', text: 'line-s4b' },
+    { id: 's4c', text: 'line-s4c' },
+    { id: 's5a', text: 'line-s5a' },
+    { id: 's5b', text: 'line-s5b' },
+    { id: 's5c', text: 'line-s5c' },
+    { id: 's5d', text: 'line-s5d' },
+    { id: 's6a', text: 'line-s6a' },
+    { id: 's6b', text: 'line-s6b' },
+    { id: 's6c', text: 'line-s6c' },
+    { id: 's7a', text: 'line-s7a' },
+    { id: 's7b', text: 'line-s7b' },
+    { id: 's7c', text: 'line-s7c' },
+    { id: 'fish-duty', text: 'line-fish-duty' },
+    { id: 'stranger', text: 'line-stranger' },
+    { id: 's8a', text: 'line-s8a' },
+    { id: 's8b', text: 'line-s8b' },
+    { id: 's8c', text: 'line-s8c' },
+    { id: 'fish-me', text: 'line-fish-me' },
+    { id: 's9a', text: 'line-s9a' },
+    { id: 's9b', text: 'line-s9b' },
+    { id: 's10a', text: 'line-s10a' },
+    { id: 's10b', text: 'line-s10b' },
+    { id: 'boss-ask', text: 'line-boss-ask' },
+    { id: 'engineer-done', text: 'line-engineer-done' },
+    { id: 's11', text: 'line-s11' },
+  ],
+} as const satisfies InstallFilm;
+
+export type InstallTextName = keyof typeof installFilm.texts;
+
+export type InstallLineId = typeof installFilm.lines[number]['id'];
+
 /** The menu case Short's sentences in one language, in the order of its parts. */
 export const getMenuNarration = (language: Language): SpokenSentence[] =>
   MENU_PARTS.map(part => getSpokenSentence(menuShort.narration[part], language));
