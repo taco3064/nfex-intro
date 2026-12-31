@@ -1,13 +1,30 @@
 import type { FC } from 'react';
 import { AbsoluteFill } from 'remotion';
 import type { Language } from '../storyboard';
+import { Captions } from './Captions';
+import { getInstallTexts } from './copy';
+import { EndCard } from './EndCard';
+import { HandLabels } from './HandLabels';
 import { Panels } from './Panel';
 import { Picture } from './Picture';
+import { Road } from './Road';
+import { StepTitles } from './StepTitles';
+import { useInstallFonts } from './use-fonts';
 
-/** The installation film in one language: the clay picture, and that language's screens over it. It has no words and no sound yet. */
-export const InstallFilm: FC<{ readonly language: Language }> = ({ language }) => (
-  <AbsoluteFill>
-    <Picture />
-    <Panels language={language} />
-  </AbsoluteFill>
-);
+/** The installation film in one language: the clay picture, that language's screens over it, and its words on top. It has no sound yet. */
+export const InstallFilm: FC<{ readonly language: Language }> = ({ language }) => {
+  useInstallFonts(language);
+  const texts = getInstallTexts(language);
+
+  return (
+    <AbsoluteFill>
+      <Picture />
+      <Panels language={language} />
+      <StepTitles texts={texts} />
+      <HandLabels texts={texts} />
+      <Road language={language} texts={texts} />
+      <EndCard texts={texts} />
+      <Captions language={language} texts={texts} />
+    </AbsoluteFill>
+  );
+};
