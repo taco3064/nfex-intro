@@ -8,10 +8,11 @@ import { HandLabels } from './HandLabels';
 import { Panels } from './Panel';
 import { Picture } from './Picture';
 import { Road } from './Road';
+import { Soundtrack } from './Soundtrack';
 import { StepTitles } from './StepTitles';
 import { useInstallFonts } from './use-fonts';
 
-/** The installation film in one language: the clay picture, that language's screens over it, and its words on top. It has no sound yet. */
+/** The installation film in one language: the clay picture, that language's screens over it, its words on top, and its voices over the shared music and effects. */
 export const InstallFilm: FC<{ readonly language: Language }> = ({ language }) => {
   useInstallFonts(language);
   const texts = getInstallTexts(language);
@@ -25,6 +26,7 @@ export const InstallFilm: FC<{ readonly language: Language }> = ({ language }) =
       <Road language={language} texts={texts} />
       <EndCard texts={texts} />
       <Captions language={language} texts={texts} />
+      <Soundtrack language={language} />
     </AbsoluteFill>
   );
 };

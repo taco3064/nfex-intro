@@ -1,4 +1,6 @@
 import type { FrameRange } from '../mix';
+import { getStepBackFactor } from '../step-back';
+import type { SteppedBackRange } from '../step-back';
 import { FPS } from '../storyboard';
 import type { Language } from '../storyboard';
 import { upgradeLineTimings } from './timing';
@@ -24,9 +26,6 @@ export const getUpgradeLineRange = ({ from, seconds }: UpgradeLineTiming, langua
   end: from + Math.ceil(seconds[language] * FPS),
 });
 
-/** Frames in which a sound plays at its open level times the factor. */
-type SteppedBackRange = FrameRange & { readonly factor: number };
-
 type SteppedBackRanges = Readonly<Record<'music' | 'effects', readonly SteppedBackRange[]>>;
 
 const findSteppedBackRanges = (language: Language): SteppedBackRanges => ({
@@ -42,21 +41,10 @@ const steppedBackRanges: Readonly<Record<Language, SteppedBackRanges>> = {
   'zh-TW': findSteppedBackRanges('zh-TW'),
 };
 
-/**
- * The factor on a sound's open level at a frame: a range's own factor on all of its frames, and 1
- * from UPGRADE_RAMP_FRAMES away from it. Near two ranges, the lower value wins.
- */
-const getFactor = (frame: number, ranges: readonly SteppedBackRange[]): number =>
-  Math.min(...ranges.map(({ start, end, factor }) => {
-    const distance = Math.max(start - frame, frame - (end - 1), 0);
-    // Equal steps in decibels sound even; equal steps in volume would not.
-    return factor ** (1 - Math.min(1, distance / UPGRADE_RAMP_FRAMES));
-  }));
-
 /** The music's volume at a frame of one language's film. */
 export const getUpgradeMusicVolume = (frame: number, language: Language): number =>
-  UPGRADE_MUSIC_VOLUME * getFactor(frame, steppedBackRanges[language].music);
+  UPGRADE_MUSIC_VOLUME * getStepBackFactor(frame, steppedBackRanges[language].music, UPGRADE_RAMP_FRAMES);
 
 /** The effects' volume at a frame of one language's film. */
 export const getUpgradeEffectsVolume = (frame: number, language: Language): number =>
-  UPGRADE_EFFECTS_VOLUME * getFactor(frame, steppedBackRanges[language].effects);
+  UPGRADE_EFFECTS_VOLUME * getStepBackFactor(frame, steppedBackRanges[language].effects, UPGRADE_RAMP_FRAMES);
