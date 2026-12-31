@@ -227,6 +227,8 @@ export type InstallLineTiming = {
   readonly effects: number;
 };
 
+// The `music` of s5d, s10a and s10b is lower than the 0.45 of the finished material: the music is
+// louder there, and at 0.45 it would be less than 12 dB below the narrator.
 const lineTimes: Readonly<Record<InstallLineId, Omit<InstallLineTiming, 'id' | 'text'>>> = {
   'boss-automate': { shot: 'liberty', speaker: 'boss', style: 'shout', start: { 'en': 2.75, 'zh-TW': 2.75 }, seconds: { 'en': 1.266, 'zh-TW': 1.428 }, music: 0.6, effects: 0.85 },
   's1': { shot: 'liberty', speaker: 'narrator', style: 'narration', start: { 'en': 6.3, 'zh-TW': 6.3 }, seconds: { 'en': 3.051, 'zh-TW': 2.832 }, music: 0.45, effects: 0.6 },
@@ -241,7 +243,7 @@ const lineTimes: Readonly<Record<InstallLineId, Omit<InstallLineTiming, 'id' | '
   's5a': { shot: 'babel', speaker: 'narrator', style: 'narration', start: { 'en': 68.4, 'zh-TW': 68.4 }, seconds: { 'en': 3.468, 'zh-TW': 3.306 }, music: 0.45, effects: 0.6 },
   's5b': { shot: 'babel', speaker: 'narrator', style: 'narration', start: { 'en': 72.248, 'zh-TW': 72.086 }, seconds: { 'en': 5.232, 'zh-TW': 5.464 }, music: 0.45, effects: 0.6 },
   's5c': { shot: 'babel', speaker: 'narrator', style: 'narration', start: { 'en': 77.86, 'zh-TW': 77.931 }, seconds: { 'en': 3.269, 'zh-TW': 3.339 }, music: 0.45, effects: 0.6 },
-  's5d': { shot: 'babel', speaker: 'narrator', style: 'narration', start: { 'en': 81.509, 'zh-TW': 81.65 }, seconds: { 'en': 3.866, 'zh-TW': 5.021 }, music: 0.45, effects: 0.6 },
+  's5d': { shot: 'babel', speaker: 'narrator', style: 'narration', start: { 'en': 81.509, 'zh-TW': 81.65 }, seconds: { 'en': 3.866, 'zh-TW': 5.021 }, music: 0.36, effects: 0.6 },
   's6a': { shot: 'watch', speaker: 'narrator', style: 'narration', start: { 'en': 96.4, 'zh-TW': 96.4 }, seconds: { 'en': 3.435, 'zh-TW': 3.24 }, music: 0.45, effects: 0.6 },
   's6b': { shot: 'watch', speaker: 'narrator', style: 'narration', start: { 'en': 100.215, 'zh-TW': 100.02 }, seconds: { 'en': 6.654, 'zh-TW': 5.762 }, music: 0.45, effects: 0.6 },
   's6c': { shot: 'watch', speaker: 'narrator', style: 'narration', start: { 'en': 107.249, 'zh-TW': 106.162 }, seconds: { 'en': 2.87, 'zh-TW': 3.713 }, music: 0.45, effects: 0.6 },
@@ -256,8 +258,8 @@ const lineTimes: Readonly<Record<InstallLineId, Omit<InstallLineTiming, 'id' | '
   'fish-me': { shot: 'calling', speaker: 'fish', style: 'fish', start: { 'en': 162, 'zh-TW': 162 }, seconds: { 'en': 0.442, 'zh-TW': 0.57 }, music: 0.6, effects: 0.85 },
   's9a': { shot: 'calling', speaker: 'narrator', style: 'narration', start: { 'en': 164.6, 'zh-TW': 164.6 }, seconds: { 'en': 4.125, 'zh-TW': 4.045 }, music: 0.45, effects: 0.6 },
   's9b': { shot: 'calling', speaker: 'narrator', style: 'narration', start: { 'en': 171.5, 'zh-TW': 171.5 }, seconds: { 'en': 4.013, 'zh-TW': 4.895 }, music: 0.45, effects: 0.6 },
-  's10a': { shot: 'train', speaker: 'narrator', style: 'narration', start: { 'en': 188, 'zh-TW': 188 }, seconds: { 'en': 3.506, 'zh-TW': 4.023 }, music: 0.45, effects: 0.6 },
-  's10b': { shot: 'train', speaker: 'narrator', style: 'narration', start: { 'en': 191.886, 'zh-TW': 192.403 }, seconds: { 'en': 2.153, 'zh-TW': 2.069 }, music: 0.45, effects: 0.6 },
+  's10a': { shot: 'train', speaker: 'narrator', style: 'narration', start: { 'en': 188, 'zh-TW': 188 }, seconds: { 'en': 3.506, 'zh-TW': 4.023 }, music: 0.25, effects: 0.6 },
+  's10b': { shot: 'train', speaker: 'narrator', style: 'narration', start: { 'en': 191.886, 'zh-TW': 192.403 }, seconds: { 'en': 2.153, 'zh-TW': 2.069 }, music: 0.25, effects: 0.6 },
   'boss-ask': { shot: 'park', speaker: 'boss', style: 'shout', start: { 'en': 201.2, 'zh-TW': 201.2 }, seconds: { 'en': 1.309, 'zh-TW': 0.876 }, music: 0.6, effects: 0.85 },
   'engineer-done': { shot: 'park', speaker: 'engineer', style: 'engineer', start: { 'en': 203.7, 'zh-TW': 203.7 }, seconds: { 'en': 0.92, 'zh-TW': 0.953 }, music: 0.6, effects: 0.85 },
   's11': { shot: 'park', speaker: 'narrator', style: 'narration', start: { 'en': 208.6, 'zh-TW': 208.6 }, seconds: { 'en': 3.286, 'zh-TW': 3.381 }, music: 0.45, effects: 0.6 },
