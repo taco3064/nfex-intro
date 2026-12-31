@@ -1,0 +1,1072 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "frames": 6480,
+ "shots": [
+  {
+   "id": "liberty",
+   "from": 0,
+   "to": 360,
+   "frames": 360,
+   "clip": "clips/01-liberty1.mp4"
+  },
+  {
+   "id": "vitruvian",
+   "from": 360,
+   "to": 780,
+   "frames": 420,
+   "clip": "clips/02-vitruvian2.mp4"
+  },
+  {
+   "id": "pearl",
+   "from": 780,
+   "to": 1380,
+   "frames": 600,
+   "clip": "clips/03-pearl3.mp4"
+  },
+  {
+   "id": "venus",
+   "from": 1380,
+   "to": 1920,
+   "frames": 540,
+   "clip": "clips/04-venus4.mp4"
+  },
+  {
+   "id": "babel",
+   "from": 1920,
+   "to": 2700,
+   "frames": 780,
+   "clip": "clips/05-babel5.mp4"
+  },
+  {
+   "id": "watch",
+   "from": 2700,
+   "to": 3480,
+   "frames": 780,
+   "clip": "clips/06-watch6.mp4"
+  },
+  {
+   "id": "wedding",
+   "from": 3480,
+   "to": 4260,
+   "frames": 780,
+   "clip": "clips/07-wedding7.mp4"
+  },
+  {
+   "id": "oath",
+   "from": 4260,
+   "to": 4800,
+   "frames": 540,
+   "clip": "clips/08-oath8.mp4"
+  },
+  {
+   "id": "calling",
+   "from": 4800,
+   "to": 5520,
+   "frames": 720,
+   "clip": "clips/09-calling9.mp4"
+  },
+  {
+   "id": "train",
+   "from": 5520,
+   "to": 6000,
+   "frames": 480,
+   "clip": "clips/10-train10.mp4"
+  },
+  {
+   "id": "park",
+   "from": 6000,
+   "to": 6480,
+   "frames": 480,
+   "clip": "clips/11-park11.mp4"
+  }
+ ],
+ "panel": {
+  "x": 1024,
+  "y": 168,
+  "width": 852,
+  "height": 672,
+  "slide": 60,
+  "slideFrames": 14,
+  "shots": [
+   {
+    "shot": "pearl",
+    "from": 849,
+    "to": 1380,
+    "clip": {
+     "en": "panels/en-03.mp4",
+     "zh-TW": "panels/zh-TW-03.mp4"
+    }
+   },
+   {
+    "shot": "venus",
+    "from": 1385,
+    "to": 1920,
+    "clip": {
+     "en": "panels/en-04.mp4",
+     "zh-TW": "panels/zh-TW-04.mp4"
+    }
+   },
+   {
+    "shot": "babel",
+    "from": 1925,
+    "to": 2700,
+    "clip": {
+     "en": "panels/en-05.mp4",
+     "zh-TW": "panels/zh-TW-05.mp4"
+    }
+   },
+   {
+    "shot": "watch",
+    "from": 2705,
+    "to": 3480,
+    "clip": {
+     "en": "panels/en-06.mp4",
+     "zh-TW": "panels/zh-TW-06.mp4"
+    }
+   },
+   {
+    "shot": "wedding",
+    "from": 3485,
+    "to": 4011,
+    "clip": {
+     "en": "panels/en-07.mp4",
+     "zh-TW": "panels/zh-TW-07.mp4"
+    }
+   },
+   {
+    "shot": "oath",
+    "from": 4265,
+    "to": 4800,
+    "clip": {
+     "en": "panels/en-08.mp4",
+     "zh-TW": "panels/zh-TW-08.mp4"
+    }
+   },
+   {
+    "shot": "calling",
+    "from": 4805,
+    "to": 5520,
+    "clip": {
+     "en": "panels/en-09.mp4",
+     "zh-TW": "panels/zh-TW-09.mp4"
+    }
+   }
+  ]
+ },
+ "steps": [
+  {
+   "shot": "vitruvian",
+   "from": 366,
+   "to": 780,
+   "mark": null,
+   "en": "The big picture",
+   "zh-TW": "先看全圖",
+   "center": 960,
+   "y": 28
+  },
+  {
+   "shot": "pearl",
+   "from": 786,
+   "to": 1380,
+   "mark": "1",
+   "en": "Connect Nibfin to Claude",
+   "zh-TW": "把 Nibfin 接上 Claude",
+   "x": 44,
+   "y": 40
+  },
+  {
+   "shot": "venus",
+   "from": 1386,
+   "to": 1920,
+   "mark": "2",
+   "en": "Install the Nibfin App",
+   "zh-TW": "安裝 Nibfin App",
+   "x": 44,
+   "y": 40
+  },
+  {
+   "shot": "babel",
+   "from": 1926,
+   "to": 2700,
+   "mark": "3",
+   "en": "Prepare the repository",
+   "zh-TW": "準備 repo",
+   "x": 44,
+   "y": 40
+  },
+  {
+   "shot": "watch",
+   "from": 2706,
+   "to": 3480,
+   "mark": "4",
+   "en": "Set up a station",
+   "zh-TW": "找一台電腦當工作站",
+   "x": 44,
+   "y": 40
+  },
+  {
+   "shot": "wedding",
+   "from": 3486,
+   "to": 4260,
+   "mark": "4",
+   "en": "Sign in twice",
+   "zh-TW": "再簽兩次名",
+   "x": 44,
+   "y": 40
+  },
+  {
+   "shot": "oath",
+   "from": 4266,
+   "to": 4800,
+   "mark": "5",
+   "en": "Only your team opens Issues",
+   "zh-TW": "只讓自己人開單",
+   "x": 44,
+   "y": 40
+  },
+  {
+   "shot": "calling",
+   "from": 4806,
+   "to": 5520,
+   "mark": "✓",
+   "en": "Publish the first Issue",
+   "zh-TW": "發第一張單",
+   "x": 44,
+   "y": 40
+  },
+  {
+   "shot": "train",
+   "from": 5526,
+   "to": 6000,
+   "mark": null,
+   "en": "Nibfin takes over",
+   "zh-TW": "交給尼芬魚",
+   "x": 44,
+   "y": 40
+  }
+ ],
+ "hands": [
+  {
+   "id": "claude",
+   "from": 387,
+   "to": 780,
+   "x": 515,
+   "y": 335,
+   "side": "left",
+   "en": "Connect Claude",
+   "zh-TW": "接上 Claude"
+  },
+  {
+   "id": "app",
+   "from": 405,
+   "to": 780,
+   "x": 663,
+   "y": 148,
+   "side": "left",
+   "en": "Install the App",
+   "zh-TW": "安裝 App"
+  },
+  {
+   "id": "repo",
+   "from": 423,
+   "to": 780,
+   "x": 1252,
+   "y": 148,
+   "side": "right",
+   "en": "Prepare the repo",
+   "zh-TW": "準備 repo"
+  },
+  {
+   "id": "station",
+   "from": 441,
+   "to": 780,
+   "x": 1399,
+   "y": 337,
+   "side": "right",
+   "en": "Station",
+   "zh-TW": "工作站"
+  },
+  {
+   "id": "team",
+   "from": 459,
+   "to": 780,
+   "x": 1433,
+   "y": 622,
+   "side": "right",
+   "en": "Team only",
+   "zh-TW": "只限自己人"
+  },
+  {
+   "id": "issue",
+   "from": 480,
+   "to": 780,
+   "x": 482,
+   "y": 622,
+   "side": "left",
+   "en": "First Issue",
+   "zh-TW": "第一張單"
+  }
+ ],
+ "lines": [
+  {
+   "id": "boss-automate",
+   "shot": "liberty",
+   "speaker": "boss",
+   "style": "shout",
+   "en": "Automate everything!",
+   "zh-TW": "全部自動化！",
+   "start": {
+    "en": 2.75,
+    "zh-TW": 2.75
+   },
+   "seconds": {
+    "en": 1.266,
+    "zh-TW": 1.428
+   },
+   "music": 0.6,
+   "effects": 0.85
+  },
+  {
+   "id": "s1",
+   "shot": "liberty",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Don't panic. Follow the paintings and set up Nibfin.",
+   "zh-TW": "別慌。跟著名畫走，一起安裝 Nibfin。",
+   "start": {
+    "en": 6.3,
+    "zh-TW": 6.3
+   },
+   "seconds": {
+    "en": 3.051,
+    "zh-TW": 2.832
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s2a",
+   "shot": "vitruvian",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Five steps, then your first Issue.",
+   "zh-TW": "五個步驟，再發第一張單。",
+   "start": {
+    "en": 16.6,
+    "zh-TW": 16.6
+   },
+   "seconds": {
+    "en": 1.827,
+    "zh-TW": 1.904
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s2b",
+   "shot": "vitruvian",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "You need a Claude account, a GitHub repository you manage,\nand a computer that stays on.",
+   "zh-TW": "你要有 Claude 帳號、一個你管理的 GitHub repo，\n還有一台不關機的電腦。",
+   "start": {
+    "en": 18.807,
+    "zh-TW": 18.884
+   },
+   "seconds": {
+    "en": 5.44,
+    "zh-TW": 5.708
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s3a",
+   "shot": "pearl",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Open the link in the description and add Nibfin to Claude.",
+   "zh-TW": "打開說明欄的連結，在 Claude 加入 Nibfin。",
+   "start": {
+    "en": 29.6,
+    "zh-TW": 29.6
+   },
+   "seconds": {
+    "en": 3.208,
+    "zh-TW": 3.637
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s3b",
+   "shot": "pearl",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Then tell Claude: Set up Nibfin in, and your repository's name.",
+   "zh-TW": "然後把畫面上這句話打給 Claude，加上你的 repo 名稱。",
+   "start": {
+    "en": 33.188,
+    "zh-TW": 33.617
+   },
+   "seconds": {
+    "en": 3.948,
+    "zh-TW": 4.003
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s3c",
+   "shot": "pearl",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "When it asks you to sign in, use GitHub.",
+   "zh-TW": "要你登入的時候，用 GitHub 登入。",
+   "start": {
+    "en": 37.517,
+    "zh-TW": 38.0
+   },
+   "seconds": {
+    "en": 2.225,
+    "zh-TW": 2.957
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s4a",
+   "shot": "venus",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Claude gives you the install link.",
+   "zh-TW": "Claude 會給你安裝連結。",
+   "start": {
+    "en": 49.6,
+    "zh-TW": 49.6
+   },
+   "seconds": {
+    "en": 1.746,
+    "zh-TW": 2.211
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s4b",
+   "shot": "venus",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Choose the account, switch from all repositories\nto only the one you want,",
+   "zh-TW": "選帳號，預設是全部 repo，改成只選要用的。",
+   "start": {
+    "en": 51.726,
+    "zh-TW": 52.191
+   },
+   "seconds": {
+    "en": 4.299,
+    "zh-TW": 3.818
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s4c",
+   "shot": "venus",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "choose Install, then tell Claude to continue.",
+   "zh-TW": "按下安裝，再回來跟 Claude 說繼續。",
+   "start": {
+    "en": 56.405,
+    "zh-TW": 56.389
+   },
+   "seconds": {
+    "en": 2.583,
+    "zh-TW": 3.103
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s5a",
+   "shot": "babel",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Claude lists every setting it will change\nand waits for your yes.",
+   "zh-TW": "Claude 會先列出要改的設定，你同意才動手。",
+   "start": {
+    "en": 68.4,
+    "zh-TW": 68.4
+   },
+   "seconds": {
+    "en": 3.468,
+    "zh-TW": 3.306
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s5b",
+   "shot": "babel",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "The preview shows today's values. Take a screenshot,\nbecause nothing restores them for you.",
+   "zh-TW": "預覽上有現在的值，先截圖留著，因為之後不會自動還原。",
+   "start": {
+    "en": 72.248,
+    "zh-TW": 72.086
+   },
+   "seconds": {
+    "en": 5.232,
+    "zh-TW": 5.464
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s5c",
+   "shot": "babel",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Also, Nibfin merges once its own review passes.",
+   "zh-TW": "還有，審查通過就會自己合併。",
+   "start": {
+    "en": 77.86,
+    "zh-TW": 77.931
+   },
+   "seconds": {
+    "en": 3.269,
+    "zh-TW": 3.339
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s5d",
+   "shot": "babel",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "To keep the final say, require one approval\nin the branch ruleset.",
+   "zh-TW": "想親自把關，就在保護規則裡，把核准人數設成 1。",
+   "start": {
+    "en": 81.509,
+    "zh-TW": 81.65
+   },
+   "seconds": {
+    "en": 3.866,
+    "zh-TW": 5.021
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s6a",
+   "shot": "watch",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "The station is the computer that does the work, so it stays on.",
+   "zh-TW": "工作站就是幫你做事的電腦，不能關機。",
+   "start": {
+    "en": 96.4,
+    "zh-TW": 96.4
+   },
+   "seconds": {
+    "en": 3.435,
+    "zh-TW": 3.24
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s6b",
+   "shot": "watch",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Install the GitHub CLI and Podman from the links below,\nand log in with the same GitHub account.",
+   "zh-TW": "先照說明欄的連結，把兩個工具裝好，\n再用同一個 GitHub 帳號登入。",
+   "start": {
+    "en": 100.215,
+    "zh-TW": 100.02
+   },
+   "seconds": {
+    "en": 6.654,
+    "zh-TW": 5.762
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s6c",
+   "shot": "watch",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Then type these two lines in that computer's terminal.",
+   "zh-TW": "然後在這台電腦的終端機，照順序打這兩行。",
+   "start": {
+    "en": 107.249,
+    "zh-TW": 106.162
+   },
+   "seconds": {
+    "en": 2.87,
+    "zh-TW": 3.713
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s7a",
+   "shot": "wedding",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "It asks before it installs. Press y.",
+   "zh-TW": "它會先問你要不要安裝，按 y。",
+   "start": {
+    "en": 118.0,
+    "zh-TW": 118.0
+   },
+   "seconds": {
+    "en": 2.515,
+    "zh-TW": 3.914
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s7b",
+   "shot": "wedding",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Then sign in twice: first to Claude, then open\nthe GitHub address on screen and enter the code.",
+   "zh-TW": "接著登入兩次：先登入 Claude，\n再打開畫面上的 GitHub 網址，輸入代碼。",
+   "start": {
+    "en": 120.895,
+    "zh-TW": 122.294
+   },
+   "seconds": {
+    "en": 6.138,
+    "zh-TW": 6.549
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s7c",
+   "shot": "wedding",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "It's not a repeat: this one lets this computer work for you.",
+   "zh-TW": "沒有重複，這次是讓這台電腦能替你做事。",
+   "start": {
+    "en": 127.413,
+    "zh-TW": 129.223
+   },
+   "seconds": {
+    "en": 3.39,
+    "zh-TW": 3.499
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "fish-duty",
+   "shot": "wedding",
+   "speaker": "fish",
+   "style": "fish",
+   "en": "On duty!",
+   "zh-TW": "上工！",
+   "start": {
+    "en": 139.9,
+    "zh-TW": 139.9
+   },
+   "seconds": {
+    "en": 0.623,
+    "zh-TW": 0.71
+   },
+   "music": 0.6,
+   "effects": 0.85
+  },
+  {
+   "id": "stranger",
+   "shot": "oath",
+   "speaker": "stranger",
+   "style": "stranger",
+   "en": "I'd like to open one too.",
+   "zh-TW": "我也要開單。",
+   "start": {
+    "en": 143.7,
+    "zh-TW": 143.7
+   },
+   "seconds": {
+    "en": 1.48,
+    "zh-TW": 1.054
+   },
+   "music": 0.6,
+   "effects": 0.85
+  },
+  {
+   "id": "s8a",
+   "shot": "oath",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "The Issue is what the AI works from.",
+   "zh-TW": "單子寫什麼，AI 就做什麼。",
+   "start": {
+    "en": 148.3,
+    "zh-TW": 148.3
+   },
+   "seconds": {
+    "en": 1.99,
+    "zh-TW": 2.138
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s8b",
+   "shot": "oath",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "So in this repository's Settings,\nlet only collaborators open Issues.",
+   "zh-TW": "所以打開這個 repo 的設定，把開單的人，改成只限協作者。",
+   "start": {
+    "en": 150.67,
+    "zh-TW": 150.818
+   },
+   "seconds": {
+    "en": 4.447,
+    "zh-TW": 4.684
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s8c",
+   "shot": "oath",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "GitHub has no API for it, so set it yourself.",
+   "zh-TW": "GitHub 沒有開放代設，這一項要你自己來。",
+   "start": {
+    "en": 155.497,
+    "zh-TW": 155.882
+   },
+   "seconds": {
+    "en": 2.971,
+    "zh-TW": 3.45
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "fish-me",
+   "shot": "calling",
+   "speaker": "fish",
+   "style": "fish",
+   "en": "Me?",
+   "zh-TW": "我？",
+   "start": {
+    "en": 162.0,
+    "zh-TW": 162.0
+   },
+   "seconds": {
+    "en": 0.442,
+    "zh-TW": 0.57
+   },
+   "music": 0.6,
+   "effects": 0.85
+  },
+  {
+   "id": "s9a",
+   "shot": "calling",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Back in Claude, type the sentence on screen,\nand add what you want built.",
+   "zh-TW": "回到 Claude，照畫面這句打，後面接上你想做的事。",
+   "start": {
+    "en": 164.6,
+    "zh-TW": 164.6
+   },
+   "seconds": {
+    "en": 4.125,
+    "zh-TW": 4.045
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s9b",
+   "shot": "calling",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Check the plan, then the preview.\nIt is published only after you agree.",
+   "zh-TW": "先看計畫，再看要發布的內容，都同意了才會發出去。",
+   "start": {
+    "en": 171.5,
+    "zh-TW": 171.5
+   },
+   "seconds": {
+    "en": 4.013,
+    "zh-TW": 4.895
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s10a",
+   "shot": "train",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Now it plans, writes, reviews and merges on its own.",
+   "zh-TW": "接下來它自己想清楚、寫程式、審查、合併。",
+   "start": {
+    "en": 188.0,
+    "zh-TW": 188.0
+   },
+   "seconds": {
+    "en": 3.506,
+    "zh-TW": 4.023
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "s10b",
+   "shot": "train",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "When it's done, the Issue says delivered.",
+   "zh-TW": "做完，單子會標上 delivered。",
+   "start": {
+    "en": 191.886,
+    "zh-TW": 192.403
+   },
+   "seconds": {
+    "en": 2.153,
+    "zh-TW": 2.069
+   },
+   "music": 0.45,
+   "effects": 0.6
+  },
+  {
+   "id": "boss-ask",
+   "shot": "park",
+   "speaker": "boss",
+   "style": "shout",
+   "en": "Is it installed yet?",
+   "zh-TW": "裝好了沒？",
+   "start": {
+    "en": 201.2,
+    "zh-TW": 201.2
+   },
+   "seconds": {
+    "en": 1.309,
+    "zh-TW": 0.876
+   },
+   "music": 0.6,
+   "effects": 0.85
+  },
+  {
+   "id": "engineer-done",
+   "shot": "park",
+   "speaker": "engineer",
+   "style": "engineer",
+   "en": "Ages ago.",
+   "zh-TW": "早就好了。",
+   "start": {
+    "en": 203.7,
+    "zh-TW": 203.7
+   },
+   "seconds": {
+    "en": 0.92,
+    "zh-TW": 0.953
+   },
+   "music": 0.6,
+   "effects": 0.85
+  },
+  {
+   "id": "s11",
+   "shot": "park",
+   "speaker": "narrator",
+   "style": "narration",
+   "en": "Add Nibfin from Claude. The link is in the description.",
+   "zh-TW": "從 Claude 就能加入 Nibfin。連結在說明欄。",
+   "start": {
+    "en": 208.6,
+    "zh-TW": 208.6
+   },
+   "seconds": {
+    "en": 3.286,
+    "zh-TW": 3.381
+   },
+   "music": 0.45,
+   "effects": 0.6
+  }
+ ],
+ "road": {
+  "shot": "train",
+  "x": 44,
+  "y": 150,
+  "width": 1240,
+  "height": 148,
+  "from": 5547,
+  "to": 6000,
+  "note": {
+   "en": "Real time (min:sec), sped up",
+   "zh-TW": "實際時間（分:秒），畫面快轉"
+  },
+  "stops": [
+   {
+    "id": "scope",
+    "label": "scope",
+    "time": "0:00",
+    "plate": "#7a5cff",
+    "text": "#ffffff",
+    "from": {
+     "en": 5562,
+     "zh-TW": 5562
+    }
+   },
+   {
+    "id": "shaped",
+    "label": "shaped",
+    "time": "1:48",
+    "plate": "#2f7fd6",
+    "text": "#ffffff",
+    "from": {
+     "en": 5670,
+     "zh-TW": 5670
+    }
+   },
+   {
+    "id": "pr",
+    "label": "PR",
+    "time": "3:28",
+    "plate": "#e08a2b",
+    "text": "#2b1a06",
+    "from": {
+     "en": 5718,
+     "zh-TW": 5718
+    }
+   },
+   {
+    "id": "delivered",
+    "label": "delivered",
+    "time": "4:20",
+    "plate": "#1e9a5a",
+    "text": "#ffffff",
+    "from": {
+     "en": 5778,
+     "zh-TW": 5793
+    }
+   }
+  ],
+  "proof": {
+   "image": "img/delivered.jpg",
+   "x": 1340,
+   "y": 150,
+   "width": 520,
+   "border": "#e0a93a",
+   "from": {
+    "en": 5790,
+    "zh-TW": 5805
+   }
+  }
+ },
+ "end": {
+  "shot": "park",
+  "from": 6246,
+  "to": 6480,
+  "name": "Nibfin",
+  "address": "nibfin.com"
+ },
+ "styles": {
+  "narration": {
+   "plate": "#1b1633",
+   "text": "#ffffff",
+   "size": 44,
+   "bottom": 34
+  },
+  "shout": {
+   "plate": "#c4121f",
+   "text": "#ffffff",
+   "size": 74,
+   "bottom": 60
+  },
+  "fish": {
+   "plate": "#ffffff",
+   "text": "#4a2fc0",
+   "size": 62,
+   "bottom": 34
+  },
+  "stranger": {
+   "plate": "#5a5f75",
+   "text": "#ffffff",
+   "size": 54,
+   "bottom": 34
+  },
+  "engineer": {
+   "plate": "#5b3df0",
+   "text": "#ffffff",
+   "size": 62,
+   "bottom": 60
+  }
+ },
+ "mix": {
+  "voice": 0.9,
+  "music": 0.42,
+  "effects": 0.5,
+  "rampSeconds": 0.25
+ },
+ "keyFrames": [
+  60,
+  200,
+  330,
+  420,
+  560,
+  760,
+  900,
+  1010,
+  1200,
+  1330,
+  1420,
+  1600,
+  1800,
+  1880,
+  2060,
+  2180,
+  2400,
+  2600,
+  2760,
+  2900,
+  3100,
+  3300,
+  3400,
+  3540,
+  3720,
+  3850,
+  4080,
+  4200,
+  4350,
+  4480,
+  4600,
+  4700,
+  4780,
+  4900,
+  5050,
+  5200,
+  5300,
+  5420,
+  5560,
+  5700,
+  5800,
+  5900,
+  6060,
+  6150,
+  6260,
+  6400,
+  6479
+ ]
+}
