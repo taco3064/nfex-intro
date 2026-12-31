@@ -28,7 +28,7 @@ Nobody edited this film on a timeline. It went through the same loop [Nibfin](ht
 | Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
 | Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, Nibfin starts the `deploy` workflow: it runs `npm run render`, checks the format and loudness of ten films, and only then publishes those ten to GitHub Pages. The two installation films are rendered too, but not checked or published yet. |
+| Verify | After each merge, Nibfin starts the `deploy` workflow: it runs `npm run render`, checks the format and loudness of all twelve films, and only then publishes them to GitHub Pages. |
 
 ## What this experiment shows
 
@@ -82,7 +82,7 @@ The film has an English and a Traditional Chinese version with the same scenes. 
 | Clay paintings Short: security holes are published, the boss rushes, the engineer burns out, and Nibfin takes over the upgrades | `out/upgrade-short.mp4` | `out/upgrade-short-zh-TW.mp4` |
 | Installation film: how to install Nibfin, up to the first Issue | `out/install.mp4` | `out/install-zh-TW.mp4` |
 
-The `deploy` workflow checks and publishes the first ten. The two installation films are not published yet.
+The `deploy` workflow checks and publishes all twelve.
 
 Each menu case Short is about 35 seconds long and has narration and music, but no captions: the texts on screen say what the voice says. It shows a pre-order system that Nibfin built for a restaurant. The shop, the menu and the booking in it are fictional, the chat is recreated, and the English ordering page was translated for the film.
 
