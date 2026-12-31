@@ -32,13 +32,13 @@ jobs:
       - if: steps.project.outputs.ready == 'true'
         run: npm ci
       - if: steps.project.outputs.ready == 'true'
-        name: Render the ten films (two languages; landscape, vertical, the vertical short, the menu case short and the clay paintings short)
+        name: Render the twelve films (two languages; landscape, vertical, the vertical short, the menu case short, the clay paintings short and the installation film)
         run: npm run render
       - if: steps.project.outputs.ready == 'true'
         name: Check format and loudness of each film (R1.1, R1.3, R4.9, R5.6)
         run: |
           set -euo pipefail
-          for film in out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4; do
+          for film in out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4 out/install.mp4 out/install-zh-TW.mp4; do
             case "$film" in *vertical*|*short*) w=1080; h=1920 ;; *) w=1920; h=1080 ;; esac
             echo "== $film"
             probe=$(npx remotion ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of default=nw=1 "$film")
@@ -51,6 +51,10 @@ jobs:
               */upgrade-short*)
                 seconds=$(echo "$probe" | sed -n 's/^duration=//p')
                 awk -v s="$seconds" -v f="$film" 'BEGIN { if (s < 46.9 || s > 47.1) { print f ": expected 47 seconds, got " s; exit 1 } }'
+                ;;
+              */install*)
+                seconds=$(echo "$probe" | sed -n 's/^duration=//p')
+                awk -v s="$seconds" -v f="$film" 'BEGIN { if (s < 215.9 || s > 216.1) { print f ": expected 216 seconds, got " s; exit 1 } }'
                 ;;
             esac
             audio=$(npx remotion ffprobe -v error -select_streams a:0 -show_entries stream=channels -of default=nw=1:nk=1 "$film")
@@ -67,7 +71,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4 _site/
+          cp out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4 out/install.mp4 out/install-zh-TW.mp4 _site/
           npx remotion still Intro _site/poster.png --frame=90
           npx remotion still IntroZhTW _site/poster-zh-TW.png --frame=90
           npx remotion still IntroVertical _site/poster-vertical.png --frame=90
@@ -78,6 +82,8 @@ jobs:
           npx remotion still MenuZhTWShort _site/poster-zh-TW-menu-short.png --frame=70
           npx remotion still UpgradeShort _site/poster-upgrade-short.png --frame=100
           npx remotion still UpgradeZhTWShort _site/poster-zh-TW-upgrade-short.png --frame=100
+          npx remotion still InstallFilm _site/poster-install.png --frame=560
+          npx remotion still InstallZhTWFilm _site/poster-zh-TW-install.png --frame=560
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <html lang="en">
@@ -100,7 +106,7 @@ jobs:
               .lang button, .fmt button { appearance: none; border: 0; background: transparent; color: #c9c3e6; font: inherit; font-size: 15px; padding: 8px 18px; cursor: pointer; }
               .lang button[aria-pressed="true"], .fmt button[aria-pressed="true"] { background: #7c6cf0; color: #fff; }
               .fmt button { display: flex; align-items: center; padding: 6px 14px; }
-              @media (max-width: 600px) { .fmt button { padding: 6px 9px; font-size: 13px; white-space: nowrap; } }
+              @media (max-width: 600px) { .fmt button { padding: 6px 7px; font-size: 13px; white-space: nowrap; } }
               .lang button:focus-visible, .fmt button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
             </style>
           </head>
@@ -116,6 +122,7 @@ jobs:
                 <button type="button" data-format="short" aria-label="Short / 短版" title="Short / 短版">Short</button>
                 <button type="button" data-format="menu" aria-label="Menu case / 菜單案例" title="Menu case / 菜單案例"></button>
                 <button type="button" data-format="paintings" aria-label="Paintings / 名畫升版記" title="Paintings / 名畫升版記"></button>
+                <button type="button" data-format="install" aria-label="Installation / 名畫安裝記" title="Installation / 名畫安裝記"></button>
               </div>
             </div>
             <video controls playsinline preload="metadata"></video>
@@ -131,15 +138,17 @@ jobs:
               <a href="menu-short-zh-TW.mp4" download>中文 菜單案例</a>
               <a href="upgrade-short.mp4" download>English paintings</a>
               <a href="upgrade-short-zh-TW.mp4" download>中文 名畫升版記</a>
+              <a href="install.mp4" download>English installation</a>
+              <a href="install-zh-TW.mp4" download>中文 名畫安裝記</a>
             </nav>
             <script>
               (() => {
                 const titles = { en: 'Nibfin intro video', 'zh-TW': 'Nibfin 介紹影片' };
                 const zh = (lang) => (lang === 'zh-TW' ? '-zh-TW' : '');
-                const shorts = { short: 'short', menu: 'menu-short', paintings: 'upgrade-short' };
-                const labels = { menu: { en: 'Menu case', 'zh-TW': '菜單案例' }, paintings: { en: 'Paintings', 'zh-TW': '名畫升版記' } };
-                const file = (lang, format) => (shorts[format] ? shorts[format] + zh(lang) : 'intro' + zh(lang) + (format === 'vertical' ? '-vertical' : ''));
-                const poster = (lang, format) => (shorts[format] ? 'poster' + zh(lang) + '-' + shorts[format] : 'poster' + zh(lang) + (format === 'vertical' ? '-vertical' : ''));
+                const films = { short: 'short', menu: 'menu-short', paintings: 'upgrade-short', install: 'install' };
+                const labels = { menu: { en: 'Menu case', 'zh-TW': '菜單案例' }, paintings: { en: 'Paintings', 'zh-TW': '名畫升版記' }, install: { en: 'Installation', 'zh-TW': '名畫安裝記' } };
+                const file = (lang, format) => (films[format] ? films[format] + zh(lang) : 'intro' + zh(lang) + (format === 'vertical' ? '-vertical' : ''));
+                const poster = (lang, format) => (films[format] ? 'poster' + zh(lang) + '-' + films[format] : 'poster' + zh(lang) + (format === 'vertical' ? '-vertical' : ''));
                 const video = document.querySelector('video');
                 const langButtons = document.querySelectorAll('.lang button');
                 const fmtButtons = document.querySelectorAll('.fmt button');
@@ -147,7 +156,7 @@ jobs:
                 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
                 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } };
                 const langs = ['en', 'zh-TW'];
-                const formats = ['landscape', 'vertical', 'short', 'menu', 'paintings'];
+                const formats = ['landscape', 'vertical', 'short', 'menu', 'paintings', 'install'];
                 const fromBrowser = (navigator.languages || [navigator.language || '']).some((l) => /^zh\b/i.test(l)) ? 'zh-TW' : 'en';
                 const fromWindow = matchMedia('(orientation: portrait)').matches ? 'vertical' : 'landscape';
                 let lang = langs.includes(params.get('lang')) ? params.get('lang') : (langs.includes(read('nibfin-intro-lang')) ? read('nibfin-intro-lang') : fromBrowser);
@@ -162,7 +171,7 @@ jobs:
                     video.setAttribute('src', src);
                     video.load();
                   }
-                  document.body.classList.toggle('vertical', format !== 'landscape');
+                  document.body.classList.toggle('vertical', format !== 'landscape' && format !== 'install');
                   document.documentElement.lang = lang;
                   document.title = titles[lang];
                   Object.keys(labels).forEach((f) => { document.querySelector('[data-format="' + f + '"]').textContent = labels[f][lang]; });
