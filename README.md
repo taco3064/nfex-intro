@@ -28,7 +28,7 @@ Nobody edited this film on a timeline. It went through the same loop [Nibfin](ht
 | Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
 | Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, Nibfin starts the `deploy` workflow: it runs `npm run render`, which makes ten films, checks the format and loudness of all ten, and only then publishes them to GitHub Pages. |
+| Verify | After each merge, Nibfin starts the `deploy` workflow: it runs `npm run render`, checks the format and loudness of ten films, and only then publishes those ten to GitHub Pages. The two installation films are rendered too, but not checked or published yet. |
 
 ## What this experiment shows
 
@@ -64,13 +64,14 @@ English is the only source of the copy. Each Chinese line records which English 
 | Traditional Chinese narration | [BreezyVoice](https://huggingface.co/gnehs/BreezyVoice-ONNX), a Taiwanese-accented voice, run on the CPU with onnxruntime-node, with on-screen captions |
 | Music and logo sounds | Synthesized by a script; the music is ducked under the narration |
 | Clay paintings Short | Its clay picture, voices and music are finished material made outside this repository; Remotion puts the film together |
+| Installation film | Its clay picture, screens, voices and music are finished material made outside this repository; Remotion puts the film together |
 | Loudness | The finished film is set to -14 LUFS |
 
 The film has an English and a Traditional Chinese version with the same scenes. English is the only source of the copy: when an English line changes, the Chinese translation and voice follow.
 
 ### The films
 
-`npm run render` makes ten films, five in each language:
+`npm run render` makes twelve films, six in each language:
 
 | Film | English | Traditional Chinese |
 | --- | --- | --- |
@@ -79,12 +80,17 @@ The film has an English and a Traditional Chinese version with the same scenes. 
 | Short: one Issue from start to merge | `out/short.mp4` | `out/short-zh-TW.mp4` |
 | Menu case Short: a menu picture becomes an ordering page | `out/menu-short.mp4` | `out/menu-short-zh-TW.mp4` |
 | Clay paintings Short: security holes are published, the boss rushes, the engineer burns out, and Nibfin takes over the upgrades | `out/upgrade-short.mp4` | `out/upgrade-short-zh-TW.mp4` |
+| Installation film: how to install Nibfin, up to the first Issue | `out/install.mp4` | `out/install-zh-TW.mp4` |
+
+The `deploy` workflow checks and publishes the first ten. The two installation films are not published yet.
 
 Each menu case Short is about 35 seconds long and has narration and music, but no captions: the texts on screen say what the voice says. It shows a pre-order system that Nibfin built for a restaurant. The shop, the menu and the booking in it are fictional, the chat is recreated, and the English ordering page was translated for the film.
 
 Each clay paintings Short is a 47-second comedy with ten famous paintings remade in clay. Its people, their talk and "day three" are fiction, and the holes in Node.js are only the reason for the upgrade. The clay picture, the voices, the music and the effects are finished material made outside this repository, in `public/upgrade-short/`. Both languages share the ten clips, the score `music.wav` and the effects `effects.wav`; each has its own 14 recorded lines, in `en/` and `zh-TW/`. The words are drawn over the clips by code. All ten shots show their words.
 
 The music is our own recording of the opening of Beethoven's Fifth, Grieg's "In the Hall of the Mountain King" and Beethoven's "Ode to Joy", all in the public domain, played with the FluidR3 sound font. The English voices come from Kokoro-82M and the Chinese ones from BreezyVoice, with effects added for the characters. `npm run voice` and `npm run music` do not make these files.
+
+Each installation film is a guide to installing Nibfin, 216 seconds long and 1920×1080. Eleven famous paintings remade in clay tell it, and a gold-framed screen shows the steps in shots 3 to 9. Its people and their talk are fiction. The GitHub pages and the terminal on the screen were recorded during a real installation; waiting times are sped up and marked. The chats with Claude are drawn again from real replies and labelled as an illustration. The clay picture, the screens, the voices and the music are finished material made outside this repository. The clips and screens are in `public/install/`: both languages share the eleven clips in `clips/`, and each has its own seven screens in `panels/`. The film does not have its words and its sound yet, so for now it shows only the picture and has no audio track.
 
 ## Scripts
 
@@ -94,13 +100,13 @@ Run `npm ci` first. Node 22.18 or newer is required.
 | --- | --- |
 | `npm run lint` | Checks the code with ESLint |
 | `npm run typecheck` | Checks the types |
-| `npm test` | Checks the length, timing and translations of both versions, that each vertical composition is as long as its landscape twin, the length and translations of the Shorts, that each menu case Short is 30 to 40 seconds long and each of its parts is long enough for its sentence, that each clay paintings Short is 47 seconds long, each of its clips is exactly as long as its shot, and its texts and spoken lines fit their shots, that every music bed fits its film, that each clay paintings Short has exactly one recording of the right length for each of its lines, and the sound levels of all films |
-| `npm run render` | Renders ten films, listed under [The films](#the-films), to `out/` and sets their final loudness |
-| `npm run stills` | Renders the start, middle and end of each scene in both languages and both orientations to `out/stills/`, such as `Scene1-start.png`, `Scene1ZhTW-start.png`, `Scene1Vertical-start.png` and `Scene1ZhTWVertical-start.png`. For each menu case Short it renders the first frame, and the middle and end of each of its eight parts, such as `MenuShort-start.png` and `MenuZhTWShort-4-dishes-end.png`. For each clay paintings Short it renders 28 key frames from its ten shots, such as `UpgradeShort-1-wave-f0000.png`. The Shorts about one Issue get four frames each |
+| `npm test` | Checks the length, timing and translations of both versions, that each vertical composition is as long as its landscape twin, the length and translations of the Shorts, that each menu case Short is 30 to 40 seconds long and each of its parts is long enough for its sentence, that each clay paintings Short is 47 seconds long, each of its clips is exactly as long as its shot, and its texts and spoken lines fit their shots, that each installation film is 216 seconds long, each of its clips and screens is exactly as long as its shot, its texts are translated and everything in it fits its shot, that every music bed fits its film, that each clay paintings Short has exactly one recording of the right length for each of its lines, and the sound levels of all films that have sound |
+| `npm run render` | Renders twelve films, listed under [The films](#the-films), to `out/` and sets their final loudness |
+| `npm run stills` | Renders the start, middle and end of each scene in both languages and both orientations to `out/stills/`, such as `Scene1-start.png`, `Scene1ZhTW-start.png`, `Scene1Vertical-start.png` and `Scene1ZhTWVertical-start.png`. For each menu case Short it renders the first frame, and the middle and end of each of its eight parts, such as `MenuShort-start.png` and `MenuZhTWShort-4-dishes-end.png`. For each clay paintings Short it renders 28 key frames from its ten shots, such as `UpgradeShort-1-wave-f0000.png`. For each installation film it renders 47 key frames from its eleven shots, such as `InstallFilm-3-pearl-f0900.png`. The Shorts about one Issue get four frames each |
 | `npm run voice` | Generates the narration clips that are missing or out of date, in both languages, with their lengths, in `public/voice/<language>/`. Naming a language, and then sentences of it, generates those sentences again: `npm run voice -- en scene1-1` |
 | `npm run music` | Synthesizes the music beds and the two logo sounds in `public/music/`: per language one for the introduction, such as `bed-en.wav`, one for its Short, such as `bed-short-en.wav`, and one for the menu case Short, such as `bed-menu-short-en.wav` |
 
-`src/storyboard.ts` holds each scene's length per language, the length of the Shorts (for the menu case Short, the length of each part per language; for the clay paintings Short, the length of each shot, the same in both), and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. The clay paintings Short has all its words in the storyboard, such names included, and the times and places of its texts and spoken lines in `src/upgrade-short/timing.ts`. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
+`src/storyboard.ts` holds each scene's length per language, the length of the Shorts (for the menu case Short, the length of each part per language; for the clay paintings Short, the length of each shot, the same in both), the length of each shot of the installation film, and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. The clay paintings Short has all its words in the storyboard, such names included, and the times and places of its texts and spoken lines in `src/upgrade-short/timing.ts`. The installation film works the same way: all its words are in the storyboard, and the times, places and sizes of everything in it are in `src/install/timing.ts`. Its spoken lines start at different times in the two languages. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
 
 The narration clips are committed, and rendering only plays them. After changing a sentence, run the command for its language and commit the result:
 
@@ -142,8 +148,10 @@ The music files are committed as well. Each music bed is exactly as long as its 
 | Traditional Chinese menu case Short | `MenuZhTWShort` | `render:mix:zh-TW-menu-short` writes `out/mix-zh-TW-menu-short.mp4` | `render:loudness:zh-TW-menu-short` | `out/menu-short-zh-TW.mp4` |
 | English clay paintings Short | `UpgradeShort` | `render:mix:upgrade-short` writes `out/mix-upgrade-short.mp4` | `render:loudness:upgrade-short` | `out/upgrade-short.mp4` |
 | Traditional Chinese clay paintings Short | `UpgradeZhTWShort` | `render:mix:zh-TW-upgrade-short` writes `out/mix-zh-TW-upgrade-short.mp4` | `render:loudness:zh-TW-upgrade-short` | `out/upgrade-short-zh-TW.mp4` |
+| English installation film | `InstallFilm` | `render:mix:install` writes `out/mix-install.mp4` | `render:loudness:install` | `out/install.mp4` |
+| Traditional Chinese installation film | `InstallZhTWFilm` | `render:mix:zh-TW-install` writes `out/mix-zh-TW-install.mp4` | `render:loudness:zh-TW-install` | `out/install-zh-TW.mp4` |
 
-The loudness steps aim at different values, because the one-pass filter ends up at a different distance from its target for each film. For the introduction that is about 1 LU below it in English and almost on it in Chinese. With -13 for the English introduction, -14 for the Chinese one, -14 and -15 for the English and Chinese Shorts, -13 and -14 for the English and Chinese menu case Shorts, and -13 for both clay paintings Shorts, all films come out close to -14 LUFS. A vertical film has the same sound as the landscape film of its language, so it uses the same target.
+The loudness steps aim at different values, because the one-pass filter ends up at a different distance from its target for each film. For the introduction that is about 1 LU below it in English and almost on it in Chinese. With -13 for the English introduction, -14 for the Chinese one, -14 and -15 for the English and Chinese Shorts, -13 and -14 for the English and Chinese menu case Shorts, and -13 for both clay paintings Shorts, all these films come out close to -14 LUFS. The installation films have no sound yet, so their value of -13 is only a starting point. A vertical film has the same sound as the landscape film of its language, so it uses the same target.
 
 Studio previews and the `out/mix` files are not at the final loudness. Renderer options go to the `render:mix` scripts, not to `render`. For example, if the browser crashes during a render, lower the concurrency:
 
