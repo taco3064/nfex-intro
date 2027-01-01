@@ -14,21 +14,21 @@ export type CaptionTime = {
   readonly to: number;
 };
 
-/** Smaller than any time the timing file can tell apart, but larger than the error of adding its decimals up. */
+/** Taken off before rounding up, so that the error of adding decimals cannot add a frame. It is smaller than any time the timing file can tell apart. */
 const ROUNDING_ERROR = 1e-6;
 
 const hasCaption = (line: ApprenticeLineTiming): line is CaptionLine => line.style !== null;
 
 const getFrom = ({ start }: ApprenticeLineTiming): number => Math.round(start * FPS);
 
-/** When every caption is on screen: until shortly after its line, or until the next line starts if that is sooner. The last line has none, because the end card shows its words. */
+/** When every caption is on screen: on every frame before its end, which is shortly after its line, or until the next line starts if that is sooner. The last line has none, because the end card shows its words. */
 export const getCaptionTimes = (language: Language): readonly CaptionTime[] =>
   apprenticeLineTimings.flatMap((line, index) => {
     if (!hasCaption(line)) {
       return [];
     }
     const next = apprenticeLineTimings[index + 1];
-    const end = Math.floor((line.start + line.seconds[language] + APPRENTICE_CAPTION_TAIL_SECONDS) * FPS + ROUNDING_ERROR);
+    const end = Math.ceil((line.start + line.seconds[language] + APPRENTICE_CAPTION_TAIL_SECONDS) * FPS - ROUNDING_ERROR);
     return [{ line, from: getFrom(line), to: next ? Math.min(end, getFrom(next)) : end }];
   });
 

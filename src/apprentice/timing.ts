@@ -15,7 +15,7 @@ import type { ApprenticeScrollCorners, ApprenticeScrollShot } from './scroll-cor
 
 type PerLanguage<Value> = Readonly<Record<Language, Value>>;
 
-/** How many frames the clay picture holds each pose. The broom counter and the scroll change with it, counted from the first frame of their shot. */
+/** How many frames the clay picture holds each pose. The scroll changes with it, counted from the first frame of its shot. The broom counter's number comes one frame before its pose. */
 export const APPRENTICE_POSE_FRAMES = 3;
 
 export type ApprenticeShotTiming = {
