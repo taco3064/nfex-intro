@@ -28,7 +28,7 @@ Nobody edited this film on a timeline. It went through the same loop [Nibfin](ht
 | Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
 | Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, Nibfin starts the `deploy` workflow: it renders every film of `npm run render`, each in a job of its own, checks the format and loudness of all twelve films, and only then publishes them to GitHub Pages. |
+| Verify | After each merge, Nibfin starts the `deploy` workflow: it renders every film of `npm run render`, each in a job of its own, checks the format and loudness of twelve films, and only then publishes them to GitHub Pages. |
 
 ## What this experiment shows
 
@@ -65,13 +65,14 @@ English is the only source of the copy. Each Chinese line records which English 
 | Music and logo sounds | Synthesized by a script; the music is ducked under the narration |
 | Clay paintings Short | Its clay picture, voices and music are finished material made outside this repository; Remotion puts the film together |
 | Installation film | Its clay picture, screens, voices, music and effects are finished material made outside this repository; Remotion puts the film together |
+| Sorcerer's apprentice film | Its clay picture, voices, music and effects are finished material made outside this repository; Remotion puts the film together. So far it shows only the picture |
 | Loudness | The finished film is set to -14 LUFS |
 
 The film has an English and a Traditional Chinese version with the same scenes. English is the only source of the copy: when an English line changes, the Chinese translation and voice follow.
 
 ### The films
 
-`npm run render` makes twelve films, six in each language:
+`npm run render` makes fourteen films, seven in each language:
 
 | Film | English | Traditional Chinese |
 | --- | --- | --- |
@@ -81,8 +82,9 @@ The film has an English and a Traditional Chinese version with the same scenes. 
 | Menu case Short: a menu picture becomes an ordering page | `out/menu-short.mp4` | `out/menu-short-zh-TW.mp4` |
 | Clay paintings Short: security holes are published, the boss rushes, the engineer burns out, and Nibfin takes over the upgrades | `out/upgrade-short.mp4` | `out/upgrade-short-zh-TW.mp4` |
 | Installation film: how to install Nibfin, up to the first Issue | `out/install.mp4` | `out/install-zh-TW.mp4` |
+| Sorcerer's apprentice film: brooms that run away, and how a spec keeps AI on track. Only its picture so far | `out/apprentice.mp4` | `out/apprentice-zh-TW.mp4` |
 
-The `deploy` workflow checks and publishes all twelve.
+The `deploy` workflow checks and publishes twelve of them. It does not check or publish the sorcerer's apprentice film yet.
 
 Each menu case Short is about 35 seconds long and has narration and music, but no captions: the texts on screen say what the voice says. It shows a pre-order system that Nibfin built for a restaurant. The shop, the menu and the booking in it are fictional, the chat is recreated, and the English ordering page was translated for the film.
 
@@ -94,6 +96,10 @@ Each installation film is a guide to installing Nibfin, 216 seconds long and 192
 
 The music is our own recording of works in the public domain, played with the FluidR3 GM sound font. The English voices come from Kokoro-82M and the Chinese ones from BreezyVoice, with effects added for the characters. `npm run voice` and `npm run music` do not make these files.
 
+Each sorcerer's apprentice film is a story about keeping AI on a spec, 93 seconds long and 1920×1080. It retells the old tale in clay: an apprentice has brooms do the work, they multiply, say they are done when they are not and add things nobody asked for, until Nibfin keeps them on the spec. Its people, its brooms and their talk are fiction. The clay picture, the voices, the music and the effects are finished material made outside this repository. Both languages share the eleven clips in `public/apprentice/clips/`.
+
+For now the film shows only its picture, without words or sound. The words, with their times and places, are already in the code, but nothing draws them yet.
+
 ## Scripts
 
 Run `npm ci` first. Node 22.18 or newer is required.
@@ -102,13 +108,13 @@ Run `npm ci` first. Node 22.18 or newer is required.
 | --- | --- |
 | `npm run lint` | Checks the code with ESLint |
 | `npm run typecheck` | Checks the types |
-| `npm test` | Checks the length, timing and translations of both versions, that each vertical composition is as long as its landscape twin, the length and translations of the Shorts, that each menu case Short is 30 to 40 seconds long and each of its parts is long enough for its sentence, that each clay paintings Short is 47 seconds long, each of its clips is exactly as long as its shot, and its texts and spoken lines fit their shots, that each installation film is 216 seconds long, each of its clips and screens is exactly as long as its shot, its texts are translated, are readable on their background, keep 28 pixels from the edges and never cover the gold-framed screen with a caption, each caption shows the words of its spoken line at the right time, and everything in the film fits its shot, that every music bed fits its film, that each clay paintings Short and each installation film has exactly one recording of the right length for each of its lines, and the sound levels of all films |
-| `npm run render` | Renders twelve films, listed under [The films](#the-films), to `out/` and sets their final loudness |
-| `npm run stills` | Renders the start, middle and end of each scene in both languages and both orientations to `out/stills/`, such as `Scene1-start.png`, `Scene1ZhTW-start.png`, `Scene1Vertical-start.png` and `Scene1ZhTWVertical-start.png`. For each menu case Short it renders the first frame, and the middle and end of each of its eight parts, such as `MenuShort-start.png` and `MenuZhTWShort-4-dishes-end.png`. For each clay paintings Short it renders 28 key frames from its ten shots, such as `UpgradeShort-1-wave-f0000.png`. For each installation film it renders 47 key frames from its eleven shots, such as `InstallFilm-3-pearl-f0900.png`. The Shorts about one Issue get four frames each |
+| `npm test` | Checks the length, timing and translations of both versions, that each vertical composition is as long as its landscape twin, the length and translations of the Shorts, that each menu case Short is 30 to 40 seconds long and each of its parts is long enough for its sentence, that each clay paintings Short is 47 seconds long, each of its clips is exactly as long as its shot, and its texts and spoken lines fit their shots, that each installation film is 216 seconds long, each of its clips and screens is exactly as long as its shot, its texts are translated, are readable on their background, keep 28 pixels from the edges and never cover the gold-framed screen with a caption, each caption shows the words of its spoken line at the right time, and everything in the film fits its shot, that each sorcerer's apprentice film is 93 seconds long, each of its clips is exactly as long as its shot, its texts are translated, and its texts and spoken lines fit their shots, that every music bed fits its film, that each clay paintings Short and each installation film has exactly one recording of the right length for each of its lines, and the sound levels of all films that have sound |
+| `npm run render` | Renders fourteen films, listed under [The films](#the-films), to `out/` and sets their final loudness |
+| `npm run stills` | Renders the start, middle and end of each scene in both languages and both orientations to `out/stills/`, such as `Scene1-start.png`, `Scene1ZhTW-start.png`, `Scene1Vertical-start.png` and `Scene1ZhTWVertical-start.png`. For each menu case Short it renders the first frame, and the middle and end of each of its eight parts, such as `MenuShort-start.png` and `MenuZhTWShort-4-dishes-end.png`. For each clay paintings Short it renders 28 key frames from its ten shots, such as `UpgradeShort-1-wave-f0000.png`. For each installation film it renders 47 key frames from its eleven shots, such as `InstallFilm-3-pearl-f0900.png`. For each sorcerer's apprentice film it renders 32 key frames from its eleven shots, such as `ApprenticeFilm-3-many-f0560.png`. The Shorts about one Issue get four frames each |
 | `npm run voice` | Generates the narration clips that are missing or out of date, in both languages, with their lengths, in `public/voice/<language>/`. Naming a language, and then sentences of it, generates those sentences again: `npm run voice -- en scene1-1` |
 | `npm run music` | Synthesizes the music beds and the two logo sounds in `public/music/`: per language one for the introduction, such as `bed-en.wav`, one for its Short, such as `bed-short-en.wav`, and one for the menu case Short, such as `bed-menu-short-en.wav` |
 
-`src/storyboard.ts` holds each scene's length per language, the length of the Shorts (for the menu case Short, the length of each part per language; for the clay paintings Short, the length of each shot, the same in both), the length of each shot of the installation film, and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. The clay paintings Short has all its words in the storyboard, such names included, and the times and places of its texts and spoken lines in `src/upgrade-short/timing.ts`. The installation film works the same way: all its words are in the storyboard, and the times, places and sizes of everything in it are in `src/install/timing.ts`. Its spoken lines start at different times in the two languages. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
+`src/storyboard.ts` holds each scene's length per language, the length of the Shorts (for the menu case Short, the length of each part per language; for the clay paintings Short, the length of each shot, the same in both), the length of each shot of the installation film and of the sorcerer's apprentice film, and every narration sentence and on-screen text in English with its Traditional Chinese translation. Names that are the same in both versions, such as `Proposal`, `pending` and the website address, are in the scene components. The clay paintings Short has all its words in the storyboard, such names included, and the times and places of its texts and spoken lines in `src/upgrade-short/timing.ts`. The installation film works the same way: all its words are in the storyboard, and the times, places and sizes of everything in it are in `src/install/timing.ts`. Its spoken lines start at different times in the two languages. The sorcerer's apprentice film also has all its words in the storyboard, and everything else in `src/apprentice/timing.ts`, except the corners of the scroll that its words lie on, which are in `src/apprentice/scroll-corners.ts`. Its spoken lines start at the same time in both languages. Each translation has a `sourceFingerprint` of the English text it was made from. After changing an English text, update its translation and that value; `npm test` fails until you do, and prints the new value.
 
 The narration clips are committed, and rendering only plays them. After changing a sentence, run the command for its language and commit the result:
 
@@ -152,8 +158,10 @@ The music files are committed as well. Each music bed is exactly as long as its 
 | Traditional Chinese clay paintings Short | `UpgradeZhTWShort` | `render:mix:zh-TW-upgrade-short` writes `out/mix-zh-TW-upgrade-short.mp4` | `render:loudness:zh-TW-upgrade-short` | `out/upgrade-short-zh-TW.mp4` |
 | English installation film | `InstallFilm` | `render:mix:install` writes `out/mix-install.mp4` | `render:loudness:install` | `out/install.mp4` |
 | Traditional Chinese installation film | `InstallZhTWFilm` | `render:mix:zh-TW-install` writes `out/mix-zh-TW-install.mp4` | `render:loudness:zh-TW-install` | `out/install-zh-TW.mp4` |
+| English sorcerer's apprentice film | `ApprenticeFilm` | `render:mix:apprentice` writes `out/mix-apprentice.mp4` | `render:loudness:apprentice` | `out/apprentice.mp4` |
+| Traditional Chinese sorcerer's apprentice film | `ApprenticeZhTWFilm` | `render:mix:zh-TW-apprentice` writes `out/mix-zh-TW-apprentice.mp4` | `render:loudness:zh-TW-apprentice` | `out/apprentice-zh-TW.mp4` |
 
-The loudness steps aim at different values, because the one-pass filter ends up at a different distance from its target for each film. For the introduction that is about 1 LU below it in English and almost on it in Chinese. With -13 for the English introduction, -14 for the Chinese one, -14 and -15 for the English and Chinese Shorts, -13 and -14 for the English and Chinese menu case Shorts, -13 for both clay paintings Shorts, and -13.5 for both installation films, all these films come out close to -14 LUFS. A vertical film has the same sound as the landscape film of its language, so it uses the same target.
+The loudness steps aim at different values, because the one-pass filter ends up at a different distance from its target for each film. For the introduction that is about 1 LU below it in English and almost on it in Chinese. With -13 for the English introduction, -14 for the Chinese one, -14 and -15 for the English and Chinese Shorts, -13 and -14 for the English and Chinese menu case Shorts, -13 for both clay paintings Shorts, and -13.5 for both installation films, all these films come out close to -14 LUFS. The sorcerer's apprentice films have no audio track yet, so their loudness step has no sound to change; its -13.5 is only a starting value. A vertical film has the same sound as the landscape film of its language, so it uses the same target.
 
 Studio previews and the `out/mix` files are not at the final loudness. Renderer options go to the `render:mix` scripts, not to `render`. For example, if the browser crashes during a render, lower the concurrency:
 

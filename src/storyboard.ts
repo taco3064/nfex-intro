@@ -1150,6 +1150,259 @@ export type InstallTextName = keyof typeof installFilm.texts;
 
 export type InstallLineId = typeof installFilm.lines[number]['id'];
 
+/** The shots of the sorcerer's apprentice film, in the order it shows them. */
+export const APPRENTICE_SHOTS = [
+  'order',
+  'hat',
+  'many',
+  'done',
+  'fountain',
+  'spec',
+  'queue',
+  'check',
+  'ask',
+  'dawn',
+  'end',
+] as const;
+
+export type ApprenticeShot = typeof APPRENTICE_SHOTS[number];
+
+/**
+ * The sorcerer's apprentice film: the old tale in clay, about why Nibfin keeps AI from running away.
+ * Its people, brooms and talk are fiction; its three answers are what Nibfin does.
+ */
+export type ApprenticeFilm = {
+  /** Each shot's length in frames, the same in every language and exactly as long as its clip. They add up to 93 seconds. */
+  readonly frames: Readonly<Record<ApprenticeShot, number>>;
+  /** Every word the film shows or speaks, by name. Names such as nibfin.com have the same words in every language. */
+  readonly texts: Readonly<Record<string, ScreenText>>;
+  /** What the film speaks, in order: the line's id, which names its sound file, and the text with its words. */
+  readonly lines: readonly { readonly id: string; readonly text: string }[];
+};
+
+export const apprenticeFilm = {
+  frames: {
+    order: 240,
+    hat: 270,
+    many: 270,
+    done: 240,
+    fountain: 240,
+    spec: 300,
+    queue: 240,
+    check: 270,
+    ask: 270,
+    dawn: 270,
+    end: 180,
+  },
+  texts: {
+    // The numbered titles at the top left, and the number in the badge of each. Problem 1 is solved by answer 1, and so on.
+    'title-many': {
+      text: 'They keep multiplying',
+      zhTW: { text: '越叫越多', sourceFingerprint: '6263472d7993' },
+    },
+    'mark-many': {
+      text: '1',
+      zhTW: { text: '1', sourceFingerprint: '6b86b273ff34' },
+    },
+    'title-done': {
+      text: 'Not done, but says it is',
+      zhTW: { text: '沒做好，也說完成', sourceFingerprint: 'b9f16f9637d5' },
+    },
+    'mark-done': {
+      text: '2',
+      zhTW: { text: '2', sourceFingerprint: 'd4735e3a265e' },
+    },
+    'title-fountain': {
+      text: 'Adds things nobody asked for',
+      zhTW: { text: '自己亂加東西', sourceFingerprint: '90f031ee6305' },
+    },
+    'mark-fountain': {
+      text: '3',
+      zhTW: { text: '3', sourceFingerprint: '4e07408562be' },
+    },
+    'title-queue': {
+      text: 'Only a few at a time',
+      zhTW: { text: '一次只放幾支', sourceFingerprint: 'ea0000c4ff44' },
+    },
+    'mark-queue': {
+      text: '1',
+      zhTW: { text: '1', sourceFingerprint: '6b86b273ff34' },
+    },
+    'title-check': {
+      text: 'Must match the spec',
+      zhTW: { text: '照規格查過，才算完成', sourceFingerprint: 'ab122dca25ef' },
+    },
+    'mark-check': {
+      text: '2',
+      zhTW: { text: '2', sourceFingerprint: 'd4735e3a265e' },
+    },
+    'title-ask': {
+      text: 'Not in the spec? It asks you',
+      zhTW: { text: '規格沒寫，先問你', sourceFingerprint: '030bcf925d84' },
+    },
+    'mark-ask': {
+      text: '3',
+      zhTW: { text: '3', sourceFingerprint: '4e07408562be' },
+    },
+    // The unit after the number of brooms: for one broom, and for any other number.
+    'counter-one': {
+      text: 'broom',
+      zhTW: { text: '支', sourceFingerprint: '100a07d1e436' },
+    },
+    'counter-many': {
+      text: 'brooms',
+      zhTW: { text: '支', sourceFingerprint: '863ee783ecf4' },
+    },
+    // The words on the scroll. Several shots show the same ones.
+    'scroll-heading': {
+      text: 'Spec',
+      zhTW: { text: '規格', sourceFingerprint: '9bdc1337d701' },
+    },
+    'scroll-tank': {
+      text: 'Fill the tank',
+      zhTW: { text: '水缸打滿', sourceFingerprint: '2566b069d506' },
+    },
+    'scroll-sunrise': {
+      text: 'Before sunrise',
+      zhTW: { text: '天亮以前', sourceFingerprint: 'cd9a8a30e89d' },
+    },
+    'scroll-fountain': {
+      text: 'A fountain?',
+      zhTW: { text: '噴水池？', sourceFingerprint: '7b797658645b' },
+    },
+    // The spoken lines. Each has its own entry, even where the words are the same.
+    'line-1b': {
+      text: 'Fill it. Before sunrise!',
+      zhTW: { text: '天亮以前，打滿！', sourceFingerprint: 'ad4fe23c9453' },
+    },
+    'line-2d': {
+      text: 'Borrowing this. AI, you do it!',
+      zhTW: { text: '帽子借一下。AI，你去做！', sourceFingerprint: 'f2c78126089d' },
+    },
+    'line-2w': {
+      text: 'Sure thing!',
+      zhTW: { text: '好的！', sourceFingerprint: '25958323046e' },
+    },
+    'line-3n': {
+      text: 'Brooms called more brooms. Nobody set a limit.',
+      zhTW: { text: '掃把會叫更多掃把，沒有人說要停。', sourceFingerprint: '30a4dfcfcc33' },
+    },
+    'line-4w': {
+      text: 'Done!',
+      zhTW: { text: '完成了！', sourceFingerprint: 'b4e19ee2ae63' },
+    },
+    'line-4x': {
+      text: 'Done!',
+      zhTW: { text: '完成了！', sourceFingerprint: 'b4e19ee2ae63' },
+    },
+    'line-4d': {
+      text: 'The tank is still empty!',
+      zhTW: { text: '水缸還是空的！', sourceFingerprint: '49ab490b50a4' },
+    },
+    'line-5w': {
+      text: 'I added a fountain!',
+      zhTW: { text: '我多蓋了噴水池！', sourceFingerprint: '8a939feb2b79' },
+    },
+    'line-5d': {
+      text: 'Who asked for that?',
+      zhTW: { text: '誰叫你蓋的？', sourceFingerprint: '70bbfc73a8f6' },
+    },
+    'line-6d': {
+      text: 'How do I stop it?!',
+      zhTW: { text: '怎麼停啊？！', sourceFingerprint: 'dfcc88a7c360' },
+    },
+    'line-6f': {
+      text: 'Stop! Follow the spec.',
+      zhTW: { text: '停！照規格來。', sourceFingerprint: '7fcdcfc5869a' },
+    },
+    'line-6n': {
+      text: 'Nibfin keeps AI on the spec.',
+      zhTW: { text: 'Nibfin 讓 AI 照規格做。', sourceFingerprint: '582522590459' },
+    },
+    'line-7n': {
+      text: 'Only a few at a time. The rest wait in line.',
+      zhTW: { text: '一次只放幾支，其他的排隊。', sourceFingerprint: '2646c27e2047' },
+    },
+    'line-8w': {
+      text: 'Done!',
+      zhTW: { text: '完成了！', sourceFingerprint: 'b4e19ee2ae63' },
+    },
+    'line-8f': {
+      text: 'The spec says full. Do it again.',
+      zhTW: { text: '規格寫要滿，重做。', sourceFingerprint: '84e911a8484e' },
+    },
+    'line-8n': {
+      text: 'Saying it\'s done isn\'t enough. It\'s checked against the spec.',
+      zhTW: { text: '說完成不算，照規格查過才算。', sourceFingerprint: '45b79e7ed932' },
+    },
+    'line-9w': {
+      text: 'It\'s not in the spec. Add it?',
+      zhTW: { text: '規格沒寫，要加嗎？', sourceFingerprint: 'e123e89eb9a4' },
+    },
+    'line-9d': {
+      text: 'No.',
+      zhTW: { text: '不要。', sourceFingerprint: '38178a20b470' },
+    },
+    'line-9n': {
+      text: 'If it\'s not in the spec, you decide.',
+      zhTW: { text: '規格沒寫的，由你決定。', sourceFingerprint: '6e1192ee1160' },
+    },
+    'line-10b1': {
+      text: 'Exactly one?',
+      zhTW: { text: '剛好一缸？', sourceFingerprint: '16b0ca59410b' },
+    },
+    'line-10b2': {
+      text: 'Tomorrow, ten.',
+      zhTW: { text: '那明天，十缸。', sourceFingerprint: 'd35622ae6bea' },
+    },
+    'line-11n': {
+      text: 'You own the spec. AI does the work.',
+      zhTW: { text: '規格你說了算，AI 照著做。', sourceFingerprint: 'ffc8ae8f01af' },
+    },
+    // The end card. Its title has the words of the last spoken line.
+    'end-title': {
+      text: 'You own the spec.\nAI does the work.',
+      zhTW: { text: '規格你說了算，AI 照著做。', sourceFingerprint: '8df972323882' },
+    },
+    'end-name': {
+      text: 'Nibfin',
+      zhTW: { text: 'Nibfin', sourceFingerprint: '930f91bfbd2d' },
+    },
+    'end-address': {
+      text: 'nibfin.com',
+      zhTW: { text: 'nibfin.com', sourceFingerprint: 'def7351b8a3a' },
+    },
+  },
+  lines: [
+    { id: '1b', text: 'line-1b' },
+    { id: '2d', text: 'line-2d' },
+    { id: '2w', text: 'line-2w' },
+    { id: '3n', text: 'line-3n' },
+    { id: '4w', text: 'line-4w' },
+    { id: '4x', text: 'line-4x' },
+    { id: '4d', text: 'line-4d' },
+    { id: '5w', text: 'line-5w' },
+    { id: '5d', text: 'line-5d' },
+    { id: '6d', text: 'line-6d' },
+    { id: '6f', text: 'line-6f' },
+    { id: '6n', text: 'line-6n' },
+    { id: '7n', text: 'line-7n' },
+    { id: '8w', text: 'line-8w' },
+    { id: '8f', text: 'line-8f' },
+    { id: '8n', text: 'line-8n' },
+    { id: '9w', text: 'line-9w' },
+    { id: '9d', text: 'line-9d' },
+    { id: '9n', text: 'line-9n' },
+    { id: '10b1', text: 'line-10b1' },
+    { id: '10b2', text: 'line-10b2' },
+    { id: '11n', text: 'line-11n' },
+  ],
+} as const satisfies ApprenticeFilm;
+
+export type ApprenticeTextName = keyof typeof apprenticeFilm.texts;
+
+export type ApprenticeLineId = typeof apprenticeFilm.lines[number]['id'];
+
 /** The menu case Short's sentences in one language, in the order of its parts. */
 export const getMenuNarration = (language: Language): SpokenSentence[] =>
   MENU_PARTS.map(part => getSpokenSentence(menuShort.narration[part], language));
