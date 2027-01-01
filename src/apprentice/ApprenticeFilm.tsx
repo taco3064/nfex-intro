@@ -7,10 +7,11 @@ import { getApprenticeTexts } from './copy';
 import { EndCard } from './EndCard';
 import { Picture } from './Picture';
 import { ScrollWords } from './ScrollWords';
+import { Soundtrack } from './Soundtrack';
 import { Titles } from './Titles';
 import { useApprenticeFonts } from './use-fonts';
 
-/** The sorcerer's apprentice film in one language: the clay picture, which both languages share, and that language's words on top. Its sound is not played yet. */
+/** The sorcerer's apprentice film in one language: the clay picture, which both languages share, with that language's words on top and its voices over the shared music and effects. */
 export const ApprenticeFilm: FC<{ readonly language: Language }> = ({ language }) => {
   useApprenticeFonts(language);
   const texts = getApprenticeTexts(language);
@@ -23,6 +24,7 @@ export const ApprenticeFilm: FC<{ readonly language: Language }> = ({ language }
       <BroomCounter texts={texts} />
       <EndCard texts={texts} />
       <Captions language={language} texts={texts} />
+      <Soundtrack language={language} />
     </AbsoluteFill>
   );
 };
