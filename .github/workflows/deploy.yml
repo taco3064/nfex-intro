@@ -73,7 +73,6 @@ jobs:
           mkdir -p _site
           cp out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4 out/install.mp4 out/install-zh-TW.mp4 _site/
           npx remotion still Intro _site/poster.png --frame=225
-          npx remotion still IntroZhTW _site/poster-zh-TW.png --frame=225
           npx remotion still IntroVertical _site/poster-vertical.png --frame=225
           npx remotion still IntroZhTWVertical _site/poster-zh-TW-vertical.png --frame=225
           npx remotion still IntroShort _site/poster-short.png --frame=30
@@ -82,13 +81,11 @@ jobs:
           npx remotion still MenuZhTWShort _site/poster-zh-TW-menu-short.png --frame=70
           npx remotion still UpgradeShort _site/poster-upgrade-short.png --frame=100
           npx remotion still UpgradeZhTWShort _site/poster-zh-TW-upgrade-short.png --frame=100
-          npx remotion still InstallFilm _site/poster-install.png --frame=560
-          npx remotion still InstallZhTWFilm _site/poster-zh-TW-install.png --frame=560
-          # The small pictures of the menu.
-          for poster in _site/poster*.png; do
+          # The small pictures of the shorts in the menu. The landscape films have their covers in site/covers/.
+          for poster in _site/poster-*.png; do
             npx remotion ffmpeg -v error -y -i "$poster" -vf scale=320:-2 -q:v 4 "${poster%.png}-thumb.jpg"
           done
-          cp site/index.html assets/logo.png _site/
+          cp -r site/. assets/logo.png _site/
       - if: steps.project.outputs.ready == 'true'
         uses: actions/configure-pages@v6
       - if: steps.project.outputs.ready == 'true'
