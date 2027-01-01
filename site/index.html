@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nibfin films</title>
+  <meta property="og:title" content="Nibfin films">
+  <meta property="og:image" content="poster.png">
+  <link rel="icon" href="logo.png">
+  <style>
+    /* The dark colors of nibfin.com, as in src/theme.ts. */
+    :root { --background: #090b18; --surface: #14182d; --raised: #242a43; --text: #eeeefa; --secondary: #c0c4dc; --accent: #b49aff; --on-accent: #17102c; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { min-height: 100vh; background: var(--background); color: var(--text); font: 16px/1.4 system-ui, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; display: grid; grid-template: auto 1fr / 320px minmax(0, 1fr); }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+    header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 24px; background: var(--surface); }
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 20px; font-weight: 700; text-decoration: none; }
+    .brand img { width: 36px; height: 36px; border-radius: 8px; }
+    .switch { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--background); }
+    .switch button { appearance: none; border: 0; border-radius: 9px; padding: 8px 18px; background: transparent; color: var(--secondary); font: inherit; font-weight: 600; cursor: pointer; }
+    .switch button:hover { color: var(--text); }
+    .switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+    nav { padding: 20px 12px 20px 24px; }
+    nav ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    nav a { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 12px; background: var(--surface); text-decoration: none; }
+    nav a:hover, nav a[aria-current] { background: var(--raised); }
+    nav img { flex: none; display: block; width: 128px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--background); }
+    .is-short nav img { width: 64px; aspect-ratio: 9 / 16; }
+    nav b { display: block; font-size: 17px; }
+    nav a[aria-current] b { color: var(--accent); }
+
+    main { --height: calc(100vh - 176px); padding: 20px 24px 20px 12px; }
+    figure { margin: 0 auto; width: min(100%, calc(var(--height) * 16 / 9)); }
+    .is-short figure { width: min(100%, calc(var(--height) * 9 / 16)); }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+    .is-short video { aspect-ratio: 9 / 16; }
+    figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 14px; }
+    h1 { margin: 0; font-size: 22px; line-height: 1.3; }
+    .download { padding: 8px 18px; border-radius: 9px; background: var(--raised); font-weight: 600; text-decoration: none; }
+    .download:hover { background: var(--accent); color: var(--on-accent); }
+
+    @media (max-width: 860px) {
+      body { display: flex; flex-direction: column; }
+      header { padding: 12px 16px; }
+      .brand { width: 100%; }
+      .switch { flex: 1; }
+      .switch button { flex: 1; padding: 9px 6px; white-space: nowrap; }
+      main { --height: calc(100vh - 260px); padding: 16px 16px 8px; }
+      nav { order: 1; padding: 16px 16px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://nibfin.com/"><img src="logo.png" alt="">Nibfin</a>
+    <div class="switch" id="langs" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="zh-TW" lang="zh-TW">中文</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+    </div>
+    <div class="switch" id="kinds" role="group">
+      <button type="button" data-kind="short"></button>
+      <button type="button" data-kind="landscape"></button>
+    </div>
+  </header>
+  <nav id="menu"><ul></ul></nav>
+  <main>
+    <figure>
+      <video controls playsinline preload="metadata"></video>
+      <figcaption><h1></h1><a class="download" download></a></figcaption>
+    </figure>
+  </main>
+  <script>
+    // Every film, in the order of the menu. `id` is its name in the address (?format=…). In file
+    // names the language stands right after `base`: intro-zh-TW-vertical.mp4, menu-short-zh-TW.mp4.
+    const films = [
+      { id: 'landscape', kind: 'landscape', base: 'intro', end: '', poster: '', title: { en: 'Introduction', 'zh-TW': '介紹影片' } },
+      { id: 'install', kind: 'landscape', base: 'install', end: '', poster: '-install', title: { en: 'Installation', 'zh-TW': '名畫安裝記' } },
+      { id: 'vertical', kind: 'short', base: 'intro', end: '-vertical', poster: '-vertical', title: { en: 'Introduction', 'zh-TW': '介紹影片' } },
+      { id: 'short', kind: 'short', base: 'short', end: '', poster: '-short', title: { en: 'Quick introduction', 'zh-TW': '介紹影片短版' } },
+      { id: 'menu', kind: 'short', base: 'menu-short', end: '', poster: '-menu-short', title: { en: 'Menu case', 'zh-TW': '菜單案例' } },
+      { id: 'paintings', kind: 'short', base: 'upgrade-short', end: '', poster: '-upgrade-short', title: { en: 'Paintings', 'zh-TW': '名畫升版記' } },
+    ];
+    const words = {
+      en: { page: 'Nibfin films', short: 'Short', landscape: 'Landscape', kinds: 'Format', menu: 'Films', download: 'Download' },
+      'zh-TW': { page: 'Nibfin 影片', short: 'Short', landscape: '橫版', kinds: '版型', menu: '影片', download: '下載' },
+    };
+    const suffix = (lang) => (lang === 'zh-TW' ? '-zh-TW' : '');
+    const file = (film, lang) => film.base + suffix(lang) + film.end + '.mp4';
+    const poster = (film, lang) => 'poster' + suffix(lang) + film.poster;
+
+    const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+    const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* storage blocked */ } };
+    const params = new URLSearchParams(location.search);
+    const langs = Object.keys(words);
+    const ids = films.map((film) => film.id);
+    const first = (allowed, ...values) => values.find((value) => allowed.includes(value));
+    const state = {
+      lang: first(langs, params.get('lang'), read('nibfin-intro-lang'), (navigator.languages || [navigator.language || '']).some((l) => /^zh\b/i.test(l)) ? 'zh-TW' : 'en'),
+      id: first(ids, params.get('format'), read('nibfin-intro-format'), matchMedia('(orientation: portrait)').matches ? 'vertical' : 'landscape'),
+    };
+    const lastOfKind = {};
+
+    const $ = (selector) => document.querySelector(selector);
+    const video = $('video');
+
+    function show() {
+      const film = films.find(({ id }) => id === state.id);
+      const text = words[state.lang];
+      lastOfKind[film.kind] = film.id;
+      document.documentElement.lang = state.lang;
+      document.title = film.title[state.lang] + ' · ' + text.page;
+      document.body.classList.toggle('is-short', film.kind === 'short');
+      document.querySelectorAll('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
+      document.querySelectorAll('#kinds button').forEach((b) => {
+        b.textContent = text[b.dataset.kind];
+        b.setAttribute('aria-pressed', String(b.dataset.kind === film.kind));
+      });
+      $('#kinds').setAttribute('aria-label', text.kinds);
+      $('#menu').setAttribute('aria-label', text.menu);
+      $('#menu ul').replaceChildren(...films.filter(({ kind }) => kind === film.kind).map((item) => {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '?lang=' + state.lang + '&format=' + item.id;
+        link.dataset.id = item.id;
+        if (item === film) { link.setAttribute('aria-current', 'true'); }
+        const image = document.createElement('img');
+        image.src = poster(item, state.lang) + '-thumb.jpg';
+        image.alt = '';
+        const title = document.createElement('b');
+        title.textContent = item.title[state.lang];
+        link.append(image, title);
+        row.append(link);
+        return row;
+      }));
+      $('h1').textContent = film.title[state.lang];
+      const source = file(film, state.lang);
+      const download = $('.download');
+      download.href = source;
+      download.textContent = text.download;
+      if (video.getAttribute('src') !== source) {
+        video.poster = poster(film, state.lang) + '.png';
+        video.src = source;
+      }
+    }
+
+    function go(change) {
+      Object.assign(state, change);
+      write('nibfin-intro-lang', state.lang);
+      write('nibfin-intro-format', state.id);
+      history.replaceState(null, '', '?lang=' + state.lang + '&format=' + state.id);
+      show();
+    }
+
+    $('#langs').addEventListener('click', ({ target }) => { if (target.dataset.lang) { go({ lang: target.dataset.lang }); } });
+    $('#kinds').addEventListener('click', ({ target }) => {
+      const { kind } = target.dataset;
+      if (kind) { go({ id: lastOfKind[kind] || films.find((film) => film.kind === kind).id }); }
+    });
+    $('#menu').addEventListener('click', (event) => {
+      const link = event.target.closest('a');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey) { return; }
+      event.preventDefault();
+      go({ id: link.dataset.id });
+      const current = $('#menu [aria-current]');
+      current.focus({ preventScroll: true });
+      if (matchMedia('(max-width: 860px)').matches) { scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+    show();
+  </script>
+</body>
+</html>

@@ -72,10 +72,10 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4 out/install.mp4 out/install-zh-TW.mp4 _site/
-          npx remotion still Intro _site/poster.png --frame=90
-          npx remotion still IntroZhTW _site/poster-zh-TW.png --frame=90
-          npx remotion still IntroVertical _site/poster-vertical.png --frame=90
-          npx remotion still IntroZhTWVertical _site/poster-zh-TW-vertical.png --frame=90
+          npx remotion still Intro _site/poster.png --frame=225
+          npx remotion still IntroZhTW _site/poster-zh-TW.png --frame=225
+          npx remotion still IntroVertical _site/poster-vertical.png --frame=225
+          npx remotion still IntroZhTWVertical _site/poster-zh-TW-vertical.png --frame=225
           npx remotion still IntroShort _site/poster-short.png --frame=30
           npx remotion still IntroZhTWShort _site/poster-zh-TW-short.png --frame=30
           npx remotion still MenuShort _site/poster-menu-short.png --frame=70
@@ -84,117 +84,11 @@ jobs:
           npx remotion still UpgradeZhTWShort _site/poster-zh-TW-upgrade-short.png --frame=100
           npx remotion still InstallFilm _site/poster-install.png --frame=560
           npx remotion still InstallZhTWFilm _site/poster-zh-TW-install.png --frame=560
-          cat > _site/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>Nibfin intro video</title>
-            <meta property="og:title" content="Nibfin intro video">
-            <meta property="og:image" content="poster.png">
-            <style>
-              html, body { margin: 0; background: #0f0c1d; }
-              body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-family: system-ui, sans-serif; }
-              .bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-              video { width: min(100vw, calc((100vh - 110px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; }
-              body.vertical video { width: min(100vw, calc((100vh - 110px) * 9 / 16)); aspect-ratio: 9 / 16; }
-              @media (max-width: 600px) { body.vertical video { width: min(100vw, calc((100vh - 200px) * 9 / 16)); } }
-              .downloads { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; font-size: 13px; color: #8f88b3; }
-              .downloads a { color: #c9c3e6; }
-              .lang, .fmt { display: flex; border: 1px solid #4b4370; border-radius: 999px; overflow: hidden; }
-              .lang button, .fmt button { appearance: none; border: 0; background: transparent; color: #c9c3e6; font: inherit; font-size: 15px; padding: 8px 18px; cursor: pointer; }
-              .lang button[aria-pressed="true"], .fmt button[aria-pressed="true"] { background: #7c6cf0; color: #fff; }
-              .fmt button { display: flex; align-items: center; padding: 6px 14px; }
-              @media (max-width: 600px) { .fmt button { padding: 6px 7px; font-size: 13px; white-space: nowrap; } }
-              .lang button:focus-visible, .fmt button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
-            </style>
-          </head>
-          <body>
-            <div class="bar">
-              <div class="lang" role="group" aria-label="Language / 語言">
-                <button type="button" data-lang="en" lang="en">English</button>
-                <button type="button" data-lang="zh-TW" lang="zh-TW">中文</button>
-              </div>
-              <div class="fmt" role="group" aria-label="Format / 畫面">
-                <button type="button" data-format="landscape" aria-label="Landscape / 橫式" title="Landscape / 橫式"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-                <button type="button" data-format="vertical" aria-label="Vertical / 直式" title="Vertical / 直式"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-                <button type="button" data-format="short" aria-label="Short / 短版" title="Short / 短版">Short</button>
-                <button type="button" data-format="menu" aria-label="Menu case / 菜單案例" title="Menu case / 菜單案例"></button>
-                <button type="button" data-format="paintings" aria-label="Paintings / 名畫升版記" title="Paintings / 名畫升版記"></button>
-                <button type="button" data-format="install" aria-label="Installation / 名畫安裝記" title="Installation / 名畫安裝記"></button>
-              </div>
-            </div>
-            <video controls playsinline preload="metadata"></video>
-            <nav class="downloads" aria-label="Download / 下載">
-              Download:
-              <a href="intro.mp4" download>English landscape</a>
-              <a href="intro-vertical.mp4" download>English vertical</a>
-              <a href="intro-zh-TW.mp4" download>中文 橫式</a>
-              <a href="intro-zh-TW-vertical.mp4" download>中文 直式</a>
-              <a href="short.mp4" download>English short</a>
-              <a href="short-zh-TW.mp4" download>中文 短版</a>
-              <a href="menu-short.mp4" download>English menu case</a>
-              <a href="menu-short-zh-TW.mp4" download>中文 菜單案例</a>
-              <a href="upgrade-short.mp4" download>English paintings</a>
-              <a href="upgrade-short-zh-TW.mp4" download>中文 名畫升版記</a>
-              <a href="install.mp4" download>English installation</a>
-              <a href="install-zh-TW.mp4" download>中文 名畫安裝記</a>
-            </nav>
-            <script>
-              (() => {
-                const titles = { en: 'Nibfin intro video', 'zh-TW': 'Nibfin 介紹影片' };
-                const zh = (lang) => (lang === 'zh-TW' ? '-zh-TW' : '');
-                const films = { short: 'short', menu: 'menu-short', paintings: 'upgrade-short', install: 'install' };
-                const labels = { menu: { en: 'Menu case', 'zh-TW': '菜單案例' }, paintings: { en: 'Paintings', 'zh-TW': '名畫升版記' }, install: { en: 'Installation', 'zh-TW': '名畫安裝記' } };
-                const file = (lang, format) => (films[format] ? films[format] + zh(lang) : 'intro' + zh(lang) + (format === 'vertical' ? '-vertical' : ''));
-                const poster = (lang, format) => (films[format] ? 'poster' + zh(lang) + '-' + films[format] : 'poster' + zh(lang) + (format === 'vertical' ? '-vertical' : ''));
-                const video = document.querySelector('video');
-                const langButtons = document.querySelectorAll('.lang button');
-                const fmtButtons = document.querySelectorAll('.fmt button');
-                const params = new URLSearchParams(location.search);
-                const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
-                const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } };
-                const langs = ['en', 'zh-TW'];
-                const formats = ['landscape', 'vertical', 'short', 'menu', 'paintings', 'install'];
-                const fromBrowser = (navigator.languages || [navigator.language || '']).some((l) => /^zh\b/i.test(l)) ? 'zh-TW' : 'en';
-                const fromWindow = matchMedia('(orientation: portrait)').matches ? 'vertical' : 'landscape';
-                let lang = langs.includes(params.get('lang')) ? params.get('lang') : (langs.includes(read('nibfin-intro-lang')) ? read('nibfin-intro-lang') : fromBrowser);
-                let format = formats.includes(params.get('format')) ? params.get('format') : (formats.includes(read('nibfin-intro-format')) ? read('nibfin-intro-format') : fromWindow);
-
-                function show() {
-                  const name = file(lang, format);
-                  const src = name + '.mp4';
-                  if (video.getAttribute('src') !== src) {
-                    video.pause();
-                    video.setAttribute('poster', poster(lang, format) + '.png');
-                    video.setAttribute('src', src);
-                    video.load();
-                  }
-                  document.body.classList.toggle('vertical', format !== 'landscape' && format !== 'install');
-                  document.documentElement.lang = lang;
-                  document.title = titles[lang];
-                  Object.keys(labels).forEach((f) => { document.querySelector('[data-format="' + f + '"]').textContent = labels[f][lang]; });
-                  langButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-                  fmtButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.format === format)));
-                }
-                function remember(key, param, value) {
-                  write(key, value);
-                  const url = new URL(location.href);
-                  url.searchParams.set(param, value);
-                  history.replaceState(null, '', url);
-                }
-
-                langButtons.forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; remember('nibfin-intro-lang', 'lang', lang); show(); }));
-                fmtButtons.forEach((b) => b.addEventListener('click', () => { format = b.dataset.format; remember('nibfin-intro-format', 'format', format); show(); }));
-                if (langs.includes(params.get('lang'))) write('nibfin-intro-lang', lang);
-                if (formats.includes(params.get('format'))) write('nibfin-intro-format', format);
-                show();
-              })();
-            </script>
-          </body>
-          </html>
-          HTML
+          # The small pictures of the menu.
+          for poster in _site/poster*.png; do
+            npx remotion ffmpeg -v error -y -i "$poster" -vf scale=320:-2 -q:v 4 "${poster%.png}-thumb.jpg"
+          done
+          cp site/index.html assets/logo.png _site/
       - if: steps.project.outputs.ready == 'true'
         uses: actions/configure-pages@v6
       - if: steps.project.outputs.ready == 'true'
