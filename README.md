@@ -28,7 +28,7 @@ Nobody edited this film on a timeline. It went through the same loop [Nibfin](ht
 | Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
 | Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, Nibfin starts the `deploy` workflow: it renders every film of `npm run render`, each in a job of its own, checks the format and loudness of twelve films, and only then publishes them to GitHub Pages. |
+| Verify | After each merge, Nibfin starts the `deploy` workflow: it renders every film of `npm run render`, each in a job of its own, checks the format and loudness of all fourteen films, and only then publishes them to GitHub Pages. |
 
 ## What this experiment shows
 
@@ -83,8 +83,6 @@ The film has an English and a Traditional Chinese version with the same scenes. 
 | Clay paintings Short: security holes are published, the boss rushes, the engineer burns out, and Nibfin takes over the upgrades | `out/upgrade-short.mp4` | `out/upgrade-short-zh-TW.mp4` |
 | Installation film: how to install Nibfin, up to the first Issue | `out/install.mp4` | `out/install-zh-TW.mp4` |
 | Sorcerer's apprentice film: brooms that run away, and how a spec keeps AI on track | `out/apprentice.mp4` | `out/apprentice-zh-TW.mp4` |
-
-The `deploy` workflow checks and publishes twelve of them. It does not check or publish the sorcerer's apprentice film yet.
 
 Each menu case Short is about 35 seconds long and has narration and music, but no captions: the texts on screen say what the voice says. It shows a pre-order system that Nibfin built for a restaurant. The shop, the menu and the booking in it are fictional, the chat is recreated, and the English ordering page was translated for the film.
 
