@@ -82,7 +82,7 @@ jobs:
       - name: Check format and loudness of each film (R1.1, R1.3, R4.9, R5.6)
         run: |
           set -euo pipefail
-          for film in out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4 out/install.mp4 out/install-zh-TW.mp4; do
+          for film in out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4 out/install.mp4 out/install-zh-TW.mp4 out/apprentice.mp4 out/apprentice-zh-TW.mp4; do
             case "$film" in *vertical*|*short*) w=1080; h=1920 ;; *) w=1920; h=1080 ;; esac
             echo "== $film"
             probe=$(npx remotion ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of default=nw=1 "$film")
@@ -100,6 +100,10 @@ jobs:
                 seconds=$(echo "$probe" | sed -n 's/^duration=//p')
                 awk -v s="$seconds" -v f="$film" 'BEGIN { if (s < 215.9 || s > 216.1) { print f ": expected 216 seconds, got " s; exit 1 } }'
                 ;;
+              */apprentice*)
+                seconds=$(echo "$probe" | sed -n 's/^duration=//p')
+                awk -v s="$seconds" -v f="$film" 'BEGIN { if (s < 92.9 || s > 93.1) { print f ": expected 93 seconds, got " s; exit 1 } }'
+                ;;
             esac
             audio=$(npx remotion ffprobe -v error -select_streams a:0 -show_entries stream=channels -of default=nw=1:nk=1 "$film")
             [ "$audio" = "2" ] || { echo "$film: expected one stereo audio track, got: $audio"; exit 1; }
@@ -114,7 +118,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4 out/install.mp4 out/install-zh-TW.mp4 _site/
+          cp out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4 out/install.mp4 out/install-zh-TW.mp4 out/apprentice.mp4 out/apprentice-zh-TW.mp4 _site/
           npx remotion still Intro _site/poster.png --frame=225
           npx remotion still IntroVertical _site/poster-vertical.png --frame=225
           npx remotion still IntroZhTWVertical _site/poster-zh-TW-vertical.png --frame=225
