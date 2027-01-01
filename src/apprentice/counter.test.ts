@@ -5,7 +5,15 @@ import { apprenticeCounter } from './timing';
 const { from, to, poses } = apprenticeCounter;
 
 describe('the broom counter', () => {
-  it.each([[510, 1, 'counter-one'], [600, 14, 'counter-many'], [690, 70, 'counter-many'], [779, 70, 'counter-many']] as const)(
+  it.each([
+    [510, 1, 'counter-one'],
+    [559, 1, 'counter-one'],
+    [560, 2, 'counter-many'],
+    [561, 2, 'counter-many'],
+    [600, 14, 'counter-many'],
+    [690, 70, 'counter-many'],
+    [779, 70, 'counter-many'],
+  ] as const)(
     'shows on frame %i the number %i with the right unit',
     (frame, count, unit) => {
       expect(getBroomCount(frame)).toEqual({ count, unit });

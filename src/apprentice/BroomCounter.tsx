@@ -8,7 +8,7 @@ import { counterPlate } from './text-layout';
 import { isShown } from './text-motion';
 import { apprenticeCounter } from './timing';
 
-/** How many brooms there are, at the top right. The number changes together with the clay picture, and the plate grows to the left. */
+/** How many brooms there are, at the top right. Each number comes one frame before its pose of the clay picture, and the plate grows to the left. */
 export const BroomCounter: FC<{ readonly texts: ApprenticeTexts }> = ({ texts }) => {
   const frame = useCurrentFrame();
   if (!isShown(frame, apprenticeCounter)) {

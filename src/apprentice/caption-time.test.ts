@@ -16,7 +16,12 @@ describe.each(LANGUAGES)('the captions in %s', (language) => {
     expect(Math.abs(from - line.start * FPS)).toBeLessThanOrEqual(0.5);
     const next = times.find(time => time.from > from);
     const end = (line.start + line.seconds[language] + 0.25) * FPS;
-    expect(Math.abs(to - Math.min(end, next?.from ?? APPRENTICE_FILM_FRAMES))).toBeLessThan(1);
+    if (to !== next?.from) {
+      expect(to - 1).toBeLessThan(end);
+      // The small value is for the error of adding decimals.
+      expect(to).toBeGreaterThan(end - 1e-6);
+    }
+    expect(to).toBeLessThanOrEqual(next?.from ?? APPRENTICE_FILM_FRAMES);
     for (let frame = from; frame < to; frame += 1) {
       expect(getCaptionAt(frame, language), `frame ${frame}`).toBe(line);
     }
@@ -31,6 +36,22 @@ describe.each(LANGUAGES)('the captions in %s', (language) => {
     for (let frame = apprenticeEnd.from; frame < apprenticeEnd.to; frame += 1) {
       expect(getCaptionAt(frame, language), `frame ${frame}`).toBeNull();
     }
+  });
+});
+
+describe('the last frame of a caption', () => {
+  // The reference pictures of the material show the same at the key frames 430, 870 and 960.
+  it.each([
+    ['en', 960, '4d'],
+    ['zh-TW', 430, '2w'],
+    ['zh-TW', 870, '4x'],
+    ['en', 869, '4x'],
+  ] as const)('in %s still shows on frame %i the line %s', (language, frame, id) => {
+    expect(getCaptionAt(frame, language)?.id).toBe(id);
+  });
+
+  it('is over on frame 870 for the English line 4x', () => {
+    expect(getCaptionAt(870, 'en')).toBeNull();
   });
 });
 
