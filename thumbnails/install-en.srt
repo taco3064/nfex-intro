@@ -1,0 +1,142 @@
+1
+00:00:02,750 --> 00:00:04,416
+Automate everything!
+
+2
+00:00:06,300 --> 00:00:09,751
+Don't panic. Follow the paintings and set up Nibfin.
+
+3
+00:00:16,600 --> 00:00:18,757
+Five steps, then your first Issue.
+
+4
+00:00:18,807 --> 00:00:24,647
+You need a Claude account, a GitHub repository you manage,
+and a computer that stays on.
+
+5
+00:00:29,600 --> 00:00:33,138
+Open the link in the description and add Nibfin to Claude.
+
+6
+00:00:33,188 --> 00:00:37,467
+Then tell Claude: Set up Nibfin in, and your repository's name.
+
+7
+00:00:37,517 --> 00:00:40,142
+When it asks you to sign in, use GitHub.
+
+8
+00:00:49,600 --> 00:00:51,676
+Claude gives you the install link.
+
+9
+00:00:51,726 --> 00:00:56,355
+Choose the account, switch from all repositories
+to only the one you want,
+
+10
+00:00:56,405 --> 00:00:59,388
+choose Install, then tell Claude to continue.
+
+11
+00:01:08,400 --> 00:01:12,198
+Claude lists every setting it will change
+and waits for your yes.
+
+12
+00:01:12,248 --> 00:01:17,810
+The preview shows today's values. Take a screenshot,
+because nothing restores them for you.
+
+13
+00:01:17,860 --> 00:01:21,459
+Also, Nibfin merges once its own review passes.
+
+14
+00:01:21,509 --> 00:01:25,775
+To keep the final say, require one approval
+in the branch ruleset.
+
+15
+00:01:36,400 --> 00:01:40,165
+The station is the computer that does the work, so it stays on.
+
+16
+00:01:40,215 --> 00:01:47,199
+Install the GitHub CLI and Podman from the links below,
+and log in with the same GitHub account.
+
+17
+00:01:47,249 --> 00:01:50,519
+Then type these two lines in that computer's terminal.
+
+18
+00:01:58,000 --> 00:02:00,845
+It asks before it installs. Press y.
+
+19
+00:02:00,895 --> 00:02:07,363
+Then sign in twice: first to Claude, then open
+the GitHub address on screen and enter the code.
+
+20
+00:02:07,413 --> 00:02:11,203
+It's not a repeat: this one lets this computer work for you.
+
+21
+00:02:19,900 --> 00:02:20,923
+On duty!
+
+22
+00:02:23,700 --> 00:02:25,580
+I'd like to open one too.
+
+23
+00:02:28,300 --> 00:02:30,620
+The Issue is what the AI works from.
+
+24
+00:02:30,670 --> 00:02:35,447
+So in this repository's Settings,
+let only collaborators open Issues.
+
+25
+00:02:35,497 --> 00:02:38,868
+GitHub has no API for it, so set it yourself.
+
+26
+00:02:42,000 --> 00:02:42,842
+Me?
+
+27
+00:02:44,600 --> 00:02:49,125
+Back in Claude, type the sentence on screen,
+and add what you want built.
+
+28
+00:02:51,500 --> 00:02:55,913
+Check the plan, then the preview.
+It is published only after you agree.
+
+29
+00:03:08,000 --> 00:03:11,836
+Now it plans, writes, reviews and merges on its own.
+
+30
+00:03:11,886 --> 00:03:14,439
+When it's done, the Issue says delivered.
+
+31
+00:03:21,200 --> 00:03:22,909
+Is it installed yet?
+
+32
+00:03:23,700 --> 00:03:25,020
+Ages ago.
+
+33
+00:03:28,600 --> 00:03:32,286
+Add Nibfin from Claude. The link is in the description.
+

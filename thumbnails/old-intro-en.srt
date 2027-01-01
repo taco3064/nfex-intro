@@ -1,0 +1,84 @@
+1
+00:00:00,500 --> 00:00:01,633
+Close the chat.
+
+2
+00:00:01,933 --> 00:00:03,600
+Your project keeps moving.
+
+3
+00:00:03,900 --> 00:00:07,667
+Nibfin carries it from plan to merged, verified code.
+
+4
+00:00:08,700 --> 00:00:10,900
+Your project starts as a Proposal.
+
+5
+00:00:11,200 --> 00:00:14,833
+Every rule gets a number, and every change follows one.
+
+6
+00:00:15,133 --> 00:00:16,567
+One source of truth.
+
+7
+00:00:18,700 --> 00:00:20,733
+Describe your project in a chat.
+
+8
+00:00:21,033 --> 00:00:25,167
+Nibfin splits the work into Issues, each small enough to check.
+
+9
+00:00:25,467 --> 00:00:27,767
+Blocked by arrows decide the order.
+
+10
+00:00:30,700 --> 00:00:32,867
+Your station picks up each Issue.
+
+11
+00:00:33,167 --> 00:00:36,500
+It shapes, delivers, reviews, and merges the work.
+
+12
+00:00:36,800 --> 00:00:40,600
+The work runs on your machine, with your own Claude subscription.
+
+13
+00:00:42,700 --> 00:00:46,900
+After each merge, Nibfin runs your tests and deployment again.
+
+14
+00:00:47,200 --> 00:00:50,533
+If a run fails, a fix Issue finds its owner.
+
+15
+00:00:50,833 --> 00:00:52,733
+The fix follows the same flow.
+
+16
+00:00:54,700 --> 00:00:56,400
+Some choices are yours.
+
+17
+00:00:56,700 --> 00:01:00,767
+Nibfin marks the Issue pending and asks one clear question.
+
+18
+00:01:01,067 --> 00:01:03,267
+You answer, and work continues.
+
+19
+00:01:04,700 --> 00:01:06,033
+This is Nibfin.
+
+20
+00:01:06,333 --> 00:01:09,000
+Hand over the whole project, not a task.
+
+21
+00:01:09,300 --> 00:01:11,767
+Start with your own repository today.
+
