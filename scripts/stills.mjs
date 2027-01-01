@@ -11,11 +11,14 @@
 // language's clay paintings Short it renders the frames that show its main moments, named after the
 // shot and the frame of the film, such as UpgradeShort-1-wave-f0000.png and
 // UpgradeZhTWShort-10-mona-lisa-f1409.png. It does the same for each language's installation film,
-// such as InstallFilm-3-pearl-f0900.png and InstallZhTWFilm-11-park-f6479.png.
+// such as InstallFilm-3-pearl-f0900.png and InstallZhTWFilm-11-park-f6479.png, and for each
+// language's sorcerer's apprentice film, such as ApprenticeFilm-3-many-f0560.png and
+// ApprenticeZhTWFilm-11-end-f2789.png.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getCompositions, openBrowser, renderStill } from '@remotion/renderer';
+import { apprenticeKeyFrames, apprenticeShotTimings, getApprenticeShotAt } from '../src/apprentice/timing.ts';
 import { getInstallShotAt, installKeyFrames, installShotTimings } from '../src/install/timing.ts';
 import { getMenuPartTimings } from '../src/menu-short/timing.ts';
 import { getUpgradeShotAt, upgradeKeyFrames, upgradeShotTimings } from '../src/upgrade-short/timing.ts';
@@ -51,6 +54,10 @@ try {
   const installFilms = compositions.filter(({ id }) => /^Install.*Film$/.test(id));
   if (installFilms.length === 0) {
     throw new Error('The bundle has no Install Film compositions.');
+  }
+  const apprenticeFilms = compositions.filter(({ id }) => /^Apprentice.*Film$/.test(id));
+  if (apprenticeFilms.length === 0) {
+    throw new Error('The bundle has no Apprentice Film compositions.');
   }
 
   // The vertical scene 1 compositions in both languages, which open on the short's result frame.
@@ -90,6 +97,13 @@ try {
       frames: Object.fromEntries(installKeyFrames.map((frame) => {
         const shot = getInstallShotAt(frame);
         return [`${installShotTimings.indexOf(shot) + 1}-${shot.id}-f${String(frame).padStart(4, '0')}`, frame];
+      })),
+    })),
+    ...apprenticeFilms.map(composition => ({
+      composition,
+      frames: Object.fromEntries(apprenticeKeyFrames.map((frame) => {
+        const shot = getApprenticeShotAt(frame);
+        return [`${apprenticeShotTimings.indexOf(shot) + 1}-${shot.id}-f${String(frame).padStart(4, '0')}`, frame];
       })),
     })),
   ];
