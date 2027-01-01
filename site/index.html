@@ -5,84 +5,133 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nibfin films</title>
   <meta property="og:title" content="Nibfin films">
-  <meta property="og:image" content="poster.png">
+  <meta property="og:image" content="https://taco3064.github.io/nfex-intro/covers/intro.jpg">
   <link rel="icon" href="logo.png">
   <style>
-    /* The dark colors of nibfin.com, as in src/theme.ts. */
-    :root { --background: #090b18; --surface: #14182d; --raised: #242a43; --text: #eeeefa; --secondary: #c0c4dc; --accent: #b49aff; --on-accent: #17102c; }
+    /* Laid out like a YouTube watch page. */
+    :root { --background: #0f0f0f; --fill: #272727; --hover: #3f3f3f; --text: #f1f1f1; --secondary: #aaa; }
     * { box-sizing: border-box; }
+    html { color-scheme: dark; }
     html, body { margin: 0; }
-    body { min-height: 100vh; background: var(--background); color: var(--text); font: 16px/1.4 system-ui, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; display: grid; grid-template: auto 1fr / 320px minmax(0, 1fr); }
-    a { color: inherit; }
+    body { background: var(--background); color: var(--text); font: 14px/20px Roboto, system-ui, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button { appearance: none; border: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
     :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-    header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 24px; background: var(--surface); }
-    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 20px; font-weight: 700; text-decoration: none; }
-    .brand img { width: 36px; height: 36px; border-radius: 8px; }
-    .switch { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--background); }
-    .switch button { appearance: none; border: 0; border-radius: 9px; padding: 8px 18px; background: transparent; color: var(--secondary); font: inherit; font-weight: 600; cursor: pointer; }
-    .switch button:hover { color: var(--text); }
-    .switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+    header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 24px; background: var(--background); }
+    .brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    #langs { display: flex; gap: 4px; }
+    #langs button { height: 36px; padding: 0 14px; border-radius: 18px; background: none; color: var(--secondary); font-weight: 500; }
+    #langs button:hover { background: var(--fill); }
+    #langs button[aria-pressed="true"] { background: var(--fill); color: var(--text); }
 
-    nav { padding: 20px 12px 20px 24px; }
+    .page { display: grid; grid-template-columns: 384px minmax(0, 1fr); gap: 24px; padding: 8px 24px 32px; }
+    #kinds { display: flex; gap: 12px; margin-bottom: 16px; }
+    #kinds button { height: 32px; padding: 0 12px; border-radius: 8px; background: var(--fill); font-weight: 500; }
+    #kinds button:hover { background: var(--hover); }
+    #kinds button[aria-pressed="true"] { background: var(--text); color: var(--background); }
+
     nav ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    nav a { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 12px; background: var(--surface); text-decoration: none; }
-    nav a:hover, nav a[aria-current] { background: var(--raised); }
-    nav img { flex: none; display: block; width: 128px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--background); }
-    .is-short nav img { width: 64px; aspect-ratio: 9 / 16; }
-    nav b { display: block; font-size: 17px; }
-    nav a[aria-current] b { color: var(--accent); }
+    nav a { display: flex; gap: 12px; padding: 8px; margin: 0 -8px; border-radius: 12px; }
+    nav a:hover { background: #1c1c1c; }
+    nav a[aria-current] { background: var(--fill); }
+    .thumb { position: relative; flex: none; width: 176px; }
+    .thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--fill); }
+    .thumb span { position: absolute; right: 6px; bottom: 6px; padding: 0 5px; border-radius: 4px; background: rgb(0 0 0 / .8); font-size: 12px; line-height: 18px; font-weight: 500; }
+    nav b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; align-self: start; font-weight: 500; }
 
-    main { --height: calc(100vh - 176px); padding: 20px 24px 20px 12px; }
-    figure { margin: 0 auto; width: min(100%, calc(var(--height) * 16 / 9)); }
-    .is-short figure { width: min(100%, calc(var(--height) * 9 / 16)); }
+    /* Shorts: a grid of tall pictures with the title below each. */
+    .is-short nav ul { grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 -8px; }
+    .is-short nav a { flex-direction: column; gap: 8px; margin: 0; height: 100%; }
+    .is-short .thumb { width: 100%; }
+    .is-short .thumb img { aspect-ratio: 9 / 16; }
+    .is-short nav b { -webkit-line-clamp: 2; }
+
+    main { --height: calc(100vh - 176px); }
+    figure { margin: 0 auto; max-width: max(480px, calc(var(--height) * 16 / 9)); }
     video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
-    .is-short video { aspect-ratio: 9 / 16; }
-    figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 14px; }
-    h1 { margin: 0; font-size: 22px; line-height: 1.3; }
-    .download { padding: 8px 18px; border-radius: 9px; background: var(--raised); font-weight: 600; text-decoration: none; }
-    .download:hover { background: var(--accent); color: var(--on-accent); }
+    h1 { margin: 12px 0; font-size: 20px; line-height: 28px; font-weight: 700; text-wrap: balance; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .channel { display: flex; align-items: center; gap: 12px; }
+    .channel img { width: 40px; height: 40px; border-radius: 50%; }
+    .channel b { display: block; font-size: 16px; font-weight: 500; }
+    .channel span { display: block; font-size: 12px; line-height: 18px; color: var(--secondary); }
+    .download { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px 0 12px; border-radius: 18px; background: var(--fill); font-weight: 500; }
+    .download:hover { background: var(--hover); }
+    .download svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
+    .is-short main { --height: calc(100vh - 88px); }
+    .is-short figure { display: flex; justify-content: center; align-items: flex-end; gap: 24px; max-width: none; }
+    .is-short video { width: auto; height: max(480px, var(--height)); aspect-ratio: 9 / 16; }
+    .is-short figcaption { flex: 0 1 300px; min-width: 0; }
+    .is-short h1 { margin: 0 0 16px; }
+    .is-short .row { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+    @media (max-width: 1199px) {
+      .page { grid-template-columns: 300px minmax(0, 1fr); }
+      .thumb { width: 136px; }
+    }
     @media (max-width: 860px) {
-      body { display: flex; flex-direction: column; }
-      header { padding: 12px 16px; }
-      .brand { width: 100%; }
-      .switch { flex: 1; }
-      .switch button { flex: 1; padding: 9px 6px; white-space: nowrap; }
-      main { --height: calc(100vh - 260px); padding: 16px 16px 8px; }
-      nav { order: 1; padding: 16px 16px 24px; }
+      header { padding: 0 8px 0 16px; }
+      .page { display: flex; flex-direction: column; gap: 20px; padding: 0 0 32px; }
+      main { order: -1; }
+      video { border-radius: 0; }
+      figcaption { padding: 0 16px; }
+      nav { padding: 0 16px; }
+      .is-short figure { display: block; }
+      .is-short video { height: min(177.8vw, calc(100vh - 196px)); max-width: 100%; margin: 0 auto; }
+      .is-short figcaption { padding-top: 12px; }
+      .is-short h1 { margin-bottom: 12px; }
+      .is-short .row { flex-direction: row; align-items: center; }
+      .thumb { width: min(168px, 44vw); }
+      h1 { font-size: 18px; line-height: 24px; }
+    }
+    @media (min-width: 560px) and (max-width: 860px) {
+      .is-short nav ul { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
 </head>
 <body>
   <header>
     <a class="brand" href="https://nibfin.com/"><img src="logo.png" alt="">Nibfin</a>
-    <div class="switch" id="langs" role="group" aria-label="Language / 語言">
+    <div id="langs" role="group" aria-label="Language / 語言">
       <button type="button" data-lang="zh-TW" lang="zh-TW">中文</button>
       <button type="button" data-lang="en" lang="en">English</button>
     </div>
-    <div class="switch" id="kinds" role="group">
-      <button type="button" data-kind="short"></button>
-      <button type="button" data-kind="landscape"></button>
-    </div>
   </header>
-  <nav id="menu"><ul></ul></nav>
-  <main>
-    <figure>
-      <video controls playsinline preload="metadata"></video>
-      <figcaption><h1></h1><a class="download" download></a></figcaption>
-    </figure>
-  </main>
+  <div class="page">
+    <nav id="menu">
+      <div id="kinds" role="group">
+        <button type="button" data-kind="landscape"></button>
+        <button type="button" data-kind="short"></button>
+      </div>
+      <ul></ul>
+    </nav>
+    <main>
+      <figure>
+        <video controls playsinline preload="metadata"></video>
+        <figcaption>
+          <h1></h1>
+          <div class="row">
+            <a class="channel" href="https://nibfin.com/"><img src="logo.png" alt=""><div><b>Nibfin</b><span>nibfin.com</span></div></a>
+            <a class="download" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span></span></a>
+          </div>
+        </figcaption>
+      </figure>
+    </main>
+  </div>
   <script>
     // Every film, in the order of the menu. `id` is its name in the address (?format=…). In file
     // names the language stands right after `base`: intro-zh-TW-vertical.mp4, menu-short-zh-TW.mp4.
+    // A landscape film shows its cover from covers/, a short shows its rendered poster.
     const films = [
-      { id: 'landscape', kind: 'landscape', base: 'intro', end: '', poster: '', title: { en: 'Introduction', 'zh-TW': '介紹影片' } },
-      { id: 'install', kind: 'landscape', base: 'install', end: '', poster: '-install', title: { en: 'Installation', 'zh-TW': '名畫安裝記' } },
-      { id: 'vertical', kind: 'short', base: 'intro', end: '-vertical', poster: '-vertical', title: { en: 'Introduction', 'zh-TW': '介紹影片' } },
-      { id: 'short', kind: 'short', base: 'short', end: '', poster: '-short', title: { en: 'Quick introduction', 'zh-TW': '介紹影片短版' } },
-      { id: 'menu', kind: 'short', base: 'menu-short', end: '', poster: '-menu-short', title: { en: 'Menu case', 'zh-TW': '菜單案例' } },
-      { id: 'paintings', kind: 'short', base: 'upgrade-short', end: '', poster: '-upgrade-short', title: { en: 'Paintings', 'zh-TW': '名畫升版記' } },
+      { id: 'landscape', kind: 'landscape', base: 'intro', end: '', time: { en: '1:15', 'zh-TW': '1:17' }, title: { en: 'Nibfin: an AI coding pipeline that turns GitHub Issues into merged, verified code', 'zh-TW': 'Nibfin：把 GitHub Issue 自動變成已合併、已驗證程式碼的 AI 開發流程' } },
+      { id: 'install', kind: 'landscape', base: 'install', end: '', time: { en: '3:36', 'zh-TW': '3:36' }, title: { en: 'How to make Claude finish your GitHub Issues automatically | Nibfin setup in five steps', 'zh-TW': '怎麼讓 Claude 自動做完 GitHub Issue？Nibfin 安裝教學｜名畫安裝記' } },
+      { id: 'paintings', kind: 'short', base: 'upgrade-short', end: '', time: { en: '0:47', 'zh-TW': '0:47' }, title: { en: 'Your boss when 17 Node.js holes drop', 'zh-TW': 'Node.js 爆出 17 個漏洞，老闆只會問：好了沒？' } },
+      { id: 'menu', kind: 'short', base: 'menu-short', end: '', time: { en: '0:35', 'zh-TW': '0:35' }, title: { en: 'Send a menu picture, get an ordering page', 'zh-TW': '上傳一張菜單，就變成點餐網頁' } },
+      { id: 'vertical', kind: 'short', base: 'intro', end: '-vertical', time: { en: '1:15', 'zh-TW': '1:17' }, title: { en: 'Nibfin: GitHub Issues in, merged and verified code out', 'zh-TW': 'Nibfin：丟 Issue 進去，出來的是已合併、已驗證的程式碼' } },
+      { id: 'short', kind: 'short', base: 'short', end: '', time: { en: '0:21', 'zh-TW': '0:25' }, title: { en: 'Hand Nibfin a GitHub Issue, get merged and verified code back', 'zh-TW': '丟一張 Issue 給 Nibfin，拿回已合併、已驗證的程式碼' } },
     ];
     const words = {
       en: { page: 'Nibfin films', short: 'Short', landscape: 'Landscape', kinds: 'Format', menu: 'Films', download: 'Download' },
@@ -90,7 +139,9 @@
     };
     const suffix = (lang) => (lang === 'zh-TW' ? '-zh-TW' : '');
     const file = (film, lang) => film.base + suffix(lang) + film.end + '.mp4';
-    const poster = (film, lang) => 'poster' + suffix(lang) + film.poster;
+    const poster = (film, lang) => 'poster' + suffix(lang) + (film.end || '-' + film.base);
+    const cover = (film, lang) => 'covers/' + film.base + suffix(lang) + '.jpg';
+    const thumb = (film, lang) => (film.kind === 'short' ? poster(film, lang) + '-thumb.jpg' : cover(film, lang));
 
     const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
     const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* storage blocked */ } };
@@ -128,21 +179,25 @@
         link.dataset.id = item.id;
         if (item === film) { link.setAttribute('aria-current', 'true'); }
         const image = document.createElement('img');
-        image.src = poster(item, state.lang) + '-thumb.jpg';
+        image.src = thumb(item, state.lang);
         image.alt = '';
+        const time = document.createElement('span');
+        time.textContent = item.time[state.lang];
+        const picture = document.createElement('div');
+        picture.className = 'thumb';
+        picture.append(image, time);
         const title = document.createElement('b');
         title.textContent = item.title[state.lang];
-        link.append(image, title);
+        link.append(picture, title);
         row.append(link);
         return row;
       }));
       $('h1').textContent = film.title[state.lang];
       const source = file(film, state.lang);
-      const download = $('.download');
-      download.href = source;
-      download.textContent = text.download;
+      $('.download').href = source;
+      $('.download span').textContent = text.download;
       if (video.getAttribute('src') !== source) {
-        video.poster = poster(film, state.lang) + '.png';
+        video.poster = film.kind === 'short' ? poster(film, state.lang) + '.png' : cover(film, state.lang);
         video.src = source;
       }
     }
