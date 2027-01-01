@@ -28,7 +28,7 @@ Nobody edited this film on a timeline. It went through the same loop [Nibfin](ht
 | Proposal | The film's spec, with numbered rules: the script and storyboard, timing and pacing, brand, voices and sound levels |
 | Issues | One Issue per scene, plus the project setup, narration and music. Every Issue names the rules it carries out, and `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, Nibfin starts the `deploy` workflow: it runs `npm run render`, checks the format and loudness of all twelve films, and only then publishes them to GitHub Pages. |
+| Verify | After each merge, Nibfin starts the `deploy` workflow: it renders every film of `npm run render`, each in a job of its own, checks the format and loudness of all twelve films, and only then publishes them to GitHub Pages. |
 
 ## What this experiment shows
 

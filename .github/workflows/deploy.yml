@@ -14,28 +14,72 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  render:
+  # Reads the films from the `render` script of package.json: every `render:mix…` in it is one job below.
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
     outputs:
-      ready: ${{ steps.project.outputs.ready }}
+      films: ${{ steps.films.outputs.films }}
     steps:
       - uses: actions/checkout@v7
-      - id: project
+      - id: films
         run: |
-          if [ -f package.json ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "No project yet, nothing to deploy."; echo "ready=false" >> "$GITHUB_OUTPUT"; fi
-      - if: steps.project.outputs.ready == 'true'
-        uses: actions/setup-node@v7
+          set -euo pipefail
+          if [ ! -f package.json ]; then echo "No project yet, nothing to deploy."; echo "films=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
+          films=$(node -e '
+            const steps = require("./package.json").scripts.render.split(" && ").map((step) => step.replace(/^npm run render:/, ""));
+            const names = steps.filter((step) => /^mix(:|$)/.test(step)).map((step) => step.slice(3));
+            const expected = names.flatMap((name) => ["mix" + name, "loudness" + name]);
+            if (!names.length || steps.join() !== expected.join()) { throw new Error("scripts.render is not a list of mix and loudness pairs"); }
+            console.log(JSON.stringify(names));
+          ')
+          echo "$films"
+          echo "films=$films" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.films != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        film: ${{ fromJSON(needs.plan.outputs.films) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
-      - if: steps.project.outputs.ready == 'true'
-        run: npm ci
-      - if: steps.project.outputs.ready == 'true'
-        name: Render the twelve films (two languages; landscape, vertical, the vertical short, the menu case short, the clay paintings short and the installation film)
-        run: npm run render
-      - if: steps.project.outputs.ready == 'true'
-        name: Check format and loudness of each film (R1.1, R1.3, R4.9, R5.6)
+      - run: npm ci
+      - name: Render one film
+        env:
+          FILM: ${{ matrix.film }}
+        run: npm run "render:mix$FILM" && npm run "render:loudness$FILM"
+      - run: rm out/mix*.mp4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: film-${{ strategy.job-index }}
+          path: out/*.mp4
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  page:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: film-*
+          path: out
+          merge-multiple: true
+      - name: Check format and loudness of each film (R1.1, R1.3, R4.9, R5.6)
         run: |
           set -euo pipefail
           for film in out/intro.mp4 out/intro-zh-TW.mp4 out/intro-vertical.mp4 out/intro-zh-TW-vertical.mp4 out/short.mp4 out/short-zh-TW.mp4 out/menu-short.mp4 out/menu-short-zh-TW.mp4 out/upgrade-short.mp4 out/upgrade-short-zh-TW.mp4 out/install.mp4 out/install-zh-TW.mp4; do
@@ -66,8 +110,7 @@ jobs:
             echo "Integrated loudness: $lufs LUFS, true peak: $peak dBTP"
             awk -v i="$lufs" -v p="$peak" -v f="$film" 'BEGIN { if (i < -15 || i > -13) { print f ": loudness outside -14 +/- 1 LUFS"; exit 1 } if (p > -1) { print f ": true peak above -1 dBTP"; exit 1 } }'
           done
-      - if: steps.project.outputs.ready == 'true'
-        name: Build the player page
+      - name: Build the player page
         run: |
           set -euo pipefail
           mkdir -p _site
@@ -86,16 +129,15 @@ jobs:
             npx remotion ffmpeg -v error -y -i "$poster" -vf scale=320:-2 -q:v 4 "${poster%.png}-thumb.jpg"
           done
           cp -r site/. assets/logo.png _site/
-      - if: steps.project.outputs.ready == 'true'
-        uses: actions/configure-pages@v6
-      - if: steps.project.outputs.ready == 'true'
-        uses: actions/upload-pages-artifact@v5
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   deploy:
-    needs: render
-    if: needs.render.outputs.ready == 'true'
+    needs: page
+    # A run on another branch renders and checks, and publishes nothing.
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     environment:
       name: github-pages
