@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { AbsoluteFill, OffthreadVideo, Sequence, staticFile } from 'remotion';
 import { apprenticeShotTimings } from './timing';
 
-/** The clay picture: eleven clips with plain cuts between them, each played once at its own speed. Both languages share it. */
+/** The clay picture: twelve clips with plain cuts between them, each played once at its own speed. Both languages share it. */
 export const Picture: FC = () => (
   <AbsoluteFill>
     {apprenticeShotTimings.map(({ id, from, to, clip }) => (

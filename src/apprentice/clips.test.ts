@@ -10,7 +10,7 @@ const folder = join(import.meta.dirname, '../../public/apprentice');
 
 describe('the clay clips of the sorcerer\'s apprentice film', () => {
   it('are one for every shot, and no others', () => {
-    expect(apprenticeShotTimings).toHaveLength(11);
+    expect(apprenticeShotTimings).toHaveLength(12);
     expect(readdirSync(join(folder, 'clips')).map(file => `clips/${file}`).sort())
       .toEqual(apprenticeShotTimings.map(({ clip }) => clip).sort());
   });

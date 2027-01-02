@@ -58,9 +58,10 @@ const getCaptionBoxes = (language: Language): Box[] => {
 /** Every title at its largest: it grows to both sides of the middle of its left edge. */
 const getTitleBoxes = (language: Language): Box[] => {
   const texts = getApprenticeTexts(language);
-  return apprenticeTitleTimings.map(({ text, style, from, to }) => {
+  return apprenticeTitleTimings.map(({ text, mark, style, from, to }) => {
     const { size, x, y, height, badge } = apprenticeTitleStyles[style];
-    const width = titlePlate.badgeLeft + badge + titlePlate.gap + getWidthLimit(texts[text], size) + titlePlate.paddingRight;
+    const wordsLeft = mark ? titlePlate.badgeLeft + badge + titlePlate.gap : titlePlate.plainLeft;
+    const width = wordsLeft + getWidthLimit(texts[text], size) + titlePlate.paddingRight;
     const grown = height * (TITLE_PEAK_SCALE - 1) / 2;
     return { name: text, left: x, right: x + width * TITLE_PEAK_SCALE, top: y - grown, bottom: y + height + grown, from, to };
   });

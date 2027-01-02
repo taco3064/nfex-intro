@@ -1158,6 +1158,7 @@ export const APPRENTICE_SHOTS = [
   'done',
   'fountain',
   'spec',
+  'talk',
   'queue',
   'check',
   'ask',
@@ -1172,7 +1173,7 @@ export type ApprenticeShot = typeof APPRENTICE_SHOTS[number];
  * Its people, brooms and talk are fiction; its three answers are what Nibfin does.
  */
 export type ApprenticeFilm = {
-  /** Each shot's length in frames, the same in every language and exactly as long as its clip. They add up to 93 seconds. */
+  /** Each shot's length in frames, the same in every language and exactly as long as its clip. They add up to 110 seconds. */
   readonly frames: Readonly<Record<ApprenticeShot, number>>;
   /** Every word the film shows or speaks, by name. Names such as nibfin.com have the same words in every language. */
   readonly texts: Readonly<Record<string, ScreenText>>;
@@ -1188,6 +1189,7 @@ export const apprenticeFilm = {
     done: 240,
     fountain: 240,
     spec: 300,
+    talk: 510,
     queue: 240,
     check: 270,
     ask: 270,
@@ -1195,7 +1197,7 @@ export const apprenticeFilm = {
     end: 180,
   },
   texts: {
-    // The numbered titles at the top left, and the number in the badge of each. Problem 1 is solved by answer 1, and so on.
+    // The titles at the top left, and the number in the badge of each numbered one. Problem 1 is solved by answer 1, and so on.
     'title-many': {
       text: 'They keep multiplying',
       zhTW: { text: '越叫越多', sourceFingerprint: '6263472d7993' },
@@ -1219,6 +1221,10 @@ export const apprenticeFilm = {
     'mark-fountain': {
       text: '3',
       zhTW: { text: '3', sourceFingerprint: '4e07408562be' },
+    },
+    'title-talk': {
+      text: 'No spec writing. Just talk.',
+      zhTW: { text: '不用會寫規格，用聊的就好', sourceFingerprint: 'c8dcf06dc1a9' },
     },
     'title-queue': {
       text: 'Only a few at a time',
@@ -1265,6 +1271,10 @@ export const apprenticeFilm = {
     'scroll-sunrise': {
       text: 'Before sunrise',
       zhTW: { text: '天亮以前', sourceFingerprint: 'cd9a8a30e89d' },
+    },
+    'scroll-half': {
+      text: 'Stop at half',
+      zhTW: { text: '半缸就停', sourceFingerprint: '88126442eb62' },
     },
     'scroll-fountain': {
       text: 'A fountain?',
@@ -1318,6 +1328,30 @@ export const apprenticeFilm = {
     'line-6n': {
       text: 'Nibfin keeps AI on the spec.',
       zhTW: { text: 'Nibfin 讓 AI 照規格做。', sourceFingerprint: '582522590459' },
+    },
+    'line-ta': {
+      text: 'A spec? I can\'t write one!',
+      zhTW: { text: '規格？我不會寫啊！', sourceFingerprint: 'd5c92220664e' },
+    },
+    'line-tf': {
+      text: 'Just tell me.',
+      zhTW: { text: '用聊的就好。', sourceFingerprint: '8b59fb3756c8' },
+    },
+    'line-tr': {
+      text: 'Fill it, before sunrise, and stop at half!',
+      zhTW: { text: '打滿，天亮以前，半缸就停！', sourceFingerprint: '4972bb729145' },
+    },
+    'line-ts': {
+      text: 'Full or half? Those two conflict.',
+      zhTW: { text: '打滿跟半缸衝突了，選哪個？', sourceFingerprint: '5aae129dc5a1' },
+    },
+    'line-tt': {
+      text: 'Uh... full.',
+      zhTW: { text: '那，打滿。', sourceFingerprint: '95a3d6ce333c' },
+    },
+    'line-tn': {
+      text: 'Nibfin spots conflicts and nonsense, and asks you first.',
+      zhTW: { text: 'Nibfin 會找出不合理和衝突的地方，先跟你確認。', sourceFingerprint: '445395ce43e1' },
     },
     'line-7n': {
       text: 'Only a few at a time. The rest wait in line.',
@@ -1386,6 +1420,12 @@ export const apprenticeFilm = {
     { id: '6d', text: 'line-6d' },
     { id: '6f', text: 'line-6f' },
     { id: '6n', text: 'line-6n' },
+    { id: 'ta', text: 'line-ta' },
+    { id: 'tf', text: 'line-tf' },
+    { id: 'tr', text: 'line-tr' },
+    { id: 'ts', text: 'line-ts' },
+    { id: 'tt', text: 'line-tt' },
+    { id: 'tn', text: 'line-tn' },
     { id: '7n', text: 'line-7n' },
     { id: '8w', text: 'line-8w' },
     { id: '8f', text: 'line-8f' },

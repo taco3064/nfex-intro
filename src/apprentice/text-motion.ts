@@ -1,7 +1,7 @@
 import { go } from '../menu-short/motion';
 import { easings } from '../theme';
-import { APPRENTICE_POSE_FRAMES, apprenticeEnd, apprenticeStroke } from './timing';
-import type { ApprenticeScroll } from './timing';
+import { APPRENTICE_POSE_FRAMES, apprenticeEnd, apprenticeStrokeLook } from './timing';
+import type { ApprenticeScroll, ApprenticeScrollLine, ApprenticeStroke } from './timing';
 
 type Time = {
   readonly from: number;
@@ -19,7 +19,7 @@ const SCROLL_FADE_FRAMES = 4;
 export const isShown = (frame: number, { from, to }: Time): boolean => frame >= from && frame < to;
 
 /** A title grows from nothing to a little over its size, settles, and then stands still until the cut. */
-export const getTitleScale = (frame: number, { from }: Time): number => {
+export const getTitleScale = (frame: number, { from }: Pick<Time, 'from'>): number => {
   const grown = go(frame, from, TITLE_GROW_FRAMES);
   const settled = go(frame, from + TITLE_GROW_FRAMES, TITLE_SETTLE_FRAMES, easings.move);
   return TITLE_PEAK_SCALE * grown - (TITLE_PEAK_SCALE - 1) * settled;
@@ -34,9 +34,17 @@ export const getScrollOpacity = (frame: number, { corners }: Pick<ApprenticeScro
   return firstPose === 0 ? 1 : go(frame, shotFrom + firstPose * APPRENTICE_POSE_FRAMES, SCROLL_FADE_FRAMES);
 };
 
-/** How much of the red stroke is drawn, in pixels from its left end. */
-export const getStrokeLength = (frame: number): number =>
-  apprenticeStroke.width * go(frame, apprenticeStroke.from, apprenticeStroke.frames, easings.move);
+/** The scale of a line on the scroll with its bullet. One that comes in during the shot grows like a title, and is nothing before its first frame. */
+export const getLineScale = (frame: number, { from }: Pick<ApprenticeScrollLine, 'from'>): number =>
+  from === undefined ? 1 : getTitleScale(frame, { from });
+
+/** Whether a line of the scroll, counted from 0, has the color of a conflict. The color comes and goes at once. */
+export const isInConflict = (frame: number, { conflict }: Pick<ApprenticeScroll, 'conflict'>, line: number): boolean =>
+  conflict !== undefined && conflict.lines.includes(line) && isShown(frame, conflict);
+
+/** How much of a red stroke is drawn, in pixels from its left end. */
+export const getStrokeLength = (frame: number, { from }: Pick<ApprenticeStroke, 'from'>): number =>
+  apprenticeStrokeLook.width * go(frame, from, apprenticeStrokeLook.frames, easings.move);
 
 /** The opacity of the end card, which stays until the last frame of the film. */
 export const getEndOpacity = (frame: number): number => go(frame, apprenticeEnd.from, apprenticeEnd.fadeFrames);
