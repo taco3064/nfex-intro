@@ -1,0 +1,111 @@
+1
+00:00:02,200 --> 00:00:04,016
+Fill it. Before sunrise!
+
+2
+00:00:10,400 --> 00:00:12,211
+Borrowing this. AI, you do it!
+
+3
+00:00:13,800 --> 00:00:14,882
+Sure thing!
+
+4
+00:00:18,500 --> 00:00:21,515
+Brooms called more brooms. Nobody set a limit.
+
+5
+00:00:27,000 --> 00:00:27,845
+Done!
+
+6
+00:00:28,200 --> 00:00:28,996
+Done!
+
+7
+00:00:30,600 --> 00:00:32,027
+The tank is still empty!
+
+8
+00:00:35,600 --> 00:00:37,248
+I added a fountain!
+
+9
+00:00:38,600 --> 00:00:39,773
+Who asked for that?
+
+10
+00:00:42,800 --> 00:00:44,060
+How do I stop it?!
+
+11
+00:00:46,400 --> 00:00:47,935
+Stop! Follow the spec.
+
+12
+00:00:48,900 --> 00:00:50,880
+Nibfin keeps AI on the spec.
+
+13
+00:00:52,600 --> 00:00:54,072
+A spec? I can't write one!
+
+14
+00:00:54,800 --> 00:00:55,816
+Just tell me.
+
+15
+00:00:56,500 --> 00:00:58,694
+Fill it, before sunrise, and stop at half!
+
+16
+00:01:00,100 --> 00:01:02,283
+Full or half? Those two conflict.
+
+17
+00:01:03,250 --> 00:01:04,287
+Uh... full.
+
+18
+00:01:04,700 --> 00:01:08,323
+Nibfin spots conflicts and nonsense, and asks you first.
+
+19
+00:01:11,000 --> 00:01:13,883
+Only a few at a time. The rest wait in line.
+
+20
+00:01:17,800 --> 00:01:18,695
+Done!
+
+21
+00:01:19,500 --> 00:01:21,515
+The spec says full. Do it again.
+
+22
+00:01:22,000 --> 00:01:25,314
+Saying it's done isn't enough. It's checked against the spec.
+
+23
+00:01:27,000 --> 00:01:29,102
+It's not in the spec. Add it?
+
+24
+00:01:29,800 --> 00:01:30,585
+No.
+
+25
+00:01:31,800 --> 00:01:33,899
+If it's not in the spec, you decide.
+
+26
+00:01:39,400 --> 00:01:40,789
+Exactly one?
+
+27
+00:01:41,000 --> 00:01:42,476
+Tomorrow, ten.
+
+28
+00:01:44,800 --> 00:01:47,817
+You own the spec. AI does the work.
