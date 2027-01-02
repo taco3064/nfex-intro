@@ -8,7 +8,7 @@
 export const titlePlate = {
   /** From the plate's left edge to the badge. */
   badgeLeft: 20,
-  /** From the plate's left edge to the words of a title without a badge. */
+  /** From the plate's left edge to the words of a title without a badge, as draft/apprentice-v2/README.md says at commit 99fdf84cb32f92ea6956ae4ad42d854fd5616ef0. */
   plainLeft: 36,
   /** From the badge to the words. */
   gap: 20,
