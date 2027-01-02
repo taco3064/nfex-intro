@@ -6,15 +6,15 @@ import type { ApprenticeTexts } from './copy';
 import { apprenticeColors } from './palette';
 import { getHeadingPlace, getLinePlaces, getPoseIndex, getScrollBoxHeight, getScrollMatrix } from './scroll-transform';
 import { scrollText, strokePlace } from './text-layout';
-import { getScrollOpacity, getStrokeLength } from './text-motion';
-import { apprenticeScrollLayout, apprenticeScrolls, apprenticeStroke, getApprenticeShotAt } from './timing';
+import { getLineScale, getScrollOpacity, getStrokeLength, isInConflict } from './text-motion';
+import { apprenticeScrollLayout, apprenticeScrolls, apprenticeStrokeLook, apprenticeStrokes, getApprenticeShotAt } from './timing';
 
 /**
- * The red stroke. The whole stroke slides in from the left behind a window of its own shape, so
+ * A red stroke. The whole stroke slides in from the left behind a window of its own shape, so
  * that its left end stays at its place and both ends are round at every length.
  */
 const Stroke: FC<{ readonly top: number; readonly length: number }> = ({ top, length }) => {
-  const { width, height } = apprenticeStroke;
+  const { width, height } = apprenticeStrokeLook;
   const shape = { width, height, borderRadius: height / 2 };
 
   return (
@@ -41,8 +41,9 @@ export const ScrollWords: FC<ScrollWordsProps> = ({ language, texts }) => {
   const height = getScrollBoxHeight(corners);
   const heading = getHeadingPlace(scroll.heading, height, language);
   const lines = getLinePlaces(scroll.lines, height, language);
-  const strokeLength = shot.id === apprenticeStroke.shot ? getStrokeLength(frame) : 0;
-  const struckLine = lines[apprenticeStroke.line];
+  const stroke = apprenticeStrokes.find(({ shot: id }) => id === shot.id);
+  const strokeLength = stroke ? getStrokeLength(frame, stroke) : 0;
+  const struckLine = stroke && lines[stroke.line];
 
   return (
     <div
@@ -60,29 +61,36 @@ export const ScrollWords: FC<ScrollWordsProps> = ({ language, texts }) => {
       <div style={{ position: 'absolute', left: 0, right: 0, top: heading.top, display: 'flex', justifyContent: 'center' }}>
         <Words text={texts[scroll.heading.text]} size={heading.size} color={apprenticeColors.scroll.heading} lineHeight={scrollText.headingLineHeight} />
       </div>
-      {lines.map(({ size, top }, index) => (
-        <div
-          key={scroll.lines[index].text}
-          style={{
-            position: 'absolute',
-            left: apprenticeScrollLayout.left,
-            top,
-            display: 'flex',
-            alignItems: 'center',
-            gap: scrollText.bulletGap * size,
-          }}
-        >
+      {lines.map(({ size, top }, index) => {
+        const line = scroll.lines[index];
+        const { conflict, bullet, line: words } = apprenticeColors.scroll;
+        const inConflict = isInConflict(frame, scroll, index);
+        return (
           <div
+            key={line.text}
             style={{
-              width: scrollText.bullet * size,
-              height: scrollText.bullet * size,
-              borderRadius: '50%',
-              backgroundColor: apprenticeColors.scroll.bullet,
+              position: 'absolute',
+              left: apprenticeScrollLayout.left,
+              top,
+              display: 'flex',
+              alignItems: 'center',
+              gap: scrollText.bulletGap * size,
+              transform: `scale(${getLineScale(frame, line)})`,
+              transformOrigin: '0 50%',
             }}
-          />
-          <Words text={texts[scroll.lines[index].text]} size={size} color={apprenticeColors.scroll.line} lineHeight={scrollText.lineHeight} />
-        </div>
-      ))}
+          >
+            <div
+              style={{
+                width: scrollText.bullet * size,
+                height: scrollText.bullet * size,
+                borderRadius: '50%',
+                backgroundColor: inConflict ? conflict : bullet,
+              }}
+            />
+            <Words text={texts[line.text]} size={size} color={inConflict ? conflict : words} lineHeight={scrollText.lineHeight} />
+          </div>
+        );
+      })}
       {strokeLength > 0 && struckLine && <Stroke top={struckLine.top + strokePlace.top * struckLine.size} length={strokeLength} />}
     </div>
   );

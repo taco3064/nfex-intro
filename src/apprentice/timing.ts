@@ -3,8 +3,8 @@
 // loads this file directly for scripts/stills.mjs. For the same reason it must not import the theme,
 // an image or JSON.
 //
-// The values are those of the finished material: draft/apprentice/timeline.json at commit
-// bb3c4de4e430a76e0a906658e92db028c5c7ad87 of this repository. A comment names those that are not.
+// The values are those of the finished material: draft/apprentice-v2/timeline.json at commit
+// 99fdf84cb32f92ea6956ae4ad42d854fd5616ef0 of this repository. A comment names those that are not.
 import { APPRENTICE_SHOTS, apprenticeFilm } from '../storyboard.ts';
 import type { ApprenticeLineId, ApprenticeShot, ApprenticeTextName, Language } from '../storyboard.ts';
 import { apprenticeScrollCorners } from './scroll-corners.ts';
@@ -33,6 +33,7 @@ const clips: Readonly<Record<ApprenticeShot, string>> = {
   done: 'clips/04-done4.mp4',
   fountain: 'clips/05-fountain5.mp4',
   spec: 'clips/06-spec6.mp4',
+  talk: 'clips/talk.mp4',
   queue: 'clips/07-queue7.mp4',
   check: 'clips/08-check8.mp4',
   ask: 'clips/09-ask9.mp4',
@@ -63,7 +64,7 @@ export const getApprenticeShotAt = (frame: number): ApprenticeShotTiming => {
   return shot;
 };
 
-/** The look of a numbered title, by name: red for a problem, blue for its answer. */
+/** The look of a title, by name: red for a problem, blue for an answer. */
 export type ApprenticeTitleStyle = 'problem' | 'answer';
 
 /** The font size of a title, the top left corner, height and corner radius of its plate, and the diameter of its round badge. */
@@ -81,22 +82,23 @@ export const apprenticeTitleStyles: Readonly<Record<ApprenticeTitleStyle, {
 
 export type ApprenticeTitleTiming = {
   readonly text: ApprenticeTextName;
-  /** The number in the badge. A problem and its answer have the same one. */
-  readonly mark: ApprenticeTextName;
+  /** The number in the badge, or null for a title without a badge. A problem and its answer have the same number. */
+  readonly mark: ApprenticeTextName | null;
   readonly style: ApprenticeTitleStyle;
   readonly shot: ApprenticeShot;
   readonly from: number;
   readonly to: number;
 };
 
-/** The numbered titles at the top left. Each comes in by growing from its left edge. */
+/** The titles at the top left. Each comes in by growing from its left edge. */
 export const apprenticeTitleTimings: readonly ApprenticeTitleTiming[] = [
   { text: 'title-many', mark: 'mark-many', style: 'problem', shot: 'many', from: 515, to: 780 },
   { text: 'title-done', mark: 'mark-done', style: 'problem', shot: 'done', from: 785, to: 1020 },
   { text: 'title-fountain', mark: 'mark-fountain', style: 'problem', shot: 'fountain', from: 1025, to: 1260 },
-  { text: 'title-queue', mark: 'mark-queue', style: 'answer', shot: 'queue', from: 1565, to: 1800 },
-  { text: 'title-check', mark: 'mark-check', style: 'answer', shot: 'check', from: 1805, to: 2070 },
-  { text: 'title-ask', mark: 'mark-ask', style: 'answer', shot: 'ask', from: 2075, to: 2340 },
+  { text: 'title-talk', mark: null, style: 'answer', shot: 'talk', from: 1565, to: 2070 },
+  { text: 'title-queue', mark: 'mark-queue', style: 'answer', shot: 'queue', from: 2075, to: 2310 },
+  { text: 'title-check', mark: 'mark-check', style: 'answer', shot: 'check', from: 2315, to: 2580 },
+  { text: 'title-ask', mark: 'mark-ask', style: 'answer', shot: 'ask', from: 2585, to: 2850 },
 ];
 
 /** How many brooms there are, at the top right. */
@@ -141,7 +143,7 @@ export const apprenticeScrollLayout = {
   left: 34,
   /**
    * A heading at the top of the box, centered from left to right. These three values are not in
-   * timeline.json but in the README.md beside it, at the same commit, under `scrolls`.
+   * timeline.json but in draft/apprentice/README.md, at the same commit, under `scrolls`.
    */
   topHeading: {
     /** The share at which its top edge is. */
@@ -164,12 +166,16 @@ export type ApprenticeScrollLine = {
   readonly top: number;
   /** The font size, in pixels of the box. */
   readonly size: PerLanguage<number>;
+  /** The frame on which the line starts to grow from its left edge. Without it, the line is there as long as the scroll is. */
+  readonly from?: number;
 };
 
 export type ApprenticeScroll = {
   readonly shot: ApprenticeScrollShot;
   readonly heading: ApprenticeScrollHeading;
   readonly lines: readonly ApprenticeScrollLine[];
+  /** The lines that contradict each other, counted from 0. They and their bullets are red during these frames. */
+  readonly conflict?: { readonly lines: readonly number[]; readonly from: number; readonly to: number };
   /** The corners of the paper in every pose of the shot, or null while the scroll is not in the picture. */
   readonly corners: readonly (ApprenticeScrollCorners | null)[];
 };
@@ -179,11 +185,19 @@ export const apprenticeScrolls: readonly ApprenticeScroll[] = [
   {
     shot: 'spec',
     heading: { text: 'scroll-heading', place: 'top' },
-    lines: [
-      { text: 'scroll-tank', top: 0.38, size: { 'en': 70, 'zh-TW': 110 } },
-      { text: 'scroll-sunrise', top: 0.66, size: { 'en': 70, 'zh-TW': 110 } },
-    ],
+    lines: [],
     corners: apprenticeScrollCorners.spec,
+  },
+  {
+    shot: 'talk',
+    heading: { text: 'scroll-heading', place: 'top' },
+    lines: [
+      { text: 'scroll-tank', top: 0.3, size: { 'en': 70, 'zh-TW': 110 }, from: 1698 },
+      { text: 'scroll-sunrise', top: 0.53, size: { 'en': 70, 'zh-TW': 110 }, from: 1725 },
+      { text: 'scroll-half', top: 0.765, size: { 'en': 70, 'zh-TW': 110 }, from: 1758 },
+    ],
+    conflict: { lines: [0, 2], from: 1806, to: 1920 },
+    corners: apprenticeScrollCorners.talk,
   },
   {
     shot: 'check',
@@ -211,12 +225,21 @@ export const apprenticeScrolls: readonly ApprenticeScroll[] = [
   },
 ];
 
-/** The red stroke through a line of the scroll. It grows from left to right and then stays until the shot ends. */
-export const apprenticeStroke = {
-  shot: 'ask' satisfies ApprenticeScrollShot,
-  /** Counted from 0, so 2 is the third line: the fountain. */
-  line: 2,
-  from: 2220,
+export type ApprenticeStroke = {
+  readonly shot: ApprenticeScrollShot;
+  /** The line it crosses out, counted from 0. */
+  readonly line: number;
+  readonly from: number;
+};
+
+/** The red strokes through a line of the scroll. Each grows from left to right and then stays until its shot ends. */
+export const apprenticeStrokes: readonly ApprenticeStroke[] = [
+  { shot: 'talk', line: 2, from: 1920 },
+  { shot: 'ask', line: 2, from: 2730 },
+];
+
+/** The look of every stroke. */
+export const apprenticeStrokeLook = {
   /** How many frames it takes to grow. */
   frames: 27,
   /** Both in pixels of the scroll's box. */
@@ -275,16 +298,24 @@ const lineTimes: Readonly<Record<ApprenticeLineId, Omit<ApprenticeLineTiming, 'i
   '6d': { shot: 'spec', speaker: 'engineer', style: 'engineer', start: 42.8, seconds: { 'en': 1.01, 'zh-TW': 0.782 }, music: 0.6, effects: 0.85 },
   '6f': { shot: 'spec', speaker: 'fish', style: 'fish', start: 46.4, seconds: { 'en': 1.285, 'zh-TW': 1.396 }, music: 0.6, effects: 0.85 },
   '6n': { shot: 'spec', speaker: 'narrator', style: 'narration', start: 48.9, seconds: { 'en': 1.73, 'zh-TW': 2.034 }, music: 0.45, effects: 0.6 },
-  '7n': { shot: 'queue', speaker: 'narrator', style: 'narration', start: 54, seconds: { 'en': 2.633, 'zh-TW': 2.587 }, music: 0.45, effects: 0.6 },
-  '8w': { shot: 'check', speaker: 'broom', style: 'broom', start: 60.8, seconds: { 'en': 0.645, 'zh-TW': 0.718 }, music: 0.6, effects: 0.85 },
-  '8f': { shot: 'check', speaker: 'fish', style: 'fish', start: 62.5, seconds: { 'en': 1.765, 'zh-TW': 2 }, music: 0.6, effects: 0.85 },
-  '8n': { shot: 'check', speaker: 'narrator', style: 'narration', start: 65, seconds: { 'en': 3.064, 'zh-TW': 3.012 }, music: 0.45, effects: 0.6 },
-  '9w': { shot: 'ask', speaker: 'broom', style: 'broom', start: 70, seconds: { 'en': 1.852, 'zh-TW': 1.378 }, music: 0.6, effects: 0.85 },
-  '9d': { shot: 'ask', speaker: 'engineer', style: 'engineer', start: 72.8, seconds: { 'en': 0.535, 'zh-TW': 0.395 }, music: 0.6, effects: 0.85 },
-  '9n': { shot: 'ask', speaker: 'narrator', style: 'narration', start: 74.8, seconds: { 'en': 1.849, 'zh-TW': 1.888 }, music: 0.45, effects: 0.6 },
-  '10b1': { shot: 'dawn', speaker: 'boss', style: 'shout', start: 82.4, seconds: { 'en': 1.139, 'zh-TW': 0.794 }, music: 0.6, effects: 0.85 },
-  '10b2': { shot: 'dawn', speaker: 'boss', style: 'shout', start: 84, seconds: { 'en': 1.226, 'zh-TW': 1.221 }, music: 0.6, effects: 0.85 },
-  '11n': { shot: 'end', speaker: 'narrator', style: null, start: 87.8, seconds: { 'en': 2.767, 'zh-TW': 3.829 }, music: 0.45, effects: 0.6 },
+  'ta': { shot: 'talk', speaker: 'engineer', style: 'engineer', start: 52.6, seconds: { 'en': 1.222, 'zh-TW': 1.284 }, music: 0.6, effects: 0.85 },
+  'tf': { shot: 'talk', speaker: 'fish', style: 'fish', start: 54.8, seconds: { 'en': 0.766, 'zh-TW': 1.024 }, music: 0.6, effects: 0.85 },
+  'tr': { shot: 'talk', speaker: 'engineer', style: 'engineer', start: 56.5, seconds: { 'en': 1.944, 'zh-TW': 2.983 }, music: 0.6, effects: 0.85 },
+  'ts': { shot: 'talk', speaker: 'fish', style: 'fish', start: 60.1, seconds: { 'en': 1.933, 'zh-TW': 2.43 }, music: 0.6, effects: 0.85 },
+  'tt': { shot: 'talk', speaker: 'engineer', style: 'engineer', start: 63.25, seconds: { 'en': 0.787, 'zh-TW': 1.364 }, music: 0.6, effects: 0.85 },
+  // The material has the music factor 0.45 here. With it, the music would be only 11.2 dB below the
+  // English voice, and the film needs at least 12 dB under its narrator.
+  'tn': { shot: 'talk', speaker: 'narrator', style: 'narration', start: 64.7, seconds: { 'en': 3.373, 'zh-TW': 3.744 }, music: 0.4, effects: 0.6 },
+  '7n': { shot: 'queue', speaker: 'narrator', style: 'narration', start: 71, seconds: { 'en': 2.633, 'zh-TW': 2.587 }, music: 0.45, effects: 0.6 },
+  '8w': { shot: 'check', speaker: 'broom', style: 'broom', start: 77.8, seconds: { 'en': 0.645, 'zh-TW': 0.718 }, music: 0.6, effects: 0.85 },
+  '8f': { shot: 'check', speaker: 'fish', style: 'fish', start: 79.5, seconds: { 'en': 1.765, 'zh-TW': 2 }, music: 0.6, effects: 0.85 },
+  '8n': { shot: 'check', speaker: 'narrator', style: 'narration', start: 82, seconds: { 'en': 3.064, 'zh-TW': 3.012 }, music: 0.45, effects: 0.6 },
+  '9w': { shot: 'ask', speaker: 'broom', style: 'broom', start: 87, seconds: { 'en': 1.852, 'zh-TW': 1.378 }, music: 0.6, effects: 0.85 },
+  '9d': { shot: 'ask', speaker: 'engineer', style: 'engineer', start: 89.8, seconds: { 'en': 0.535, 'zh-TW': 0.395 }, music: 0.6, effects: 0.85 },
+  '9n': { shot: 'ask', speaker: 'narrator', style: 'narration', start: 91.8, seconds: { 'en': 1.849, 'zh-TW': 1.888 }, music: 0.45, effects: 0.6 },
+  '10b1': { shot: 'dawn', speaker: 'boss', style: 'shout', start: 99.4, seconds: { 'en': 1.139, 'zh-TW': 0.794 }, music: 0.6, effects: 0.85 },
+  '10b2': { shot: 'dawn', speaker: 'boss', style: 'shout', start: 101, seconds: { 'en': 1.226, 'zh-TW': 1.221 }, music: 0.6, effects: 0.85 },
+  '11n': { shot: 'end', speaker: 'narrator', style: null, start: 104.8, seconds: { 'en': 2.767, 'zh-TW': 3.829 }, music: 0.45, effects: 0.6 },
 };
 
 /** Every spoken line, in the order the film speaks them. */
@@ -297,8 +328,8 @@ export const apprenticeLineTimings: readonly ApprenticeLineTiming[] = apprentice
 /** The end card: a plate with the title, and below it a plate with the logo, the name and the address. */
 export const apprenticeEnd = {
   shot: 'end' satisfies ApprenticeShot,
-  from: 2625,
-  to: 2790,
+  from: 3135,
+  to: 3300,
   /** How many frames it takes to fade in. */
   fadeFrames: 9,
   /** The card's top edge. */
@@ -327,21 +358,31 @@ export const apprenticeKeyFrames: readonly number[] = [
   1300,
   1420,
   1500,
-  1570,
-  1650,
-  1770,
-  1840,
-  1910,
-  1990,
-  2060,
-  2130,
-  2200,
-  2290,
-  2335,
-  2400,
-  2490,
-  2550,
-  2625,
-  2700,
-  2789,
+  1612,
+  1665,
+  1705,
+  1740,
+  1790,
+  1850,
+  1900,
+  1935,
+  1960,
+  2020,
+  2080,
+  2160,
+  2280,
+  2350,
+  2420,
+  2500,
+  2570,
+  2640,
+  2710,
+  2800,
+  2845,
+  2910,
+  3000,
+  3060,
+  3135,
+  3210,
+  3299,
 ];

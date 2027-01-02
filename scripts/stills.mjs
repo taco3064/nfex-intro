@@ -13,7 +13,7 @@
 // UpgradeZhTWShort-10-mona-lisa-f1409.png. It does the same for each language's installation film,
 // such as InstallFilm-3-pearl-f0900.png and InstallZhTWFilm-11-park-f6479.png, and for each
 // language's sorcerer's apprentice film, such as ApprenticeFilm-3-many-f0560.png and
-// ApprenticeZhTWFilm-11-end-f2789.png.
+// ApprenticeZhTWFilm-12-end-f3299.png.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

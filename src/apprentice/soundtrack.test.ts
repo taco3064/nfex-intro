@@ -15,7 +15,7 @@ import { APPRENTICE_FILM_FRAMES, apprenticeLineTimings } from './timing';
 
 const folder = 'public/apprentice';
 
-/** Reads a file and keeps only its format and length: the shared files hold about 9 million samples each. */
+/** Reads a file and keeps only its format and length: the shared files hold more than 10 million samples each. */
 const measure = (path: string) => {
   const { channels, sampleRate, samples } = readWav(path);
   return { channels, sampleRate, length: samples.length };
@@ -74,12 +74,25 @@ describe.each(LANGUAGES)('%s sorcerer\'s apprentice film', (language) => {
     },
   );
 
-  it.each(lines)('holds the music and the effects at the level of $id on all its frames', (line) => {
-    for (let frame = line.range.start; frame < line.range.end; frame += 1) {
-      expect(getApprenticeMusicVolume(frame, language), `music at ${frame}`).toBeCloseTo(APPRENTICE_MUSIC_VOLUME * line.music);
-      expect(getApprenticeEffectsVolume(frame, language), `effects at ${frame}`)
-        .toBeCloseTo(APPRENTICE_EFFECTS_VOLUME * line.effects);
-    }
+  it.each([
+    { sound: 'music', open: APPRENTICE_MUSIC_VOLUME, getVolume: getApprenticeMusicVolume },
+    { sound: 'effects', open: APPRENTICE_EFFECTS_VOLUME, getVolume: getApprenticeEffectsVolume },
+  ] as const)('holds the $sound at the level of every line on its frames, except where it already steps back for a quieter next line', ({ sound, open, getVolume }) => {
+    lines.forEach((line, index) => {
+      const next = lines[index + 1];
+      const level = open * line[sound];
+      for (let frame = line.range.start; frame < line.range.end; frame += 1) {
+        const volume = getVolume(frame, language);
+        const name = `${line.id} at ${frame}`;
+        if (next && next[sound] < line[sound] && next.range.start - frame < APPRENTICE_RAMP_FRAMES) {
+          expect(volume, name).toBeLessThanOrEqual(level);
+          expect(volume, name).toBeGreaterThanOrEqual(open * next[sound]);
+        }
+        else {
+          expect(volume, name).toBeCloseTo(level);
+        }
+      }
+    });
   });
 
   it('opens the music and the effects fully on the first and the last frame, and in every pause that is long enough', () => {

@@ -4,10 +4,12 @@
 // bb3c4de4e430a76e0a906658e92db028c5c7ad87 of this repository. All are in pixels, unless they say
 // otherwise.
 
-/** A numbered title. Its place, height, radius and badge are in timing.ts. */
+/** A title. Its place, height, radius and badge are in timing.ts. */
 export const titlePlate = {
   /** From the plate's left edge to the badge. */
   badgeLeft: 20,
+  /** From the plate's left edge to the words of a title without a badge. */
+  plainLeft: 36,
   /** From the badge to the words. */
   gap: 20,
   paddingRight: 36,

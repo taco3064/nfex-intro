@@ -7,7 +7,7 @@ import { titlePlate } from './text-layout';
 import { getTitleScale, isShown } from './text-motion';
 import { apprenticeTitleStyles, apprenticeTitleTimings } from './timing';
 
-/** The numbered title of the shot, at the top left. It grows from the middle of its left edge and then stands still. */
+/** The title of the shot, at the top left, with its number in a badge if it has one. It grows from the middle of its left edge and then stands still. */
 export const Titles: FC<{ readonly texts: ApprenticeTexts }> = ({ texts }) => {
   const frame = useCurrentFrame();
   const title = apprenticeTitleTimings.find(time => isShown(frame, time));
@@ -29,7 +29,7 @@ export const Titles: FC<{ readonly texts: ApprenticeTexts }> = ({ texts }) => {
         boxSizing: 'border-box',
         width: 'max-content',
         height,
-        paddingLeft: titlePlate.badgeLeft,
+        paddingLeft: title.mark ? titlePlate.badgeLeft : titlePlate.plainLeft,
         paddingRight: titlePlate.paddingRight,
         borderRadius: radius,
         backgroundColor: plate,
@@ -37,19 +37,21 @@ export const Titles: FC<{ readonly texts: ApprenticeTexts }> = ({ texts }) => {
         transformOrigin: '0 50%',
       }}
     >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: badge,
-          height: badge,
-          borderRadius: '50%',
-          backgroundColor: apprenticeColors.badge,
-        }}
-      >
-        <Words text={texts[title.mark]} size={size} color={plate} />
-      </div>
+      {title.mark && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: badge,
+            height: badge,
+            borderRadius: '50%',
+            backgroundColor: apprenticeColors.badge,
+          }}
+        >
+          <Words text={texts[title.mark]} size={size} color={plate} />
+        </div>
+      )}
       <Words text={texts[title.text]} size={size} color={text} lineHeight={TITLE_LINE_HEIGHT} />
     </div>
   );

@@ -15,11 +15,13 @@ const pairs: readonly (readonly [name: string, text: string, behind: string])[] 
   ['end title', endTitle.text, endTitle.plate],
   ['name', endName.name, endName.plate],
   ['address', endName.address, endName.plate],
-  ...Object.entries(darkestPaper).flatMap(([shot, { heading, lines }]) => [
+  ...Object.entries(darkestPaper).flatMap(([shot, { heading, lines, conflict, shadow }]) => [
     [`heading on the ${shot} scroll`, scroll.heading, heading] as const,
     ...(lines
       ? [[`lines on the ${shot} scroll`, scroll.line, lines] as const, [`bullets on the ${shot} scroll`, scroll.bullet, lines] as const]
       : []),
+    ...(conflict ? [[`lines in conflict on the ${shot} scroll`, scroll.conflict, conflict] as const] : []),
+    ...(shadow ? [[`words in the shadow on the ${shot} scroll`, scroll.line, shadow] as const] : []),
   ]),
 ];
 
@@ -28,9 +30,10 @@ describe('the sorcerer\'s apprentice film\'s colors', () => {
     expect(getContrast(text, behind)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('have the paper behind the lines of every scroll that has lines', () => {
-    for (const { shot, lines } of apprenticeScrolls) {
+  it('have the paper behind the lines of every scroll that has lines, and behind those in conflict', () => {
+    for (const { shot, lines, conflict } of apprenticeScrolls) {
       expect(darkestPaper[shot].lines !== null, shot).toBe(lines.length > 0);
+      expect(darkestPaper[shot].conflict !== undefined, shot).toBe(conflict !== undefined);
     }
   });
 });

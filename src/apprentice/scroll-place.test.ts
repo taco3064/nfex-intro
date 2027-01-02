@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { HEIGHT, LANGUAGES, WIDTH } from '../storyboard';
+import type { Language } from '../storyboard';
 import { getApprenticeTexts } from './copy';
 import { getHeadingPlace, getLinePlaces, getPoseIndex, getScrollBoxHeight, getScrollMatrix } from './scroll-transform';
 import { scrollText, strokePlace } from './text-layout';
-import { apprenticeScrollLayout, apprenticeScrolls, apprenticeStroke } from './timing';
+import { apprenticeScrollLayout, apprenticeScrolls, apprenticeStrokeLook, apprenticeStrokes } from './timing';
 
 const MARGIN = 28;
 
@@ -82,6 +83,18 @@ describe('the flat box of the scroll\'s words', () => {
   });
 });
 
+/**
+ * Where a line of the scroll needs room from top to bottom. The Chinese lines stand so close on the
+ * talk scroll that their line boxes overlap a little, but the space above and below the characters
+ * in those boxes is empty: each character is exactly as high as the font size, in the middle of the
+ * box. English letters have no such limit, so their whole line box counts.
+ */
+const getLineRoom = ({ size, top }: { readonly size: number; readonly top: number }, language: Language) => {
+  const height = (language === 'zh-TW' ? 1 : scrollText.lineHeight) * size;
+  const middle = top + size * scrollText.lineHeight / 2;
+  return { top: middle - height / 2, bottom: middle + height / 2 };
+};
+
 describe.each(LANGUAGES)('the words on the scroll in %s', (language) => {
   const texts = getApprenticeTexts(language);
 
@@ -97,15 +110,17 @@ describe.each(LANGUAGES)('the words on the scroll in %s', (language) => {
         const text = texts[scroll.lines[index].text];
         const right = apprenticeScrollLayout.left + (scrollText.bullet + scrollText.bulletGap) * size + getWidth(text, size);
         expect(right, `${name}: ${text}`).toBeLessThanOrEqual(apprenticeScrollLayout.width);
-        expect(top, `${name}: ${text}`).toBeGreaterThanOrEqual(above);
-        above = top + size * scrollText.lineHeight;
+        const room = getLineRoom({ size, top }, language);
+        expect(room.top, `${name}: ${text}`).toBeGreaterThanOrEqual(above);
+        above = room.bottom;
       });
       expect(above, name).toBeLessThanOrEqual(height);
     }
   });
 
-  it('have a stroke that stays inside the box and crosses the third line', () => {
-    const { shot, line, width, height } = apprenticeStroke;
+  it.each(apprenticeStrokes)('have a stroke in the $shot shot that stays inside the box and crosses the third line', ({ shot, line }) => {
+    expect(line).toBe(2);
+    const { width, height } = apprenticeStrokeLook;
     const turn = Math.abs(strokePlace.turn) * Math.PI / 180;
     const rise = (width * Math.sin(turn) + height * Math.cos(turn)) / 2;
     const reach = (width * Math.cos(turn) + height * Math.sin(turn)) / 2;
