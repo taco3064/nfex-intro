@@ -102,7 +102,8 @@ jobs:
                 ;;
               */apprentice*)
                 seconds=$(echo "$probe" | sed -n 's/^duration=//p')
-                awk -v s="$seconds" -v f="$film" 'BEGIN { if (s < 92.9 || s > 93.1) { print f ": expected 93 seconds, got " s; exit 1 } }'
+                expected=$(node -e "import('./src/apprentice/timing.ts').then(({ APPRENTICE_FILM_FRAMES: frames }) => console.log(frames / 30))")
+                awk -v s="$seconds" -v e="$expected" -v f="$film" 'BEGIN { if (e <= 0 || s < e - 0.1 || s > e + 0.1) { print f ": expected " e " seconds, got " s; exit 1 } }'
                 ;;
             esac
             audio=$(npx remotion ffprobe -v error -select_streams a:0 -show_entries stream=channels -of default=nw=1:nk=1 "$film")
